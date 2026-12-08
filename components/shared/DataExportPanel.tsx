@@ -66,8 +66,8 @@ export default function DataExportPanel({ roleLabel }: { roleLabel: string }) {
   }
 
   return (
-    <main className="min-h-full rounded-[28px] bg-[#f5f6f6] p-4 sm:p-6 lg:p-8">
-      <section className="mb-6 overflow-hidden rounded-[24px] bg-gradient-to-r from-[#3d6687] via-[#4b7899] to-[#5b87a6] px-6 py-7 text-white shadow-lg sm:px-8">
+    <main className="min-h-full rounded-[28px] bg-cream-200 p-4 sm:p-6 lg:p-8">
+      <section className="mb-6 overflow-hidden rounded-[24px] bg-mulberry-800 px-6 py-7 text-white shadow-lg sm:px-8">
         <span className="mb-3 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wider">
           PORTAL {roleLabel.toUpperCase()}
         </span>
@@ -77,9 +77,9 @@ export default function DataExportPanel({ roleLabel }: { roleLabel: string }) {
         </p>
       </section>
 
-      <section className="max-w-3xl rounded-[20px] border border-[#3d6687]/10 bg-white p-5 shadow-sm sm:p-7">
+      <section className="max-w-3xl rounded-[20px] border border-mulberry-700/10 bg-white p-5 shadow-sm sm:p-7">
         <div className="grid gap-5 sm:grid-cols-2">
-          <label className="block text-sm font-semibold text-[#1d3345]">
+          <label className="block text-sm font-semibold text-ink">
             Jenis data
             <select
               value={entitas}
@@ -88,13 +88,13 @@ export default function DataExportPanel({ roleLabel }: { roleLabel: string }) {
                 setFilter("semua");
                 setNilai("");
               }}
-              className="mt-2 w-full rounded-xl border border-[#3d6687]/15 bg-[#f8fafb] px-4 py-3 font-normal outline-none focus:border-[#4b7899] focus:ring-4 focus:ring-[#4b7899]/10"
+              className="mt-2 w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 font-normal outline-none focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
             >
               <option value="siswa">Data siswa</option>
               <option value="guru">Data guru</option>
             </select>
           </label>
-          <label className="block text-sm font-semibold text-[#1d3345]">
+          <label className="block text-sm font-semibold text-ink">
             Pilihan unduhan
             <select
               value={filter}
@@ -102,19 +102,19 @@ export default function DataExportPanel({ roleLabel }: { roleLabel: string }) {
                 setFilter(event.target.value as Filter);
                 setNilai("");
               }}
-              className="mt-2 w-full rounded-xl border border-[#3d6687]/15 bg-[#f8fafb] px-4 py-3 font-normal outline-none focus:border-[#4b7899] focus:ring-4 focus:ring-[#4b7899]/10"
+              className="mt-2 w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 font-normal outline-none focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
             >
               {filters.map((item) => <option key={item} value={item}>{FILTER_LABELS[item]}</option>)}
             </select>
           </label>
           {filter !== "semua" && (
-            <label className="block text-sm font-semibold text-[#1d3345] sm:col-span-2">
+            <label className="block text-sm font-semibold text-ink sm:col-span-2">
               {FILTER_LABELS[filter]}
               <select
                 value={nilai}
                 onChange={(event) => setNilai(event.target.value)}
                 disabled={loading || values.length === 0}
-                className="mt-2 w-full rounded-xl border border-[#3d6687]/15 bg-[#f8fafb] px-4 py-3 font-normal outline-none focus:border-[#4b7899] focus:ring-4 focus:ring-[#4b7899]/10 disabled:opacity-60"
+                className="mt-2 w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 font-normal outline-none focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10 disabled:opacity-60"
               >
                 <option value="">{loading ? "Memuat pilihan..." : "Pilih..."}</option>
                 {values.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
@@ -127,12 +127,12 @@ export default function DataExportPanel({ roleLabel }: { roleLabel: string }) {
             type="button"
             onClick={download}
             disabled={loading || downloading || (filter !== "semua" && !nilai)}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#3d6687] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#315570] disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-xl bg-gold-500 px-5 py-3 text-sm font-bold text-[#3B0A1A] transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Download size={17} aria-hidden="true" />
             {downloading ? "Menyiapkan file..." : "Unduh Excel"}
           </button>
-          {loading && <span className="text-sm text-[#1d3345]/60">Memuat pilihan data...</span>}
+          {loading && <span className="text-sm text-ink/60">Memuat pilihan data...</span>}
           {error && <p role="alert" className="text-sm font-medium text-red-700">{error}</p>}
         </div>
       </section>

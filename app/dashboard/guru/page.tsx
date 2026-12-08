@@ -65,7 +65,7 @@ export default function GuruDashboard() {
           <div className="flex items-center gap-2 self-start sm:self-auto">
             <Link
               href="/dashboard/guru/tugas"
-              className="inline-flex items-center gap-2 rounded-xl bg-mulberry-700 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-mulberry-800"
+              className="inline-flex items-center gap-2 rounded-xl bg-gold-500 px-4 py-2.5 text-xs font-bold text-[#3B0A1A] shadow-xs transition hover:bg-gold-400"
             >
               <span>Koreksi Tugas</span>
               <ChevronRight size={16} />

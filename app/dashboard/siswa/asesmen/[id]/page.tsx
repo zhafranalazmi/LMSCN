@@ -21,7 +21,7 @@ interface Asesmen {
 // Menutupi seluruh layout dashboard (sidebar + navbar)
 function LayarPenuh({ children }: { children: ReactNode }) {
   return (
-    <div className="fixed inset-0 z-[100] overflow-y-auto bg-[#f5f6f6]">
+    <div className="fixed inset-0 z-[100] overflow-y-auto bg-cream-200">
       {children}
     </div>
   );
@@ -136,9 +136,9 @@ export default function KerjakanAsesmenPage() {
     return (
       <LayarPenuh>
         <main className="flex min-h-full items-center justify-center p-4">
-          <div className="rounded-[24px] border border-[#3d6687]/10 bg-white px-10 py-14 text-center shadow-sm">
-            <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-[#4b7899]/20 border-t-[#4b7899]" />
-            <p className="text-sm font-medium text-[#1d3345]/50">Memuat soal...</p>
+          <div className="rounded-[24px] border border-mulberry-700/10 bg-white px-10 py-14 text-center shadow-sm">
+            <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-mulberry-700/20 border-t-mulberry-700" />
+            <p className="text-sm font-medium text-ink/50">Memuat soal...</p>
           </div>
         </main>
       </LayarPenuh>
@@ -155,7 +155,7 @@ export default function KerjakanAsesmenPage() {
             </p>
             <button
               onClick={() => router.push("/dashboard/siswa/asesmen")}
-              className="rounded-xl bg-[#3d6687] px-5 py-2.5 text-sm font-bold text-white"
+              className="rounded-xl bg-mulberry-700 px-5 py-2.5 text-sm font-bold text-white"
             >
               Kembali
             </button>
@@ -170,27 +170,27 @@ export default function KerjakanAsesmenPage() {
     return (
       <LayarPenuh>
         <main className="flex min-h-full items-center justify-center p-4">
-          <div className="w-full max-w-lg rounded-[24px] border border-[#3d6687]/10 bg-white p-8 text-center shadow-sm">
-            <span className="mb-3 inline-flex rounded-full bg-[#4b7899]/10 px-3 py-1 text-xs font-bold tracking-wider text-[#3d6687]">
+          <div className="w-full max-w-lg rounded-[24px] border border-mulberry-700/10 bg-white p-8 text-center shadow-sm">
+            <span className="mb-3 inline-flex rounded-full bg-mulberry-700/10 px-3 py-1 text-xs font-bold tracking-wider text-mulberry-700">
               SIAP MENGERJAKAN
             </span>
-            <h1 className="mb-2 font-display text-2xl font-bold text-[#1d3345]">
+            <h1 className="mb-2 font-display text-2xl font-bold text-ink">
               {asesmen.judul}
             </h1>
-            <p className="mb-6 text-sm text-[#1d3345]/60">
+            <p className="mb-6 text-sm text-ink/60">
               {asesmen.soal.length} soal · {asesmen.durasiMenit} menit. Ujian akan tampil
               dalam layar penuh dan waktu mulai berjalan setelah Anda menekan tombol di bawah.
             </p>
             <div className="flex gap-3">
               <button
                 onClick={() => router.push("/dashboard/siswa/asesmen")}
-                className="flex-1 rounded-xl border border-[#3d6687]/15 px-5 py-3 text-sm font-bold text-[#3d6687] hover:bg-[#3d6687]/5"
+                className="flex-1 rounded-xl border border-mulberry-700/15 px-5 py-3 text-sm font-bold text-mulberry-700 hover:bg-mulberry-700/5"
               >
                 Kembali
               </button>
               <button
                 onClick={mulaiUjian}
-                className="flex-1 rounded-xl bg-[#3d6687] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#2f5573] active:scale-[0.98]"
+                className="flex-1 rounded-xl bg-gold-500 px-5 py-3 text-sm font-bold text-[#3B0A1A] shadow-sm transition hover:bg-gold-400 active:scale-[0.98]"
               >
                 Mulai Ujian
               </button>
@@ -204,7 +204,7 @@ export default function KerjakanAsesmenPage() {
   return (
     <LayarPenuh>
       {/* Bar atas: judul + timer, tetap terlihat saat scroll */}
-      <div className="sticky top-0 z-10 bg-gradient-to-r from-[#3d6687] via-[#4b7899] to-[#5b87a6] px-4 py-3 text-white shadow-lg sm:px-8">
+      <div className="sticky top-0 z-10 bg-mulberry-800 px-4 py-3 text-white shadow-lg sm:px-8">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-wider text-white/60">
@@ -247,14 +247,14 @@ export default function KerjakanAsesmenPage() {
           {asesmen.soal.map((s, index) => (
             <section
               key={s._id}
-              className="rounded-[24px] border border-[#3d6687]/10 bg-white p-5 shadow-sm sm:p-6"
+              className="rounded-[24px] border border-mulberry-700/10 bg-white p-5 shadow-sm sm:p-6"
             >
               <div className="mb-3 flex items-center justify-between">
-                <span className="rounded-full bg-[#4b7899]/10 px-3 py-1 text-xs font-bold text-[#3d6687]">
+                <span className="rounded-full bg-mulberry-700/10 px-3 py-1 text-xs font-bold text-mulberry-700">
                   Soal {index + 1}
                 </span>
               </div>
-              <p className="mb-4 font-semibold text-[#1d3345]">{s.pertanyaan}</p>
+              <p className="mb-4 font-semibold text-ink">{s.pertanyaan}</p>
 
               {s.tipe === "pg" ? (
                 <div className="space-y-2">
@@ -263,8 +263,8 @@ export default function KerjakanAsesmenPage() {
                       key={pi}
                       className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm transition ${
                         jawaban[s._id]?.jawabanPg === pi
-                          ? "border-[#3d6687] bg-[#3d6687]/5"
-                          : "border-[#3d6687]/10 bg-[#f8fafb] hover:border-[#4b7899]/30"
+                          ? "border-mulberry-700 bg-mulberry-700/5"
+                          : "border-mulberry-700/10 bg-cream-100 hover:border-mulberry-700/30"
                       }`}
                     >
                       <input
@@ -274,9 +274,9 @@ export default function KerjakanAsesmenPage() {
                         onChange={() =>
                           setJawaban((prev) => ({ ...prev, [s._id]: { jawabanPg: pi } }))
                         }
-                        className="h-4 w-4 accent-[#3d6687]"
+                        className="h-4 w-4 accent-mulberry-700"
                       />
-                      <span className="text-[#1d3345]">{p}</span>
+                      <span className="text-ink">{p}</span>
                     </label>
                   ))}
                 </div>
@@ -288,7 +288,7 @@ export default function KerjakanAsesmenPage() {
                   }
                   placeholder="Tulis jawaban Anda..."
                   rows={4}
-                  className="w-full rounded-xl border border-[#3d6687]/15 bg-[#f8fafb] px-4 py-3 text-sm outline-none transition focus:border-[#4b7899] focus:ring-4 focus:ring-[#4b7899]/10"
+                  className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                 />
               )}
             </section>
@@ -298,7 +298,7 @@ export default function KerjakanAsesmenPage() {
         <button
           onClick={handleSubmit}
           disabled={submitting}
-          className="mt-4 w-full rounded-xl bg-[#3d6687] px-6 py-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#2f5573] disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-4 w-full rounded-xl bg-gold-500 px-6 py-4 text-sm font-bold text-[#3B0A1A] shadow-sm transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? "Mengumpulkan..." : "Kumpulkan Jawaban"}
         </button>

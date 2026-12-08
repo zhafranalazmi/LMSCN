@@ -21,9 +21,9 @@ export default function Sidebar({
     pathname === href || (href !== "/dashboard" && pathname.startsWith(href));
 
   return (
-    <aside className="fixed inset-y-0 left-0 w-64 bg-navy-900 text-white flex flex-col">
+    <aside className="fixed inset-y-0 left-0 w-64 bg-mulberry-800 text-white flex flex-col">
       <div className="flex items-center gap-3 px-5 py-5 border-b border-white/10">
-        <div className="w-9 h-9 rounded-lg bg-white0 flex items-center justify-center font-display font-bold text-sm">
+        <div className="w-9 h-9 rounded-lg bg-white/10 text-white flex items-center justify-center font-display font-bold text-sm">
           CN
         </div>
         <div>
@@ -50,8 +50,8 @@ export default function Sidebar({
                   href={item.href}
                   className={`flex items-center gap-3 px-3 py-2 mb-1 rounded-lg text-sm transition ${
                     isActive(item.href)
-                      ? "bg-white0 text-white font-medium"
-                      : "text-white/70 hover:bg-navy-100/5"
+                      ? "bg-white/10 text-white font-medium border-l-2 border-gold-400"
+                      : "text-white/70 hover:bg-white/10"
                   }`}
                 >
                   <Icon size={18} />
@@ -66,7 +66,7 @@ export default function Sidebar({
       <div className="px-3 pb-2">
         <button
           onClick={() => {/* signOut() */}}
-          className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-white/70 hover:bg-navy-100/5 transition"
+          className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-white/70 hover:bg-white/10 transition"
         >
           <LogOut size={18} />
           Keluar

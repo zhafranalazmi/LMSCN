@@ -181,9 +181,9 @@ export default function NilaiPage() {
   const tidakBisaLihat = mapelSaya.length === 0 || !pengajaranSaya.some((item) => item.kelas.length > 0);
 
   return (
-    <main className="min-h-full rounded-[28px] bg-[#f5f6f6] p-4 sm:p-6 lg:p-8">
+    <main className="min-h-full rounded-[28px] bg-cream-200 p-4 sm:p-6 lg:p-8">
       {/* Header */}
-      <section className="mb-6 overflow-hidden rounded-[24px] bg-gradient-to-r from-[#3d6687] via-[#4b7899] to-[#5b87a6] px-6 py-7 text-white shadow-lg sm:px-8">
+      <section className="mb-6 overflow-hidden rounded-[24px] bg-mulberry-800 px-6 py-7 text-white shadow-lg sm:px-8">
         <div className="max-w-3xl">
           <span className="mb-3 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wider">
             PORTAL GURU
@@ -198,7 +198,7 @@ export default function NilaiPage() {
       </section>
 
       {tidakBisaLihat && !loadingMe && (
-        <div className="mb-6 rounded-2xl border border-[#3d6687]/10 bg-[#4b7899]/10 px-4 py-3 text-sm text-[#3d6687]">
+        <div className="mb-6 rounded-2xl border border-mulberry-700/10 bg-mulberry-700/10 px-4 py-3 text-sm text-mulberry-700">
             Akun Anda belum memiliki penugasan mata pelajaran atau kelas. Hubungi administrator sekolah.
         </div>
       )}
@@ -206,16 +206,16 @@ export default function NilaiPage() {
       {!tidakBisaLihat && (
         <>
           {/* Filter */}
-          <div className="mb-5 rounded-[24px] border border-[#3d6687]/10 bg-white p-4 shadow-sm sm:p-5">
+          <div className="mb-5 rounded-[24px] border border-mulberry-700/10 bg-white p-4 shadow-sm sm:p-5">
             <div className="flex flex-wrap gap-3">
               <div>
-                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-[#1d3345]/60">
+                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
                   Mapel
                 </label>
                 <select
                   value={mapel}
                   onChange={(e) => setMapel(e.target.value)}
-                  className="rounded-xl border border-[#3d6687]/15 bg-[#f8fafb] px-4 py-2.5 text-sm font-medium text-[#1d3345] outline-none transition focus:border-[#4b7899] focus:ring-4 focus:ring-[#4b7899]/10"
+                  className="rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-2.5 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                 >
                   {mapelSaya.map((m) => (
                     <option key={m} value={m}>{m}</option>
@@ -224,13 +224,13 @@ export default function NilaiPage() {
               </div>
 
               <div>
-                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-[#1d3345]/60">
+                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
                   Kelas
                 </label>
                 <select
                   value={kelas}
                   onChange={(e) => setKelas(e.target.value)}
-                  className="rounded-xl border border-[#3d6687]/15 bg-[#f8fafb] px-4 py-2.5 text-sm font-medium text-[#1d3345] outline-none transition focus:border-[#4b7899] focus:ring-4 focus:ring-[#4b7899]/10"
+                  className="rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-2.5 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                 >
                   {kelasTersedia.map((k) => (
                     <option key={k} value={k}>{k}</option>
@@ -241,14 +241,14 @@ export default function NilaiPage() {
           </div>
 
           {/* Table Rekap */}
-          <section className="overflow-hidden rounded-[24px] border border-[#3d6687]/10 bg-white shadow-sm">
-            <div className="flex flex-col gap-3 border-b border-[#3d6687]/10 bg-gradient-to-r from-[#3d6687]/[0.07] to-transparent px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <section className="overflow-hidden rounded-[24px] border border-mulberry-700/10 bg-white shadow-sm">
+            <div className="flex flex-col gap-3 border-b border-mulberry-700/10 bg-cream-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#3d6687]/60">Rekap Nilai</p>
-                <h2 className="mt-1 text-lg font-bold text-[#1d3345]">{mapel} · {kelas}</h2>
+                <p className="text-xs font-bold uppercase tracking-wider text-mulberry-700/60">Rekap Nilai</p>
+                <h2 className="mt-1 text-lg font-bold text-ink">{mapel} · {kelas}</h2>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="w-fit rounded-full bg-[#3d6687] px-3 py-1.5 text-xs font-bold text-white">
+                <span className="w-fit rounded-full bg-mulberry-700 px-3 py-1.5 text-xs font-bold text-white">
                   {rekap.length} Siswa
                 </span>
                 {Object.keys(nilaiTugasDraft).length > 0 && (
@@ -256,7 +256,7 @@ export default function NilaiPage() {
                     type="button"
                     onClick={handleSimpanNilaiTugas}
                     disabled={savingTugas}
-                    className="rounded-xl bg-[#3d6687] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#2f5573] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="rounded-xl bg-gold-500 px-4 py-2 text-sm font-bold text-[#3B0A1A] transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {savingTugas ? "Menyimpan..." : `Simpan ${Object.keys(nilaiTugasDraft).length} Nilai Tugas`}
                   </button>
@@ -265,7 +265,7 @@ export default function NilaiPage() {
                   type="button"
                   onClick={handleDownloadExcel}
                   disabled={loadingRekap || (asesmenList.length === 0 && tugasList.length === 0)}
-                  className="rounded-xl border border-[#3d6687]/20 px-4 py-2 text-sm font-bold text-[#3d6687] transition hover:bg-[#3d6687]/5 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-xl border border-mulberry-700/20 px-4 py-2 text-sm font-bold text-mulberry-700 transition hover:bg-mulberry-700/5 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {downloadingExcel ? "Mengunduh..." : "Unduh Excel"}
                 </button>
@@ -275,22 +275,22 @@ export default function NilaiPage() {
             <div className="p-5 sm:p-6">
               {loadingRekap && (
                 <div className="py-10 text-center">
-                  <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-[#4b7899]/20 border-t-[#4b7899]" />
-                  <p className="text-sm text-[#1d3345]/50">Memuat rekap nilai...</p>
+                  <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-mulberry-700/20 border-t-mulberry-700" />
+                  <p className="text-sm text-ink/50">Memuat rekap nilai...</p>
                 </div>
               )}
 
               {!loadingRekap && asesmenList.length === 0 && tugasList.length === 0 && (
-                <div className="rounded-2xl border border-dashed border-[#3d6687]/20 bg-[#f8fafb] px-4 py-8 text-center">
-                  <p className="text-sm font-medium text-[#1d3345]/50">
+                <div className="rounded-2xl border border-dashed border-mulberry-700/20 bg-cream-100 px-4 py-8 text-center">
+                  <p className="text-sm font-medium text-ink/50">
                     Belum ada asesmen atau tugas untuk kombinasi mapel dan kelas ini.
                   </p>
                 </div>
               )}
 
               {!loadingRekap && (asesmenList.length > 0 || tugasList.length > 0) && rekap.length === 0 && (
-                <div className="rounded-2xl border border-dashed border-[#3d6687]/20 bg-[#f8fafb] px-4 py-8 text-center">
-                  <p className="text-sm font-medium text-[#1d3345]/50">
+                <div className="rounded-2xl border border-dashed border-mulberry-700/20 bg-cream-100 px-4 py-8 text-center">
+                  <p className="text-sm font-medium text-ink/50">
                     Belum ada siswa di kelas ini.
                   </p>
                 </div>
@@ -299,9 +299,9 @@ export default function NilaiPage() {
               {!loadingRekap && (asesmenList.length > 0 || tugasList.length > 0) && rekap.length > 0 && (
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
-                    <thead className="bg-[#c3c4c0]/20 text-left text-xs uppercase tracking-wider text-[#1d3345]/55">
+                    <thead className="bg-cream-200/20 text-left text-xs uppercase tracking-wider text-ink/55">
                       <tr>
-                        <th className="px-4 py-3 font-bold sticky left-0 bg-[#c3c4c0]/20">Nama</th>
+                        <th className="px-4 py-3 font-bold sticky left-0 bg-cream-200/20">Nama</th>
                         {asesmenList.map((a) => (
                           <th key={`asesmen:${a._id}`} className="px-4 py-3 font-bold whitespace-nowrap">Asesmen · {a.judul}</th>
                         ))}
@@ -313,14 +313,14 @@ export default function NilaiPage() {
                     </thead>
                     <tbody>
                       {rekap.map((row, idx) => (
-                        <tr key={idx} className="border-t border-[#3d6687]/[0.08]">
-                          <td className="px-4 py-3 font-semibold text-[#1d3345] sticky left-0 bg-white">
+                        <tr key={idx} className="border-t border-mulberry-700/[0.08]">
+                          <td className="px-4 py-3 font-semibold text-ink sticky left-0 bg-white">
                             {row.siswa.name}
                           </td>
                           {asesmenList.map((a) => {
                             const n = row.nilai[`asesmen:${a._id}`];
                             return (
-                              <td key={`asesmen:${a._id}`} className="px-4 py-3 text-[#1d3345]/70">
+                              <td key={`asesmen:${a._id}`} className="px-4 py-3 text-ink/70">
                                 {n && n.nilaiTotal !== null ? (
                                   <span
                                     className={
@@ -339,7 +339,7 @@ export default function NilaiPage() {
                           {tugasList.map((t) => {
                             const n = row.nilai[`tugas:${t._id}`];
                             return (
-                              <td key={`tugas:${t._id}`} className="px-4 py-3 text-[#1d3345]/70">
+                              <td key={`tugas:${t._id}`} className="px-4 py-3 text-ink/70">
                                 {n?.pengumpulanId ? (
                                   <div className="min-w-24">
                                     <input
@@ -356,9 +356,9 @@ export default function NilaiPage() {
                                           [n.pengumpulanId!]: { tugasId: t._id, nilai: e.target.value },
                                         }));
                                       }}
-                                      className="w-20 rounded-lg border border-[#3d6687]/15 bg-white px-2 py-1.5 text-sm font-semibold outline-none focus:border-[#4b7899] focus:ring-2 focus:ring-[#4b7899]/10"
+                                      className="w-20 rounded-lg border border-mulberry-700/15 bg-white px-2 py-1.5 text-sm font-semibold outline-none focus:border-mulberry-700 focus:ring-2 focus:ring-mulberry-700/10"
                                     />
-                                    <p className="mt-1 whitespace-nowrap text-[10px] text-[#1d3345]/45">
+                                    <p className="mt-1 whitespace-nowrap text-[10px] text-ink/45">
                                       {n.status === "sudah_dinilai" ? "Sudah dinilai" : "Belum dinilai"}
                                     </p>
                                   </div>
@@ -366,12 +366,12 @@ export default function NilaiPage() {
                               </td>
                             );
                           })}
-                          <td className="px-4 py-3 font-bold text-[#3d6687]">{rataRata(row)}</td>
+                          <td className="px-4 py-3 font-bold text-mulberry-700">{rataRata(row)}</td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
-                  <p className="mt-3 text-xs text-[#1d3345]/40">
+                  <p className="mt-3 text-xs text-ink/40">
                     * Nilai asesmen masih sementara jika ada esai yang belum dinilai.
                   </p>
                 </div>

@@ -50,23 +50,20 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="relative min-h-[100dvh] flex items-center justify-center px-4 py-8">
-      {/* Background */}
-      <div
-        className="absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/bg.jpg')" }}
-      />
-      <div className="absolute inset-0 -z-10 bg-navy-900/50" />
+    <main className="flex min-h-[100dvh] flex-col items-center justify-center bg-mulberry-800 px-4 py-8">
+      <p className="mb-6 text-center font-display text-sm font-bold tracking-wide text-white/80">
+        SMK Citra Negara
+      </p>
 
       <form
         onSubmit={handleSubmit}
         aria-busy={loading}
-        className="w-full max-w-sm bg-white/90 backdrop-blur rounded-2xl shadow-lg border border-white/40 p-6 sm:p-8"
+        className="w-full max-w-sm rounded-2xl border border-mulberry-700/10 bg-cream-50 p-6 shadow-lg sm:p-8"
       >
-        <h1 className="font-display text-2xl font-bold text-navy-700 mb-1">
+        <h1 className="mb-1 font-display text-2xl font-bold text-mulberry-800">
           Masuk
         </h1>
-        <p className="text-sm text-ink/60 mb-6">Portal Pembelajaran · SMK Citra Negara</p>
+        <p className="mb-6 text-sm text-ink/60">Portal Pembelajaran · SMK Citra Negara</p>
 
         {error && (
           <div
@@ -77,7 +74,7 @@ export default function LoginPage() {
           </div>
         )}
 
-        <label className="block text-sm font-medium text-ink mb-1" htmlFor="email">
+        <label className="mb-1 block text-sm font-medium text-ink" htmlFor="email">
           Email
         </label>
         <input
@@ -86,11 +83,11 @@ export default function LoginPage() {
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full rounded-lg border border-ink/15 bg-white px-3 py-3 mb-4 text-ink placeholder:text-ink/40 focus:border-navy-500"
+          className="mb-4 w-full rounded-lg border border-ink/15 bg-white px-3 py-3 text-ink placeholder:text-ink/40 focus:border-mulberry-700 focus:outline-none focus:ring-2 focus:ring-mulberry-700/20"
           placeholder="nama@citranegara.sch.id"
         />
 
-        <label className="block text-sm font-medium text-ink mb-1" htmlFor="password">
+        <label className="mb-1 block text-sm font-medium text-ink" htmlFor="password">
           Password
         </label>
         <input
@@ -99,18 +96,26 @@ export default function LoginPage() {
           required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full rounded-lg border border-ink/15 bg-white px-3 py-3 mb-6 text-ink placeholder:text-ink/40 focus:border-navy-500"
+          className="mb-6 w-full rounded-lg border border-ink/15 bg-white px-3 py-3 text-ink placeholder:text-ink/40 focus:border-mulberry-700 focus:outline-none focus:ring-2 focus:ring-mulberry-700/20"
           placeholder="••••••••"
         />
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-full bg-navy-700 text-white py-3 font-medium hover:bg-navy-900 active:bg-navy-900 transition-colors disabled:opacity-60"
+          className="w-full rounded-full bg-gold-500 py-3 font-bold text-[#3B0A1A] transition hover:bg-gold-400 disabled:opacity-60"
         >
           {loading ? "Memproses..." : "Masuk"}
         </button>
+
+        <p className="mt-5 text-center text-xs text-ink/50">
+          Lupa password? Hubungi pengelola sekolah.
+        </p>
       </form>
+
+      <p className="mt-6 text-xs text-white/60">
+        &copy; {new Date().getFullYear()} SMK Citra Negara
+      </p>
     </main>
   );
 }

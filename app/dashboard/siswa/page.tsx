@@ -153,7 +153,7 @@ export default function SiswaDashboard() {
           <div className="flex items-center gap-2 self-start sm:self-auto">
             <Link
               href="/dashboard/siswa/tugas"
-              className="inline-flex items-center gap-2 rounded-xl bg-mulberry-700 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-mulberry-800"
+              className="inline-flex items-center gap-2 rounded-xl bg-gold-500 px-4 py-2.5 text-xs font-bold text-[#3B0A1A] shadow-xs transition hover:bg-gold-400"
             >
               <span>Periksa Tugas</span>
               <ChevronRight size={16} />
@@ -186,7 +186,7 @@ export default function SiswaDashboard() {
 
             <Link
               href="/dashboard/siswa/tugas"
-              className="inline-flex shrink-0 items-center justify-center rounded-xl bg-mulberry-700 px-4 py-2 text-xs font-bold text-white transition hover:bg-mulberry-800 shadow-xs"
+              className="inline-flex shrink-0 items-center justify-center rounded-xl bg-gold-500 px-4 py-2 text-xs font-bold text-[#3B0A1A] transition hover:bg-gold-400 shadow-xs"
             >
               Kumpulkan Jawaban
             </Link>

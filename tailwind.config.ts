@@ -8,9 +8,31 @@ const mulberryPalette = {
   400: "#CB7B90",
   500: "#B6516D",
   600: "#A33756",
-  700: "#9F1239", // Primary Mulberry Wine
-  800: "#881337", // Deep Wine
+  700: "#9F1239", // Primary Mulberry Wine / Burgundy
+  800: "#881337", // Deep Wine / Burgundy gelap
   900: "#70142D",
+};
+
+// Emas — HANYA untuk tombol CTA utama (1-2 per layar), bukan warna tema umum.
+const goldPalette = {
+  100: "#FBF3D5",
+  200: "#F3E2A0",
+  300: "#E7C86B",
+  400: "#D4AF37",
+  500: "#C9A227",
+  600: "#B8961F",
+  700: "#96781A",
+  800: "#6E5712",
+  900: "#4A3A0C",
+};
+
+// Krem hangat / ivory — SATU-SATUNYA warna kedua (secondary).
+const creamPalette = {
+  50: "#FFFDF8",
+  100: "#FBF7F0",
+  200: "#F5EDDE",
+  300: "#EFE3CC",
+  400: "#E3D3B3",
 };
 
 const config: Config = {
@@ -25,7 +47,9 @@ const config: Config = {
         mulberry: mulberryPalette,
         burgundy: mulberryPalette,
         navy: mulberryPalette,
-        stoneCanvas: "#F5F1F2",
+        gold: goldPalette,
+        cream: creamPalette,
+        stoneCanvas: "#FBF7F0",
         stoneCard: "#FFFFFF",
         stoneBorder: "#E8E2E4",
         stoneMuted: "#796E72",

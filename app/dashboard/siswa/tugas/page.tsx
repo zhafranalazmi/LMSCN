@@ -107,8 +107,8 @@ export default function TugasSiswaPage() {
   }
 
   return (
-    <main className="min-h-full rounded-[28px] bg-[#f5f6f6] p-4 sm:p-6 lg:p-8">
-      <section className="mb-6 overflow-hidden rounded-[24px] bg-gradient-to-r from-[#3d6687] via-[#4b7899] to-[#5b87a6] px-6 py-7 text-white shadow-lg sm:px-8">
+    <main className="min-h-full rounded-[28px] bg-cream-200 p-4 sm:p-6 lg:p-8">
+      <section className="mb-6 overflow-hidden rounded-[24px] bg-mulberry-800 px-6 py-7 text-white shadow-lg sm:px-8">
         <div className="max-w-3xl">
           <span className="mb-3 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wider">
             PORTAL SISWA
@@ -122,18 +122,18 @@ export default function TugasSiswaPage() {
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-[24px] border border-[#3d6687]/10 bg-white shadow-sm">
+      <section className="overflow-hidden rounded-[24px] border border-mulberry-700/10 bg-white shadow-sm">
         <div className="p-5 sm:p-6">
           {loading && (
             <div className="py-10 text-center">
-              <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-[#4b7899]/20 border-t-[#4b7899]" />
-              <p className="text-sm text-[#1d3345]/50">Memuat tugas...</p>
+              <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-mulberry-700/20 border-t-mulberry-700" />
+              <p className="text-sm text-ink/50">Memuat tugas...</p>
             </div>
           )}
 
           {!loading && tugasList.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-[#3d6687]/20 bg-[#f8fafb] px-4 py-8 text-center">
-              <p className="text-sm font-medium text-[#1d3345]/50">Belum ada tugas.</p>
+            <div className="rounded-2xl border border-dashed border-mulberry-700/20 bg-cream-100 px-4 py-8 text-center">
+              <p className="text-sm font-medium text-ink/50">Belum ada tugas.</p>
             </div>
           )}
 
@@ -141,12 +141,12 @@ export default function TugasSiswaPage() {
             {tugasList.map((t) => {
               const lewat = sudahLewatDeadline(t.deadline);
               return (
-                <div key={t._id} className="rounded-2xl border border-[#3d6687]/10 bg-[#f8fafb] p-4">
+                <div key={t._id} className="rounded-2xl border border-mulberry-700/10 bg-cream-100 p-4">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                       <div className="mb-1 flex flex-wrap items-center gap-2">
-                        <h3 className="font-bold text-[#1d3345]">{t.judul}</h3>
-                        <span className="rounded-full bg-[#4b7899]/10 px-2.5 py-0.5 text-xs font-bold text-[#3d6687]">
+                        <h3 className="font-bold text-ink">{t.judul}</h3>
+                        <span className="rounded-full bg-mulberry-700/10 px-2.5 py-0.5 text-xs font-bold text-mulberry-700">
                           {t.mapel}
                         </span>
                         {t.sudahKumpul ? (
@@ -168,9 +168,9 @@ export default function TugasSiswaPage() {
                         ) : null}
                       </div>
                       {t.deskripsi && (
-                        <p className="mb-1 text-sm text-[#1d3345]/60">{t.deskripsi}</p>
+                        <p className="mb-1 text-sm text-ink/60">{t.deskripsi}</p>
                       )}
-                      <p className="text-xs text-[#1d3345]/50">
+                      <p className="text-xs text-ink/50">
                         Deadline:{" "}
                         {new Date(t.deadline).toLocaleString("id-ID", {
                           dateStyle: "medium",
@@ -184,7 +184,7 @@ export default function TugasSiswaPage() {
                         href={t.lampiranUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="rounded-lg border border-[#3d6687]/15 px-3 py-2 text-xs font-bold text-[#3d6687] transition hover:border-[#3d6687]/35 hover:bg-[#3d6687]/5"
+                        className="rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
                       >
                         {t.tipeLampiran === "pdf" ? "Lihat PDF" : "Buka Link"}
                       </a>
@@ -192,7 +192,7 @@ export default function TugasSiswaPage() {
                         <button
                           type="button"
                           onClick={() => openSubmit(t._id)}
-                          className="rounded-lg bg-[#3d6687] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#2f5573]"
+                          className="rounded-lg bg-gold-500 px-3 py-2 text-xs font-bold text-[#3B0A1A] transition hover:bg-gold-400"
                         >
                           Kumpulkan
                         </button>
@@ -201,15 +201,15 @@ export default function TugasSiswaPage() {
                   </div>
 
                   {activeSubmit === t._id && (
-                    <div className="mt-4 space-y-3 border-t border-[#3d6687]/10 pt-4">
+                    <div className="mt-4 space-y-3 border-t border-mulberry-700/10 pt-4">
                       <div className="flex gap-2">
                         <button
                           type="button"
                           onClick={() => setTipeKumpul("link")}
                           className={`rounded-lg border px-3 py-2 text-xs font-bold transition-all ${
                             tipeKumpul === "link"
-                              ? "border-[#3d6687] bg-[#3d6687] text-white"
-                              : "border-[#3d6687]/10 bg-white text-[#1d3345]/65"
+                              ? "border-mulberry-700 bg-mulberry-700 text-white"
+                              : "border-mulberry-700/10 bg-white text-ink/65"
                           }`}
                         >
                           Link
@@ -219,8 +219,8 @@ export default function TugasSiswaPage() {
                           onClick={() => setTipeKumpul("pdf")}
                           className={`rounded-lg border px-3 py-2 text-xs font-bold transition-all ${
                             tipeKumpul === "pdf"
-                              ? "border-[#3d6687] bg-[#3d6687] text-white"
-                              : "border-[#3d6687]/10 bg-white text-[#1d3345]/65"
+                              ? "border-mulberry-700 bg-mulberry-700 text-white"
+                              : "border-mulberry-700/10 bg-white text-ink/65"
                           }`}
                         >
                           Unggah PDF
@@ -233,14 +233,14 @@ export default function TugasSiswaPage() {
                           value={linkUrl}
                           onChange={(e) => setLinkUrl(e.target.value)}
                           placeholder="https://drive.google.com/..."
-                          className="w-full rounded-xl border border-[#3d6687]/15 bg-white px-4 py-2.5 text-sm outline-none focus:border-[#4b7899]"
+                          className="w-full rounded-xl border border-mulberry-700/15 bg-white px-4 py-2.5 text-sm outline-none focus:border-mulberry-700"
                         />
                       ) : (
                         <input
                           type="file"
                           accept="application/pdf"
                           onChange={(e) => setPdfFile(e.target.files?.[0] ?? null)}
-                          className="w-full rounded-xl border border-[#3d6687]/15 bg-white px-4 py-2.5 text-sm outline-none file:mr-3 file:rounded-lg file:border-0 file:bg-[#3d6687] file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-white"
+                          className="w-full rounded-xl border border-mulberry-700/15 bg-white px-4 py-2.5 text-sm outline-none file:mr-3 file:rounded-lg file:border-0 file:bg-mulberry-700 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-white"
                         />
                       )}
 
@@ -248,13 +248,13 @@ export default function TugasSiswaPage() {
                         <button
                           onClick={() => handleKumpul(t._id)}
                           disabled={submitting}
-                          className="rounded-lg bg-[#3d6687] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#2f5573] disabled:opacity-60"
+                          className="rounded-lg bg-gold-500 px-4 py-2 text-xs font-bold text-[#3B0A1A] transition hover:bg-gold-400 disabled:opacity-60"
                         >
                           {submitting ? (uploadingLabel ?? "Mengirim...") : "Kirim Tugas"}
                         </button>
                         <button
                           onClick={() => setActiveSubmit(null)}
-                          className="rounded-lg px-4 py-2 text-xs font-bold text-[#1d3345]/60 hover:bg-[#1d3345]/5"
+                          className="rounded-lg px-4 py-2 text-xs font-bold text-ink/60 hover:bg-ink/5"
                         >
                           Batal
                         </button>
