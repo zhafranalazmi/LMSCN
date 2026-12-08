@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 /*
@@ -11,17 +11,33 @@ import { useRouter } from "next/navigation";
  * CSS 3D rotateY, 0.6 detik, sekali per pindah halaman — tanpa library
  * baru, tanpa Three.js, tanpa gambar berat.
  *
- * Mobile: bisa di-swipe ke kiri untuk masuk (touch), tombol emas besar.
- * Desktop: klik tombol emas.
- * prefers-reduced-motion: langsung pindah tanpa putaran.
+ * Perbaikan tumpuk (2026-12-09): panel depan membesar ~1.2x karena
+ * perspektif 3D (translateZ 150px) sehingga bocor ke bawah kartu dan
+ * menutupi subteks di bawahnya. Yang diperbaiki:
+ * - Hanya panel aktif yang terlihat: panel tidak aktif
+ *   visibility:hidden + opacity:0 + pointer-events:none. Panel Dashboard
+ *   tidak pernah ditampilkan di landing (itu yang bocor).
+ * - Scene overflow:hidden dengan tinggi tetap (lihat globals.css) dan
+ *   tiap panel inset 10%, supaya panel depan yang membesar karena
+ *   perspektif tetap muat di dalam kartu.
+ * - Tiap panel berlatar penuh dan buram (burgundy / putih / emas).
+ * - Drag mouse + swipe touch dalam satu handler pointer events
+ *   (ambang -50px ke kiri); teks tidak terseleksi saat drag.
+ *
+ * Mobile: swipe ke kiri (touch / pointer). Desktop: drag mouse ke kiri
+ * atau klik tombol emas. prefers-reduced-motion: langsung pindah
+ * tanpa putaran.
  */
 export default function CylinderGate() {
   const router = useRouter();
   const [spinning, setSpinning] = useState(false);
-  const touchX = useRef<number | null>(null);
+  const [dragging, setDragging] = useState(false);
+  const spinningRef = useRef(false);
+  const pointerStartX = useRef<number | null>(null);
+  const pointerId = useRef<number | null>(null);
 
   function goToLogin() {
-    if (spinning) return;
+    if (spinningRef.current) return;
     const reduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -29,34 +45,74 @@ export default function CylinderGate() {
       router.push("/login");
       return;
     }
+    spinningRef.current = true;
     setSpinning(true);
     window.setTimeout(() => router.push("/login"), 600);
   }
+  const goToLoginRef = useRef(goToLogin);
+  goToLoginRef.current = goToLogin;
 
-  function onTouchStart(e: React.TouchEvent) {
-    touchX.current = e.touches[0]?.clientX ?? null;
+  function resetPointer() {
+    pointerStartX.current = null;
+    pointerId.current = null;
+    setDragging(false);
   }
 
-  function onTouchEnd(e: React.TouchEvent) {
-    if (touchX.current === null) return;
-    const delta = (e.changedTouches[0]?.clientX ?? touchX.current) - touchX.current;
-    touchX.current = null;
-    // Swipe ke kiri = masuk ke login.
-    if (delta < -50) goToLogin();
+  // Pointer events: mouse drag + touch swipe dalam satu handler.
+  // pointerdown dicatat di scene; pointerup didengar di window supaya
+  // drag yang dilepas di luar kartu tetap selesai (tidak nyangkut).
+  function onPointerDown(e: React.PointerEvent) {
+    if (spinningRef.current || pointerId.current !== null) return;
+    pointerId.current = e.pointerId;
+    pointerStartX.current = e.clientX;
+    setDragging(true);
   }
+
+  useEffect(() => {
+    function onWindowPointerUp(e: PointerEvent) {
+      if (pointerId.current !== e.pointerId || pointerStartX.current === null)
+        return;
+      const delta = e.clientX - pointerStartX.current;
+      resetPointer();
+      // Drag / swipe ke kiri = masuk ke login.
+      if (delta < -50) goToLoginRef.current();
+    }
+    function onWindowPointerCancel(e: PointerEvent) {
+      if (pointerId.current !== e.pointerId) return;
+      resetPointer();
+    }
+    window.addEventListener("pointerup", onWindowPointerUp);
+    window.addEventListener("pointercancel", onWindowPointerCancel);
+    return () => {
+      window.removeEventListener("pointerup", onWindowPointerUp);
+      window.removeEventListener("pointercancel", onWindowPointerCancel);
+    };
+  }, []);
+
+  // Panel yang terlihat: saat diam hanya Landing. Saat berputar, panel
+  // Login ikut terlihat karena sedang berputar masuk. Panel Dashboard
+  // selalu tersembunyi — tidak pernah dipakai di landing.
+  const hiddenFace = "invisible opacity-0 pointer-events-none";
+  const visibleFace = "visible opacity-100";
 
   return (
     <div
-      className="cylinder-scene w-full max-w-md"
-      onTouchStart={onTouchStart}
-      onTouchEnd={onTouchEnd}
+      className={`cylinder-scene w-full max-w-md select-none ${
+        dragging ? "cursor-grabbing" : "cursor-grab"
+      }`}
+      onPointerDown={onPointerDown}
     >
       <div
-        className={`cylinder mx-auto aspect-[4/5] w-full max-w-sm sm:aspect-[4/3] sm:max-w-md ${spinning ? "cylinder-spin" : ""}`}
+        className={`cylinder mx-auto h-[560px] w-full max-w-sm sm:h-[460px] sm:max-w-md ${
+          spinning ? "cylinder-spin" : ""
+        }`}
         aria-live="polite"
       >
-        {/* Panel 1 — Landing */}
-        <div className="cylinder-face flex flex-col items-center justify-center bg-burgundy-700 p-6 text-center text-white shadow-xl [transform:rotateY(0deg)_translateZ(150px)] sm:[transform:rotateY(0deg)_translateZ(190px)]">
+        {/* Panel 1 — Landing (aktif) */}
+        <div
+          className={`cylinder-face flex flex-col items-center justify-center bg-burgundy-700 p-6 text-center text-white shadow-xl [transform:rotateY(0deg)_translateZ(150px)] ${visibleFace}`}
+          aria-hidden={spinning}
+        >
           <span className="mb-3 text-xs font-semibold uppercase tracking-widest text-gold-300">
             Portal Pembelajaran
           </span>
@@ -80,8 +136,13 @@ export default function CylinderGate() {
           </span>
         </div>
 
-        {/* Panel 2 — Login (pratinjau, putar 120°) */}
-        <div className="cylinder-face flex flex-col items-center justify-center border-2 border-burgundy-700 bg-white p-6 text-center text-burgundy-700 shadow-xl [transform:rotateY(120deg)_translateZ(150px)] sm:[transform:rotateY(120deg)_translateZ(190px)]">
+        {/* Panel 2 — Login (pratinjau, putar 120°; hanya terlihat saat berputar masuk) */}
+        <div
+          className={`cylinder-face flex flex-col items-center justify-center border-2 border-burgundy-700 bg-white p-6 text-center text-burgundy-700 shadow-xl [transform:rotateY(120deg)_translateZ(150px)] ${
+            spinning ? visibleFace : hiddenFace
+          }`}
+          aria-hidden={!spinning}
+        >
           <p className="font-display text-2xl font-bold">Masuk</p>
           <p className="mt-2 text-sm text-burgundy-700/70">
             Portal Pembelajaran · SMK Citra Negara
@@ -91,8 +152,11 @@ export default function CylinderGate() {
           </span>
         </div>
 
-        {/* Panel 3 — Dashboard (pratinjau, putar 240°) */}
-        <div className="cylinder-face flex flex-col items-center justify-center bg-gold-500 p-6 text-center text-[#3B0A1A] shadow-xl [transform:rotateY(240deg)_translateZ(150px)] sm:[transform:rotateY(240deg)_translateZ(190px)]">
+        {/* Panel 3 — Dashboard (selalu tersembunyi; sebelumnya bocor ke bawah kartu) */}
+        <div
+          className={`cylinder-face flex flex-col items-center justify-center bg-gold-500 p-6 text-center text-[#3B0A1A] shadow-xl [transform:rotateY(240deg)_translateZ(150px)] ${hiddenFace}`}
+          aria-hidden="true"
+        >
           <p className="font-display text-2xl font-bold">Dashboard</p>
           <p className="mt-2 text-sm font-semibold">
             Materi • Tugas • Asesmen • Nilai

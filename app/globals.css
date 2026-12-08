@@ -509,9 +509,18 @@ textarea:not(:disabled),
 /* --- Cylinder carousel (efek No. 9): Landing -> Login, 0.6 detik ---
    3 panel (Landing / Login / Dashboard) diputar seperti silinder
    dengan CSS 3D rotateY. Sekali per pindah halaman, tidak berputar terus. */
+/* Perbaikan tumpuk (2026-12-09): panel depan membesar karena perspektif
+   3D (translateZ 150px), jadi scene harus overflow:hidden dengan tinggi
+   tetap dan panel inset 10% supaya panel yang membesar tetap muat di
+   dalam kartu. Perspektif diperbesar ke 1200px supaya pembesarannya
+   lebih kecil. user-select:none + touch-action:pan-y supaya drag mouse /
+   swipe touch tidak menyeleksi teks dan scroll vertikal tetap jalan. */
 .cylinder-scene {
-  perspective: 900px;
-  overflow: visible;
+  perspective: 1200px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
 }
 .cylinder {
   position: relative;
@@ -520,7 +529,7 @@ textarea:not(:disabled),
 }
 .cylinder-face {
   position: absolute;
-  inset: 0;
+  inset: 10%;
   backface-visibility: hidden;
   border-radius: 1rem;
 }
