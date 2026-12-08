@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 import { LogOut } from "lucide-react";
 import MobileNav, { type MobileNavItem } from "@/components/shared/MobileNav";
+import PageTransition from "@/components/shared/PageTransition";
 import PortalSwitcher from "@/components/shared/PortalSwitcher";
 import ThemeToggle from "@/components/shared/ThemeToggle";
 import { useSuperAdmin } from "@/components/shared/SuperAdminContext";
@@ -31,9 +32,9 @@ export default function DashboardShell({
     href === rootHref ? pathname === href : pathname.startsWith(href);
 
   return (
-    <div className="dash min-h-screen bg-cream-100 dark:bg-[#1A1417] text-[#272125] dark:text-[#F5EAEB] transition-colors duration-150">
-      {/* Desktop Sidebar: Soft Stone in Light, Warm Charcoal in Dark */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-mulberry-900 bg-mulberry-800 dark:bg-[#21191D] md:flex transition-colors duration-150">
+    <div className="dash min-h-screen bg-white dark:bg-[#1A1417] text-burgundy-900 dark:text-[#F5EAEB] transition-colors duration-150">
+      {/* Desktop Sidebar: burgundy pekat (#7A0C28 family). Mobile: bottom nav + hamburger (MobileNav). */}
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-burgundy-900 bg-burgundy-800 dark:bg-[#21191D] md:flex transition-colors duration-150">
         <div className="flex items-center gap-3 border-b border-white/10 dark:border-[#38272E] px-5 py-5">
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 font-display text-sm font-bold text-white shadow-xs">
             CN
@@ -117,7 +118,7 @@ export default function DashboardShell({
       </aside>
 
       {/* Top Header */}
-      <header className="fixed left-64 right-0 top-0 z-30 hidden h-16 items-center justify-between border-b border-mulberry-700/10 dark:border-[#38272E] bg-cream-50 dark:bg-[#21191D] px-6 md:flex transition-colors duration-150">
+      <header className="fixed left-64 right-0 top-0 z-30 hidden h-16 items-center justify-between border-b border-burgundy-700/10 dark:border-[#38272E] bg-white dark:bg-[#21191D] px-6 md:flex transition-colors duration-150">
         <div className="text-xs font-medium text-[#796E72] dark:text-[#C5B6B9]">
           Tahun Ajaran 2026/2027 • <span className="font-semibold text-[#1C1917] dark:text-[#FDF5F6]">Semester Ganjil</span>
         </div>
@@ -136,9 +137,10 @@ export default function DashboardShell({
       {/* Mobile Top Header + Mobile Bottom Navigation Bar */}
       <MobileNav items={items} roleLabel={displayRole} initials={displayInitials} />
 
-      {/* Content wrapper with safe bottom padding for Mobile Navigation Bar */}
+      {/* Content wrapper with safe bottom padding for Mobile Navigation Bar.
+          PageTransition: clip-path reveal (0.4 detik) di setiap ganti halaman. */}
       <div className="px-3 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-3 md:ml-64 md:px-6 md:pb-8 md:pt-20">
-        {children}
+        <PageTransition>{children}</PageTransition>
       </div>
     </div>
   );

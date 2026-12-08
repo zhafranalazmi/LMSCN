@@ -433,3 +433,115 @@ textarea:not(:disabled),
   transition-duration: 150ms;
   transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+
+/* ==========================================================================
+   REDESIGN 2026-12-09 — 3 warna utama saja: burgundy #7A0C28, putih #FFFFFF,
+   emas #C9A227 (CTA utama). Tanpa krem / pastel sebagai latar.
+   Mobile first: 1 kolom, tombol emas besar (min. 48px) dan mudah ditekan.
+   Transisi di setiap ganti halaman, CSS saja, tanpa library baru.
+   ========================================================================== */
+
+/* --- Latar putih: timpa sisa latar krem / abu muda dari aturan lama --- */
+.dash [class*="bg-[#f8fafb]"] { background-color: #FFFFFF !important; }
+.dash [class*="bg-[#f5f6f6]"] { background-color: #FFFFFF !important; }
+.dash [class*="bg-[#FBF7F0]"] { background-color: #FFFFFF !important; }
+.dash [class*="bg-[#F5EDDE]"] { background-color: #FFFFFF !important; }
+.dash [class*="bg-[#FAF7F8]"] { background-color: #FFFFFF !important; }
+.dash [class*="bg-[#F5F1F2]"] { background-color: #FFFFFF !important; }
+/* Teks burgundy pekat (dulu #9F1239) */
+.dash [class*="text-[#9F1239]"] { color: #7A0C28 !important; }
+.dash [class*="text-[#272125]"] { color: #4A0716 !important; }
+.dash [class*="text-[#1C1917]"] { color: #4A0716 !important; }
+.dash [class*="text-[#796E72]"] { color: rgba(122, 12, 40, 0.62) !important; }
+.dash [class*="text-[#57534E]"] { color: rgba(122, 12, 40, 0.72) !important; }
+
+/* --- Tombol emas besar, mobile first --- */
+.btn-gold {
+  min-height: 48px;
+  min-width: 48px;
+}
+@media (max-width: 767px) {
+  .btn-gold {
+    width: 100%;
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+    font-size: 1rem;
+    border-radius: 9999px;
+  }
+}
+
+/* --- Transisi halaman: clip-path reveal (0.4 detik) --- */
+/* Keyframes didefinisikan di sini (bukan hanya di tailwind.config),
+   supaya class .page-reveal / .stack-item / .cylinder-spin selalu jalan. */
+@keyframes clip-reveal {
+  0% { clip-path: inset(0 0 100% 0); opacity: 0; }
+  100% { clip-path: inset(0 0 0% 0); opacity: 1; }
+}
+@keyframes stack-in {
+  0% { transform: translateY(14px) scale(0.98); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes cylinder-spin {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(-120deg); }
+}
+@keyframes cylinder-spin-back {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(120deg); }
+}
+@layer components {
+  .page-reveal {
+    animation: clip-reveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  /* Object stack momentum — kartu menumpuk masuk, delay per kartu. */
+  .stack-item {
+    animation: stack-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--stack-i, 0) * 60ms);
+  }
+  .stack-item:nth-child(1) { --stack-i: 0; }
+  .stack-item:nth-child(2) { --stack-i: 1; }
+  .stack-item:nth-child(3) { --stack-i: 2; }
+  .stack-item:nth-child(4) { --stack-i: 3; }
+  .stack-item:nth-child(5) { --stack-i: 4; }
+  .stack-item:nth-child(6) { --stack-i: 5; }
+}
+
+/* --- Cylinder carousel (efek No. 9): Landing -> Login, 0.6 detik ---
+   3 panel (Landing / Login / Dashboard) diputar seperti silinder
+   dengan CSS 3D rotateY. Sekali per pindah halaman, tidak berputar terus. */
+.cylinder-scene {
+  perspective: 900px;
+  overflow: visible;
+}
+.cylinder {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.cylinder-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 1rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cylinder-spin {
+    animation: cylinder-spin 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .cylinder-spin-back {
+    animation: cylinder-spin-back 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* --- Hormati prefers-reduced-motion: tanpa animasi sama sekali --- */
+@media (prefers-reduced-motion: reduce) {
+  .page-reveal,
+  .stack-item,
+  .cylinder-spin,
+  .cylinder-spin-back {
+    animation: none !important;
+  }
+  .cylinder {
+    transform: none !important;
+  }
+}
