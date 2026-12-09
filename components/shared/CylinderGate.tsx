@@ -116,33 +116,79 @@ export default function CylinderGate() {
       onPointerDown={onPointerDown}
     >
       <div
-        className={`cylinder mx-auto h-[300px] w-full ${
+        className={`cylinder mx-auto h-[460px] w-full sm:h-[440px] ${
           spinning ? "cylinder-spin" : ""
         }`}
         aria-live="polite"
       >
         {/* Panel 1 — Landing (aktif): transparan, tanpa kotak — teks
-            langsung di atas latar burgundy hero, rata tengah. Hallmark:
-            tanpa eyebrow, tanpa petunjuk geser, headline 5 kata, satu
-            kalimat 9 kata, gap antar elemen rata 20px. */}
+            langsung di atas latar burgundy hero, rata tengah. Layout
+            hero tetap 1 kolom di tengah; yang ditambah di sini hanya
+            isi supaya tidak sepi: garis emas di atas judul, jarak
+            antar elemen dibuat bervariasi (bukan rata 20px), deret
+            kecil isi portal di bawah tombol, dan penanda silinder
+            yang menunjukkan ketiga panelnya. */}
         <div
-          className={`cylinder-face flex flex-col items-center justify-center gap-5 bg-transparent px-4 text-center text-white [transform:rotateY(0deg)_translateZ(150px)] ${visibleFace}`}
+          className={`cylinder-face flex flex-col items-center justify-center bg-transparent px-4 text-center text-white [transform:rotateY(0deg)_translateZ(150px)] ${visibleFace}`}
           aria-hidden={spinning}
         >
-          <p className="text-balance font-display text-3xl font-bold leading-tight sm:text-4xl">
+          <span className="gold-rule" aria-hidden="true" />
+          <p className="mt-5 text-balance font-display text-3xl font-bold leading-tight sm:text-4xl">
             Satu portal, semua proses belajar
           </p>
-          <p className="max-w-md text-balance text-sm leading-relaxed text-white/80 sm:text-base">
+          <p className="mt-4 max-w-md text-balance text-sm leading-relaxed text-white/80 sm:text-base">
             Materi, tugas, asesmen, dan nilai dalam satu portal.
           </p>
           <button
             type="button"
             onClick={goToLogin}
             disabled={spinning}
-            className="inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-gold-500 px-7 py-3 text-[15px] font-bold text-[#3B0A1A] shadow-md transition-colors hover:bg-gold-400 disabled:opacity-70 sm:w-auto"
+            className="mt-8 inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-gold-500 px-7 py-3 text-[15px] font-bold text-[#3B0A1A] shadow-md transition-colors hover:bg-gold-400 disabled:opacity-70 sm:w-auto"
           >
             Masuk ke Portal Pembelajaran
           </button>
+          {/* Isi portal yang sudah ada, sebagai deret kecil dengan
+              titik warna pemanis (bukan fitur baru). */}
+          <p className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-semibold text-white/75">
+            <span>
+              <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-accent-blue" aria-hidden="true" />
+              Materi
+            </span>
+            <span>
+              <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-accent-green" aria-hidden="true" />
+              Tugas
+            </span>
+            <span>
+              <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-accent-orange" aria-hidden="true" />
+              Asesmen
+            </span>
+            <span>
+              <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-accent-red" aria-hidden="true" />
+              Nilai
+            </span>
+          </p>
+          {/* Penanda silinder: ketiga panelnya terlihat, panel aktif
+              emas, sisanya putih redup. Bukan tombol, hanya penanda. */}
+          <div className="mt-6 flex items-center gap-4 text-[11px] font-semibold text-white/50" aria-hidden="true">
+            <span className="flex flex-col items-center gap-1.5">
+              <span className="h-1 w-8 rounded-full bg-gold-500" />
+              Landing
+            </span>
+            <span className="flex flex-col items-center gap-1.5">
+              <span className="h-1 w-8 rounded-full bg-white/40" />
+              Masuk
+            </span>
+            <span className="flex flex-col items-center gap-1.5">
+              <span className="h-1 w-8 rounded-full bg-white/40" />
+              Dashboard
+            </span>
+          </div>
+          <a
+            href="#peran"
+            className="mt-5 text-xs font-semibold text-white/75 underline decoration-white/40 underline-offset-4 transition-colors hover:text-white"
+          >
+            Lihat peran di sekolah
+          </a>
         </div>
 
         {/* Panel 2 — Login (pratinjau, putar 120°; hanya terlihat saat berputar masuk).

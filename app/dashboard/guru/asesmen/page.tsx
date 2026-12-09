@@ -225,11 +225,11 @@ export default function AsesmenPage() {
   const tidakBisaBuat = mapelSaya.length === 0 || !pengajaranSaya.some((item) => item.kelas.length > 0);
 
   return (
-    <main className="min-h-full space-y-6">
+    <main className="min-h-full space-y-8">
       {/* Header */}
-      <section className="hm-head">
+      <section className="page-head">
         <div className="space-y-1">
-          <h1 className="font-display text-2xl font-bold tracking-tight text-burgundy-900 sm:text-3xl">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-burgundy-900 sm:text-4xl">
             Asesmen
           </h1>
           <p className="text-xs text-burgundy-900/60 sm:text-sm">
@@ -248,14 +248,14 @@ export default function AsesmenPage() {
       {!tidakBisaBuat && !showForm && (
         <button
           onClick={() => setShowForm(true)}
-          className="mb-6 rounded-lg bg-gold-500 px-6 py-3 text-sm font-bold text-[#3B0A1A] transition-[color,background-color,border-color,box-shadow,transform] hover:bg-gold-400 active:scale-[0.98]"
+          className="btn-gold mb-6 rounded-lg bg-gold-500 px-6 py-3 text-sm font-bold text-[#3B0A1A] transition-[color,background-color,border-color,box-shadow,transform] hover:bg-gold-400 active:scale-[0.98]"
         >
           + Buat Asesmen Baru
         </button>
       )}
 
       {!tidakBisaBuat && showForm && (
-        <section className="mb-6">
+        <section className="mb-6 sm:ml-6">
           <div className="mb-5 flex items-center justify-between">
             <div>
               <h2 className="text-base font-bold text-ink">Asesmen Baru</h2>
@@ -263,7 +263,7 @@ export default function AsesmenPage() {
             </div>
             <button
               onClick={resetForm}
-              className="rounded-lg px-3 py-2 text-xs font-bold text-ink/60 hover:bg-ink/5"
+              className="min-h-12 rounded-lg px-3 py-2 text-xs font-bold text-ink/60 hover:bg-ink/5"
             >
               Batal
             </button>
@@ -271,7 +271,7 @@ export default function AsesmenPage() {
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="mb-2 block hm-label">
+              <label className="mb-2 block meta">
                 Judul Asesmen
               </label>
               <input
@@ -284,7 +284,7 @@ export default function AsesmenPage() {
             </div>
 
             <div>
-              <label className="mb-2 block hm-label">
+              <label className="mb-2 block meta">
                 Deskripsi (opsional)
               </label>
               <textarea
@@ -298,7 +298,7 @@ export default function AsesmenPage() {
 
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
-                <label className="mb-2 block hm-label">
+                <label className="mb-2 block meta">
                   Mapel
                 </label>
                 <select
@@ -313,7 +313,7 @@ export default function AsesmenPage() {
               </div>
 
               <div>
-                <label className="mb-2 block hm-label">
+                <label className="mb-2 block meta">
                   Kelas
                 </label>
                 <select
@@ -328,7 +328,7 @@ export default function AsesmenPage() {
               </div>
 
               <div>
-                <label className="mb-2 block hm-label">
+                <label className="mb-2 block meta">
                   Durasi (menit)
                 </label>
                 <input
@@ -343,7 +343,7 @@ export default function AsesmenPage() {
             </div>
 
             {/* Import dari Word */}
-            <div className="rounded-lg border border-dashed border-mulberry-700/20 bg-cream-100 p-4">
+            <div className="rounded-lg border border-dashed border-mulberry-700/20 bg-cream-100 p-5">
               <p className="mb-2 text-sm font-bold text-ink">Import Soal dari Word (.docx)</p>
               <p className="mb-3 text-xs text-ink/50">
                 Format mengikuti ekspor bank soal CBT: setiap soal diawali <span className="font-mono">Q1&gt;:</span>,
@@ -366,15 +366,15 @@ export default function AsesmenPage() {
             </div>
 
             {/* Daftar Soal */}
-            <div className="space-y-4">
+            <div className="space-y-5">
               <div className="flex items-center justify-between">
-                <label className="hm-label">
+                <label className="meta">
                   Soal ({soalForm.length})
                 </label>
               </div>
 
               {soalForm.map((s, index) => (
-                <div key={index} className="rounded-lg border border-mulberry-700/10 bg-cream-100 p-4">
+                <div key={index} className={`rounded-lg border border-mulberry-700/10 bg-cream-100 ${index === 0 ? "p-5" : "p-4"}`}>
                   <div className="mb-3 flex items-center justify-between">
                     <span className="rounded-full bg-mulberry-700/10 px-3 py-1 text-xs font-bold text-mulberry-700">
                       Soal {index + 1} · {s.tipe === "pg" ? "Pilihan Ganda" : "Esai"}
@@ -383,7 +383,7 @@ export default function AsesmenPage() {
                       <button
                         type="button"
                         onClick={() => hapusSoal(index)}
-                        className="text-xs font-bold text-red-600 hover:underline"
+                        className="min-h-12 rounded-lg px-3 py-2 text-xs font-bold text-red-600 hover:underline"
                       >
                         Hapus Soal
                       </button>
@@ -422,9 +422,9 @@ export default function AsesmenPage() {
                               type="button"
                               onClick={() => hapusPilihan(index, pi)}
                               aria-label="Hapus pilihan"
-                              className="text-xs font-bold text-red-600"
+                              className="flex min-h-12 min-w-12 items-center justify-center text-xs font-bold text-red-600"
                             >
-                              <X size={14} aria-hidden="true" />
+                              <X size={20} aria-hidden="true" />
                             </button>
                           )}
                         </div>
@@ -432,7 +432,7 @@ export default function AsesmenPage() {
                       <button
                         type="button"
                         onClick={() => tambahPilihan(index)}
-                        className="text-xs font-bold text-mulberry-700 hover:underline"
+                        className="min-h-12 text-xs font-bold text-mulberry-700 hover:underline"
                       >
                         + Tambah Pilihan
                       </button>
@@ -459,14 +459,14 @@ export default function AsesmenPage() {
                 <button
                   type="button"
                   onClick={() => tambahSoal("pg")}
-                  className="rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
+                  className="min-h-12 rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
                 >
                   + Soal Pilihan Ganda
                 </button>
                 <button
                   type="button"
                   onClick={() => tambahSoal("esai")}
-                  className="rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
+                  className="min-h-12 rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
                 >
                   + Soal Esai
                 </button>
@@ -476,7 +476,7 @@ export default function AsesmenPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-lg bg-gold-500 px-6 py-3 text-sm font-bold text-[#3B0A1A] transition-[color,background-color,border-color,box-shadow,transform] hover:bg-gold-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+              className="btn-gold rounded-lg bg-gold-500 px-6 py-3 text-sm font-bold text-[#3B0A1A] transition-[color,background-color,border-color,box-shadow,transform] hover:bg-gold-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? "Menyimpan..." : "Simpan Asesmen"}
             </button>
@@ -491,13 +491,14 @@ export default function AsesmenPage() {
       )}
 
       {/* Daftar Asesmen */}
-      <section className="hm-ledger">
-        <div className="flex flex-col gap-3 border-b border-mulberry-700/10 bg-cream-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <section className="record-list">
+        <div className="spot flex flex-col gap-3 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
-            <p className="hm-label">Daftar aktif</p>
-            <h2 className="mt-1 text-lg font-bold text-ink">Asesmen yang Dibuat</h2>
+            <p className="meta">Daftar aktif</p>
+            <h2 className="mt-1 text-lg font-bold text-white">Asesmen yang Dibuat</h2>
+            <div className="gold-rule mt-3" aria-hidden="true" />
           </div>
-          <span className="w-fit rounded-full bg-mulberry-700 px-3 py-1.5 text-xs font-bold text-white">
+          <span className="w-fit rounded-full bg-white px-3 py-1.5 text-xs font-bold text-mulberry-700">
             {asesmenList.length} Asesmen
           </span>
         </div>
@@ -505,7 +506,7 @@ export default function AsesmenPage() {
         <div className="p-5 sm:p-6">
           {loading && (
             <div className="py-10 text-center">
-              <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-mulberry-700/20 border-t-mulberry-700" />
+              <div className="mx-auto mb-3 h-10 w-10 animate-spin rounded-full border-4 border-mulberry-700/20 border-t-mulberry-700" />
               <p className="text-sm text-ink/50">Memuat asesmen...</p>
             </div>
           )}
@@ -518,7 +519,7 @@ export default function AsesmenPage() {
             </div>
           )}
 
-          <div className="space-y-3">
+          <div className="space-y-4">
             {asesmenList.map((a) => (
               <div
                 key={a._id}
@@ -542,21 +543,20 @@ export default function AsesmenPage() {
                 <div className="flex items-center gap-2">
                   <Link
                     href={`/dashboard/guru/asesmen/${a._id}`}
-                    className="rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
+                    className="flex min-h-12 items-center rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
                   >
                     Lihat Hasil
                   </Link>
                   <a
-    href={`/api/guru/asesmen/${a._id}/export`}
-   download
-   className="rounded-lg border border-emerald-200 px-3 py-2 text-xs font-bold text-emerald-700 transition-colors hover:bg-emerald-50"
->
-  Unduh Excel
-  </a>
+                    href={`/api/guru/asesmen/${a._id}/export`}
+                    download
+                    className="flex min-h-12 items-center rounded-lg border border-emerald-200 px-3 py-2 text-xs font-bold text-emerald-700 transition-colors hover:bg-emerald-50"
+                  >
+                    Unduh Excel
+                  </a>
                   <button
                     onClick={() => handleDelete(a._id)}
-                    className="rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-600 transition-colors hover:bg-red-50"
-                    
+                    className="min-h-12 rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-600 transition-colors hover:bg-red-50"
                   >
                     Hapus
                   </button>

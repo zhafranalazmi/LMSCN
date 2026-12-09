@@ -41,11 +41,15 @@ export default function GuruDashboard() {
     },
   ];
 
+  const spotlight = menu[0];
+  const SpotlightIcon = spotlight.icon;
+  const rest = menu.slice(1);
+
   return (
-    <main className="min-h-full space-y-6">
-      {/* Kepala halaman polos — bukan kartu. Tanpa eyebrow (gate 54). */}
-      <section className="hm-head">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <main className="min-h-full space-y-8">
+      {/* Kepala halaman polos dengan hairline di bawahnya. */}
+      <section className="page-head">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-1">
             <GreetingLine />
             <h1 className="font-display text-2xl font-bold tracking-tight text-burgundy-900 sm:text-3xl">
@@ -64,18 +68,37 @@ export default function GuruDashboard() {
         </div>
       </section>
 
-      {/* Menu sebagai daftar beraturan (Coral "Records as an index"):
-          ikon sebaris, judul, teks, dipisah hairline — bukan tiga ubin
-          sama besar dengan ikon di atas judul (gate 3). */}
-      <section className="hm-ledger" aria-label="Menu guru">
-        {menu.map((item, i) => {
+      {/* Sorotan: satu band burgundy untuk menu yang paling sering
+          dibuka guru (Kelas Saya). Alasan: tiap layar butuh satu titik
+          fokus, dan band ini yang memegangnya. */}
+      <section aria-label="Menu utama guru">
+        <Link href={spotlight.href} className="spot stack-item block p-6 sm:p-7">
+          <span className="gold-rule mb-4 block" aria-hidden="true" />
+          <span className="flex items-start gap-4">
+            <SpotlightIcon size={32} aria-hidden="true" className="mt-0.5 shrink-0 text-gold-400" />
+            <span className="min-w-0 flex-1">
+              <span className="block font-display text-xl font-bold text-white">
+                {spotlight.title}
+              </span>
+              <span className="mt-1 block text-sm leading-relaxed text-white/85">
+                {spotlight.desc}
+              </span>
+            </span>
+            <span className="meta hidden shrink-0 sm:block">{spotlight.tag}</span>
+          </span>
+        </Link>
+      </section>
+
+      {/* Menu lain sebagai daftar catatan, bukan ubin yang sama besar. */}
+      <section className="record-list" aria-label="Menu guru lainnya">
+        {rest.map((item, i) => {
           const Icon = item.icon;
           return (
             <Link
               key={item.title}
               href={item.href}
               style={{ "--stack-i": i } as React.CSSProperties}
-              className="stack-item hm-ledger-row group"
+              className="stack-item record-row group"
             >
               <Icon
                 size={20}
@@ -90,7 +113,7 @@ export default function GuruDashboard() {
                   {item.desc}
                 </span>
               </span>
-              <span className="hm-label shrink-0">{item.tag}</span>
+              <span className="meta shrink-0">{item.tag}</span>
             </Link>
           );
         })}

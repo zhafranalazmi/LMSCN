@@ -97,7 +97,7 @@ export default function NilaiReportPanel({ roleLabel }: { roleLabel: string }) {
 
   return (
     <main className="min-h-full space-y-6">
-      <section className="hm-head">
+      <section className="page-head">
         <div className="space-y-1">
           <h1 className="font-display text-2xl font-bold tracking-tight text-burgundy-900 sm:text-3xl">Rekap Nilai</h1>
           <p className="text-xs text-burgundy-900/60 sm:text-sm">
@@ -106,8 +106,8 @@ export default function NilaiReportPanel({ roleLabel }: { roleLabel: string }) {
         </div>
       </section>
 
-      <section className="mb-6 max-w-4xl">
-        <div className="grid gap-4 sm:grid-cols-[minmax(200px,0.8fr)_minmax(240px,1.2fr)]">
+      <section className="mb-8 max-w-4xl sm:ml-12">
+        <div className="grid gap-6 sm:grid-cols-[minmax(200px,0.8fr)_minmax(240px,1.2fr)]">
           <label className="block text-sm font-semibold text-ink">
             Pilihan rekap
             <select
@@ -155,7 +155,7 @@ export default function NilaiReportPanel({ roleLabel }: { roleLabel: string }) {
               onClick={downloadRows}
               className="inline-flex items-center gap-2 rounded-lg border border-mulberry-700/20 px-5 py-3 text-sm font-bold text-mulberry-700 transition-colors hover:bg-mulberry-700/5"
             >
-              <Download size={17} aria-hidden="true" />
+              <Download size={20} aria-hidden="true" />
               Unduh Excel
             </button>
           )}
@@ -165,10 +165,10 @@ export default function NilaiReportPanel({ roleLabel }: { roleLabel: string }) {
       </section>
 
       {sudahMuat && (
-        <section className="hm-ledger">
-          <div className="flex items-center justify-between border-b border-mulberry-700/10 px-5 py-4 sm:px-6">
-            <h2 className="text-lg font-bold text-ink">Hasil Rekap</h2>
-            <span className="rounded-full bg-mulberry-700 px-3 py-1.5 text-xs font-bold text-white">{rows.length} Data</span>
+        <section className="record-list">
+          <div className="spot flex items-center justify-between px-5 py-5 sm:px-6">
+            <h2 className="text-xl font-bold text-white">Hasil Rekap</h2>
+            <span className="rounded-full bg-gold-500 px-3 py-1.5 text-xs font-bold text-[#3B0A1A]">{rows.length} Data</span>
           </div>
           {loadingRows ? (
             <p className="px-6 py-10 text-center text-sm text-ink/60">Memuat nilai...</p>
@@ -177,7 +177,7 @@ export default function NilaiReportPanel({ roleLabel }: { roleLabel: string }) {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[1050px] text-sm">
-                <thead className="text-left hm-label">
+                <thead className="meta text-left">
                   <tr>
                     <th className="px-4 py-3 font-bold">Nama Siswa</th>
                     <th className="px-4 py-3 font-bold">Kelas</th>

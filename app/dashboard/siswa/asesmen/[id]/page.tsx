@@ -170,13 +170,14 @@ export default function KerjakanAsesmenPage() {
     return (
       <LayarPenuh>
         <main className="flex min-h-full items-center justify-center p-4">
-          <div className="w-full max-w-lg rounded-lg border border-mulberry-700/10 bg-white p-8 text-center">
-            <span className="mb-3 inline-flex rounded-full bg-mulberry-700/10 px-3 py-1 hm-label">
+          <div className="w-full max-w-lg rounded-lg border border-mulberry-700/10 bg-white p-6 text-center sm:p-10">
+            <span className="meta mb-3 inline-flex rounded-full bg-mulberry-700/10 px-3 py-1">
               Siap mengerjakan
             </span>
-            <h1 className="mb-2 font-display text-2xl font-bold text-ink">
+            <h1 className="mb-2 font-display text-2xl font-bold text-ink sm:text-3xl">
               {asesmen.judul}
             </h1>
+            <div className="gold-rule mx-auto mb-4" aria-hidden="true" />
             <p className="mb-6 text-sm text-ink/60">
               {asesmen.soal.length} soal · {asesmen.durasiMenit} menit. Ujian akan tampil
               dalam layar penuh dan waktu mulai berjalan setelah Anda menekan tombol di bawah.
@@ -239,18 +240,22 @@ export default function KerjakanAsesmenPage() {
         )}
 
         {/* Soal */}
-        <div className="space-y-4">
+        <div className="space-y-6">
           {asesmen.soal.map((s, index) => (
             <section
               key={s._id}
-              className="rounded-lg border border-mulberry-700/10 bg-white p-5 sm:p-6"
+              className={`rounded-lg border bg-white ${
+                index === 0
+                  ? "border-mulberry-700/25 p-6 sm:p-7"
+                  : "border-mulberry-700/10 p-5 sm:p-6"
+              }`}
             >
               <div className="mb-3 flex items-center justify-between">
                 <span className="rounded-full bg-mulberry-700/10 px-3 py-1 text-xs font-bold text-mulberry-700">
                   Soal {index + 1}
                 </span>
               </div>
-              <p className="mb-4 font-semibold text-ink">{s.pertanyaan}</p>
+              <p className={index === 0 ? "mb-4 text-lg font-semibold text-ink" : "mb-4 font-semibold text-ink"}>{s.pertanyaan}</p>
 
               {s.tipe === "pg" ? (
                 <div className="space-y-2">
@@ -294,7 +299,7 @@ export default function KerjakanAsesmenPage() {
         <button
           onClick={handleSubmit}
           disabled={submitting}
-          className="mt-4 w-full rounded-lg bg-gold-500 px-6 py-4 text-sm font-bold text-[#3B0A1A] transition-colors hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-8 w-full rounded-lg bg-gold-500 px-6 py-4 text-sm font-bold text-[#3B0A1A] transition-colors hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? "Mengumpulkan..." : "Kumpulkan Jawaban"}
         </button>

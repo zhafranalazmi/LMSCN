@@ -163,7 +163,7 @@ export default function KelasPage() {
   return (
     <main className="min-h-full space-y-6">
       {/* Header */}
-      <section className="hm-head">
+      <section className="page-head">
         <div className="space-y-1">
           <h1 className="font-display text-2xl font-bold tracking-tight text-burgundy-900 sm:text-3xl">
             Manajemen Kelas
@@ -175,9 +175,9 @@ export default function KelasPage() {
       </section>
 
       {/* Form Tambah */}
-      <section className="mb-6">
+      <section className="mb-8 sm:ml-6">
         <div className="mb-5 flex flex-col gap-1">
-          <h2 className="text-base font-bold text-ink">Tambah Kelas Baru</h2>
+          <h2 className="text-lg font-bold text-ink">Tambah Kelas Baru</h2>
           <p className="text-sm text-ink/55">
             Pilih tingkat dan jurusan untuk membuat kelas baru.
           </p>
@@ -186,7 +186,7 @@ export default function KelasPage() {
         <form onSubmit={handleSubmit} className="flex flex-col gap-4 lg:flex-row lg:items-end">
           <div className="grid flex-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-2 block hm-label">
+              <label className="meta mb-2 block">
                 Tingkat
               </label>
               <select
@@ -203,7 +203,7 @@ export default function KelasPage() {
             </div>
 
             <div>
-              <label className="mb-2 block hm-label">
+              <label className="meta mb-2 block">
                 Jurusan
               </label>
               <select
@@ -258,12 +258,12 @@ export default function KelasPage() {
       )}
 
       {!loading && groupKeys.length > 0 && (
-        <section className="space-y-5">
+        <section className="space-y-8">
           {/* Filter Jurusan */}
-          <div className="hm-ledger">
-            <div className="mb-3 flex items-center justify-between gap-3">
+          <div className="record-list sm:ml-12">
+            <div className="mb-4 flex items-center justify-between gap-3">
               <div>
-                <h2 className="font-bold text-ink">Kelompok Kelas</h2>
+                <h2 className="text-lg font-bold text-ink">Kelompok Kelas</h2>
                 <p className="text-xs text-ink/50">Pilih tingkat dan jurusan untuk melihat daftar kelas.</p>
               </div>
               <span className="rounded-full bg-mulberry-700/10 px-3 py-1 text-xs font-bold text-mulberry-700">
@@ -289,20 +289,20 @@ export default function KelasPage() {
           </div>
 
           {/* Table */}
-          <div className="hm-ledger">
-            <div className="flex flex-col gap-3 border-b border-mulberry-700/10 bg-cream-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="record-list">
+            <div className="spot flex flex-col gap-3 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6">
               <div>
-                <p className="hm-label">Daftar aktif</p>
-                <h2 className="mt-1 text-lg font-bold text-ink">{activeGroup}</h2>
+                <p className="meta">Daftar aktif</p>
+                <h2 className="mt-1 text-xl font-bold text-white">{activeGroup}</h2>
               </div>
-              <span className="w-fit rounded-full bg-mulberry-700 px-3 py-1.5 text-xs font-bold text-white">
+              <span className="w-fit rounded-full bg-gold-500 px-3 py-1.5 text-xs font-bold text-[#3B0A1A]">
                 {kelasDiGroupAktif.length} Kelas
               </span>
             </div>
 
             <div className="overflow-x-auto">
               <table className="w-full min-w-[620px] text-sm">
-                <thead className="text-left hm-label">
+                <thead className="meta text-left">
                   <tr>
                     <th className="px-6 py-4 font-bold">Nama Kelas</th>
                     <th className="px-6 py-4 text-right font-bold">Aksi</th>
@@ -316,10 +316,10 @@ export default function KelasPage() {
                     >
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
-                          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-mulberry-700/10 text-xs font-black text-mulberry-700">
+                          <span className={`flex items-center justify-center rounded-lg bg-mulberry-700/10 font-black text-mulberry-700 ${index === 0 ? "h-12 w-12 text-sm" : "h-10 w-10 text-xs"}`}>
                             {String(index + 1).padStart(2, "0")}
                           </span>
-                          <span className="font-semibold text-ink">{k.nama}</span>
+                          <span className={index === 0 ? "text-base font-bold text-ink" : "font-semibold text-ink"}>{k.nama}</span>
                         </div>
                       </td>
                       <td className="px-6 py-4">
@@ -364,7 +364,7 @@ export default function KelasPage() {
 
             <form onSubmit={handleEditSubmit} className="space-y-4 p-6">
               <div>
-                <label className="mb-2 block hm-label">
+                <label className="meta mb-2 block">
                   Nama Kelas
                 </label>
                 <input
@@ -377,7 +377,7 @@ export default function KelasPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-2 block hm-label">
+                  <label className="meta mb-2 block">
                     Tingkat
                   </label>
                   <select
@@ -392,7 +392,7 @@ export default function KelasPage() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block hm-label">
+                  <label className="meta mb-2 block">
                     Jurusan
                   </label>
                   <select
@@ -471,7 +471,7 @@ export default function KelasPage() {
               {!siswaLoading && siswaDiKelas.length > 0 && (
                 <div className="overflow-x-auto rounded-lg border border-mulberry-700/10">
                   <table className="w-full text-sm">
-                    <thead className="text-left hm-label">
+                    <thead className="meta text-left">
                       <tr>
                         <th className="px-5 py-4 font-bold">Nama</th>
                         <th className="px-5 py-4 font-bold">Email</th>

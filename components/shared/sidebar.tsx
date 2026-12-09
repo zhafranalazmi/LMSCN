@@ -76,7 +76,7 @@ export default function Sidebar({
       <div className="px-5 py-4 text-[11px] text-white/30 border-t border-white/10">
         © 2026 SMK Citra Negara
         <br />
-        v1.0 — Portal {roleLabel}
+        v1.0 Portal {roleLabel}
       </div>
     </aside>
   );

@@ -108,7 +108,7 @@ export default function TugasSiswaPage() {
 
   return (
     <main className="min-h-full space-y-6">
-      <section className="hm-head">
+      <section className="page-head">
         <div className="space-y-1">
           <h1 className="font-display text-2xl font-bold tracking-tight text-burgundy-900 sm:text-3xl">
             Tugas
@@ -119,7 +119,7 @@ export default function TugasSiswaPage() {
         </div>
       </section>
 
-      <section className="hm-ledger">
+      <section className="record-list">
         <div className="p-5 sm:p-6">
           {loading && (
             <div className="py-10 text-center">
@@ -134,15 +134,16 @@ export default function TugasSiswaPage() {
             </div>
           )}
 
-          <div className="space-y-3">
-            {tugasList.map((t) => {
+          <div className="space-y-5">
+            {tugasList.map((t, index) => {
               const lewat = sudahLewatDeadline(t.deadline);
               return (
-                <div key={t._id} className="rounded-lg border border-mulberry-700/10 bg-cream-100 p-4">
+                <div key={t._id} className={`rounded-lg border bg-cream-100 ${index === 0 ? "border-mulberry-700/25 p-5" : "border-mulberry-700/10 p-4"}`}>
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                       <div className="mb-1 flex flex-wrap items-center gap-2">
-                        <h3 className="font-bold text-ink">{t.judul}</h3>
+                        <h3 className={index === 0 ? "text-lg font-bold text-ink" : "font-bold text-ink"}>{t.judul}</h3>
+                        {index === 0 && <span className="gold-rule" aria-hidden="true" />}
                         <span className="rounded-full bg-mulberry-700/10 px-2.5 py-0.5 text-xs font-bold text-mulberry-700">
                           {t.mapel}
                         </span>
@@ -181,7 +182,7 @@ export default function TugasSiswaPage() {
                         href={t.lampiranUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
+                        className="inline-flex min-h-12 items-center rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
                       >
                         {t.tipeLampiran === "pdf" ? "Lihat PDF" : "Buka Link"}
                       </a>
@@ -189,7 +190,7 @@ export default function TugasSiswaPage() {
                         <button
                           type="button"
                           onClick={() => openSubmit(t._id)}
-                          className="rounded-lg bg-gold-500 px-3 py-2 text-xs font-bold text-[#3B0A1A] transition-colors hover:bg-gold-400"
+                          className="inline-flex min-h-12 items-center rounded-lg bg-gold-500 px-3 py-2 text-xs font-bold text-[#3B0A1A] transition-colors hover:bg-gold-400"
                         >
                           Kumpulkan
                         </button>
@@ -198,7 +199,7 @@ export default function TugasSiswaPage() {
                   </div>
 
                   {activeSubmit === t._id && (
-                    <div className="mt-4 space-y-3 border-t border-mulberry-700/10 pt-4">
+                    <div className="mt-6 space-y-4 border-t border-mulberry-700/10 pt-5 sm:ml-12">
                       <div className="flex gap-2">
                         <button
                           type="button"

@@ -62,9 +62,9 @@ export default function AdminDashboard() {
   ];
 
   return (
-    <main className="min-h-full space-y-6">
-      {/* Kepala halaman polos — bukan kartu. Tanpa eyebrow (gate 54). */}
-      <section className="hm-head">
+    <main className="min-h-full space-y-8">
+      {/* Kepala halaman polos dengan hairline di bawahnya. */}
+      <section className="page-head">
         <div className="space-y-1">
           <GreetingLine />
           <h1 className="font-display text-2xl font-bold tracking-tight text-burgundy-900 sm:text-3xl">
@@ -76,21 +76,22 @@ export default function AdminDashboard() {
         </div>
       </section>
 
-      {/* Total akun — angka tunggal besar (Coral "price on the board"),
-          label sentence case, bukan kartu. Angka dari API, bukan buatan. */}
+      {/* Total akun: satu angka besar sebagai sorotan layar ini,
+          ditandai garis emas pendek. Angka dari API, bukan buatan. */}
       <section>
-        <p className="hm-label">Total akun terdaftar</p>
+        <span className="gold-rule mb-4 block" aria-hidden="true" />
+        <p className="meta">Total akun terdaftar</p>
         <p
           aria-live="polite"
           aria-busy={loading}
-          className="hm-figure mt-1 font-display text-4xl font-bold text-burgundy-900"
+          className="figure mt-1 font-display text-4xl font-bold text-burgundy-900"
         >
           {loading ? "Memuat..." : error ? "Tidak tersedia" : stats?.total ?? 0}
         </p>
         <p className="mt-1 text-xs text-burgundy-900/60">Semua peran aktif</p>
       </section>
 
-      {/* Distribusi per peran — baris beraturan, bukan enam ubin. */}
+      {/* Distribusi per peran, bukan enam ubin yang sama besar. */}
       {error ? (
         <section role="alert" className="border-t border-burgundy-700/15 pt-5">
           <p className="text-xs text-rose-800">
@@ -119,24 +120,34 @@ export default function AdminDashboard() {
           <p className="mt-0.5 text-xs text-burgundy-900/60">
             Rincian jumlah pengguna aktif untuk setiap hak akses sistem.
           </p>
-          <div className="hm-ledger mt-4">
+          <div className="record-list mt-4">
             {cards.map((card, i) => {
               const Icon = card.icon;
+              /* Angka dibuat bertingkat: Siswa paling besar (kelompok
+                 terbesar), Guru selangkah di bawah, peran lain lebih
+                 kecil. Alasan: daftar tidak boleh terbaca seperti
+                 tabel yang semua barisnya sama. */
+              const figureSize =
+                card.label === "Siswa"
+                  ? "text-3xl"
+                  : card.label === "Guru"
+                    ? "text-2xl"
+                    : "text-xl";
               return (
                 <div
                   key={card.label}
                   style={{ "--stack-i": i } as React.CSSProperties}
-                  className="stack-item hm-ledger-row"
+                  className="stack-item record-row"
                 >
                   <Icon
-                    size={20}
+                    size={card.label === "Siswa" ? 24 : 20}
                     aria-hidden="true"
                     className="mt-0.5 shrink-0 text-burgundy-700"
                   />
                   <span className="min-w-0 flex-1 text-sm font-semibold text-burgundy-900">
                     {card.label}
                   </span>
-                  <span className="hm-figure font-display text-2xl font-bold text-burgundy-900">
+                  <span className={`figure font-display font-bold text-burgundy-900 ${figureSize}`}>
                     {loading ? "..." : card.value ?? 0}
                   </span>
                 </div>

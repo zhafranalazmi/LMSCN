@@ -66,18 +66,19 @@ export default function DataExportPanel({ roleLabel }: { roleLabel: string }) {
   }
 
   return (
-    <main className="min-h-full space-y-6">
-      <section className="hm-head">
+    <main className="min-h-full space-y-8">
+      <section className="page-head">
         <div className="space-y-1">
           <h1 className="font-display text-2xl font-bold tracking-tight text-burgundy-900 sm:text-3xl">Unduh Data</h1>
           <p className="text-xs text-burgundy-900/60 sm:text-sm">
           Ekspor data siswa atau guru ke file Excel untuk satu kelas atau keseluruhan.
         </p>
+          <div className="gold-rule mt-4" aria-hidden="true" />
         </div>
       </section>
 
-      <section className="max-w-3xl">
-        <div className="grid gap-5 sm:grid-cols-2">
+      <section className="max-w-3xl sm:ml-12">
+        <div className="grid gap-6 sm:grid-cols-2">
           <label className="block text-sm font-semibold text-ink">
             Jenis data
             <select
@@ -121,14 +122,14 @@ export default function DataExportPanel({ roleLabel }: { roleLabel: string }) {
             </label>
           )}
         </div>
-        <div className="mt-6 flex flex-wrap items-center gap-4">
+        <div className="mt-8 flex flex-wrap items-center gap-4">
           <button
             type="button"
             onClick={download}
             disabled={loading || downloading || (filter !== "semua" && !nilai)}
             className="inline-flex items-center gap-2 rounded-lg bg-gold-500 px-5 py-3 text-sm font-bold text-[#3B0A1A] transition-colors hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            <Download size={17} aria-hidden="true" />
+            <Download size={20} aria-hidden="true" />
             {downloading ? "Menyiapkan file..." : "Unduh Excel"}
           </button>
           {loading && <span className="text-sm text-ink/60">Memuat pilihan data...</span>}

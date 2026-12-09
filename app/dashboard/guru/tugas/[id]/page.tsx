@@ -48,10 +48,10 @@ export default function PengumpulanTugasPage() {
   }
 
   return (
-    <main className="min-h-full space-y-6">
-      <section className="hm-head">
+    <main className="min-h-full space-y-8">
+      <section className="page-head">
         <div className="space-y-1">
-          <h1 className="font-display text-2xl font-bold tracking-tight text-burgundy-900 sm:text-3xl">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-burgundy-900 sm:text-4xl">
             {loading ? "Memuat..." : judulTugas}
           </h1>
           <p className="text-xs text-burgundy-900/60 sm:text-sm">
@@ -60,10 +60,10 @@ export default function PengumpulanTugasPage() {
         </div>
       </section>
 
-      <section className="hm-ledger">
+      <section className="record-list sm:ml-6">
         <div className="flex flex-col gap-3 border-b border-mulberry-700/10 bg-cream-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
-            <p className="hm-label">Pengumpulan</p>
+            <p className="meta">Pengumpulan</p>
             <h2 className="mt-1 text-lg font-bold text-ink">Siswa yang Mengumpulkan</h2>
           </div>
           <span className="w-fit rounded-full bg-mulberry-700 px-3 py-1.5 text-xs font-bold text-white">
@@ -87,56 +87,66 @@ export default function PengumpulanTugasPage() {
             </div>
           )}
 
-          <div className="space-y-3">
-            {pengumpulanList.map((p) => (
-              <div
-                key={p._id}
-                className="flex flex-col gap-3 rounded-lg border border-mulberry-700/10 bg-cream-100 p-4 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div>
-                  <p className="font-bold text-ink">{p.siswa?.name}</p>
-                  <p className="text-xs text-ink/50">{p.siswa?.email}</p>
-                </div>
+          <div className="space-y-4">
+            {pengumpulanList.map((p, idx) => {
+              const sorotan = idx === 0;
+              return (
+                <div
+                  key={p._id}
+                  className={`flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between ${
+                    sorotan
+                      ? "spot border-transparent p-5"
+                      : "border-mulberry-700/10 bg-cream-100"
+                  }`}
+                >
+                  <div>
+                    <p className={sorotan ? "font-bold text-white sm:text-lg" : "font-bold text-ink"}>{p.siswa?.name}</p>
+                    <p className={sorotan ? "text-xs text-white/60" : "text-xs text-ink/50"}>{p.siswa?.email}</p>
+                    {sorotan && <div className="gold-rule mt-2" aria-hidden="true" />}
+                  </div>
 
-                <div className="flex flex-wrap items-center gap-2">
-                  <a
-                    href={p.lampiranUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
-                  >
-                    {p.tipeLampiran === "pdf" ? "Lihat PDF" : "Buka Link"}
-                  </a>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <a
+                      href={p.lampiranUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={sorotan
+                        ? "flex min-h-12 items-center rounded-lg border border-white/40 px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-white/10"
+                        : "flex min-h-12 items-center rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"}
+                    >
+                      {p.tipeLampiran === "pdf" ? "Lihat PDF" : "Buka Link"}
+                    </a>
 
-                  {p.status === "sudah_dinilai" ? (
-                    <span className="rounded-full bg-green-100 px-3 py-1.5 text-xs font-bold text-green-700">
-                      Nilai: {p.nilai}
-                    </span>
-                  ) : (
-                    <>
-                      <input
-                        type="number"
-                        min={0}
-                        max={100}
-                        placeholder="Nilai"
-                        value={nilaiForm[p._id] ?? ""}
-                        onChange={(e) =>
-                          setNilaiForm((prev) => ({ ...prev, [p._id]: Number(e.target.value) }))
-                        }
-                        className="w-20 rounded-lg border border-mulberry-700/15 px-2 py-2 text-sm outline-none focus:border-mulberry-700"
-                      />
-                      <button
-                        onClick={() => handleSimpanNilai(p._id)}
-                        disabled={saving === p._id}
-                        className="rounded-lg bg-gold-500 px-3 py-2 text-xs font-bold text-[#3B0A1A] transition-colors hover:bg-gold-400 disabled:opacity-60"
-                      >
-                        {saving === p._id ? "..." : "Simpan"}
-                      </button>
-                    </>
-                  )}
+                    {p.status === "sudah_dinilai" ? (
+                      <span className={sorotan ? "rounded-full bg-white px-3 py-1.5 text-xs font-bold text-green-700" : "rounded-full bg-green-100 px-3 py-1.5 text-xs font-bold text-green-700"}>
+                        Nilai: {p.nilai}
+                      </span>
+                    ) : (
+                      <>
+                        <input
+                          type="number"
+                          min={0}
+                          max={100}
+                          placeholder="Nilai"
+                          value={nilaiForm[p._id] ?? ""}
+                          onChange={(e) =>
+                            setNilaiForm((prev) => ({ ...prev, [p._id]: Number(e.target.value) }))
+                          }
+                          className="w-20 rounded-lg border border-mulberry-700/15 px-2 py-2 text-sm outline-none focus:border-mulberry-700"
+                        />
+                        <button
+                          onClick={() => handleSimpanNilai(p._id)}
+                          disabled={saving === p._id}
+                          className="min-h-12 rounded-lg bg-gold-500 px-3 py-2 text-xs font-bold text-[#3B0A1A] transition-colors hover:bg-gold-400 disabled:opacity-60"
+                        >
+                          {saving === p._id ? "..." : "Simpan"}
+                        </button>
+                      </>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

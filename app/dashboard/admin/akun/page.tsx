@@ -144,7 +144,7 @@ export default function AkunPage() {
   return (
     <main className="min-h-full space-y-6">
       {/* Header */}
-      <section className="hm-head">
+      <section className="page-head">
         <div className="space-y-1">
           <h1 className="font-display text-2xl font-bold tracking-tight text-burgundy-900 sm:text-3xl">
             Manajemen Akun Pengelola
@@ -152,11 +152,12 @@ export default function AkunPage() {
           <p className="text-xs text-burgundy-900/60 sm:text-sm">
             Kelola akun Kepala Sekolah dan Kurikulum.
           </p>
+          <div className="gold-rule mt-4" aria-hidden="true" />
         </div>
       </section>
 
       {/* Tab pilih role */}
-      <div className="mb-6 flex flex-wrap gap-2">
+      <div className="mb-8 flex flex-wrap gap-2 sm:ml-6">
         {(isSuperAdmin ? (["kepsek", "kurikulum", "admins"] as Role[]) : (["kepsek", "kurikulum"] as Role[])).map((role) => (
           <button
             key={role}
@@ -176,9 +177,9 @@ export default function AkunPage() {
       </div>
 
       {/* Form Tambah */}
-      <section className="mb-6">
+      <section className="mb-8 sm:ml-12">
         <div className="mb-5 flex flex-col gap-1">
-          <h2 className="text-base font-bold text-ink">
+          <h2 className="text-lg font-bold text-ink">
             Tambah Akun {ROLE_LABEL[activeRole]}
           </h2>
           <p className="text-sm text-ink/55">
@@ -189,7 +190,7 @@ export default function AkunPage() {
         <form onSubmit={handleSubmit} className="flex flex-col gap-4 lg:flex-row lg:items-end">
           <div className="grid flex-1 gap-4 sm:grid-cols-3">
             <div>
-              <label className="mb-2 block hm-label">
+              <label className="meta mb-2 block">
                 Nama
               </label>
               <input
@@ -202,7 +203,7 @@ export default function AkunPage() {
             </div>
 
             <div>
-              <label className="mb-2 block hm-label">
+              <label className="meta mb-2 block">
                 Email
               </label>
               <input
@@ -216,7 +217,7 @@ export default function AkunPage() {
             </div>
 
             <div>
-              <label className="mb-2 block hm-label">
+              <label className="meta mb-2 block">
                 Password Awal
               </label>
               <input
@@ -247,20 +248,20 @@ export default function AkunPage() {
       </section>
 
       {/* Table */}
-      <section className="hm-ledger">
-        <div className="flex flex-col gap-3 border-b border-mulberry-700/10 bg-cream-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <section className="record-list">
+        <div className="spot flex flex-col gap-3 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
-            <p className="hm-label">Daftar aktif</p>
-            <h2 className="mt-1 text-lg font-bold text-ink">{ROLE_LABEL[activeRole]}</h2>
+            <p className="meta">Daftar aktif</p>
+            <h2 className="mt-1 text-xl font-bold text-white">{ROLE_LABEL[activeRole]}</h2>
           </div>
-          <span className="w-fit rounded-full bg-mulberry-700 px-3 py-1.5 text-xs font-bold text-white">
+          <span className="w-fit rounded-full bg-gold-500 px-3 py-1.5 text-xs font-bold text-[#3B0A1A]">
             {currentList.length} Akun
           </span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[480px] text-sm">
-            <thead className="text-left hm-label">
+            <thead className="meta text-left">
               <tr>
                 <th className="px-6 py-4 font-bold">Nama</th>
                 <th className="px-6 py-4 font-bold">Email</th>
@@ -289,10 +290,10 @@ export default function AkunPage() {
                 >
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-mulberry-700/10 text-[10px] font-black text-mulberry-700">
+                      <span className={`flex items-center justify-center rounded-lg bg-mulberry-700/10 font-black text-mulberry-700 ${index === 0 ? "h-10 w-10 text-xs" : "h-9 w-9 text-[10px]"}`}>
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <span className="font-semibold text-ink">{a.name}</span>
+                      <span className={index === 0 ? "text-base font-bold text-ink" : "font-semibold text-ink"}>{a.name}</span>
                     </div>
                   </td>
                   <td className="px-6 py-4 text-ink/60">{a.email}</td>
@@ -330,7 +331,7 @@ export default function AkunPage() {
 
             <form onSubmit={handleEditSubmit} className="space-y-4 p-6">
               <div>
-                <label className="mb-2 block hm-label">
+                <label className="meta mb-2 block">
                   Nama
                 </label>
                 <input
@@ -342,7 +343,7 @@ export default function AkunPage() {
               </div>
 
               <div>
-                <label className="mb-2 block hm-label">
+                <label className="meta mb-2 block">
                   Email
                 </label>
                 <input
@@ -355,7 +356,7 @@ export default function AkunPage() {
               </div>
 
               <div>
-                <label className="mb-2 block hm-label">
+                <label className="meta mb-2 block">
                   Password Baru (opsional)
                 </label>
                 <input

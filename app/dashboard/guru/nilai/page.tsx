@@ -168,7 +168,7 @@ export default function NilaiPage() {
       const url = URL.createObjectURL(await res.blob());
       const link = document.createElement("a");
       link.href = url;
-      link.download = `Rekap_Nilai_${mapel}_${kelas}`.replace(/[^\\w-]+/g, "_") + ".xlsx";
+      link.download = `Rekap_Nilai_${mapel}_${kelas}`.replace(/[^\w-]+/g, "_") + ".xlsx";
       link.click();
       URL.revokeObjectURL(url);
     } catch (error) {
@@ -183,7 +183,7 @@ export default function NilaiPage() {
   return (
     <main className="min-h-full space-y-6">
       {/* Header */}
-      <section className="hm-head">
+      <section className="page-head">
         <div className="space-y-1">
           <h1 className="font-display text-2xl font-bold tracking-tight text-burgundy-900 sm:text-3xl">
             Rekap Nilai
@@ -203,16 +203,16 @@ export default function NilaiPage() {
       {!tidakBisaLihat && (
         <>
           {/* Filter */}
-          <div className="mb-5 rounded-lg border border-mulberry-700/10 bg-white p-4 sm:p-5">
+          <div className="mb-5 rounded-lg border border-mulberry-700/10 bg-white p-4 sm:ml-6 sm:p-5">
             <div className="flex flex-wrap gap-3">
               <div>
-                <label className="mb-2 block hm-label">
+                <label className="mb-2 block meta">
                   Mapel
                 </label>
                 <select
                   value={mapel}
                   onChange={(e) => setMapel(e.target.value)}
-                  className="rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-2.5 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                  className="min-h-12 rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-2.5 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                 >
                   {mapelSaya.map((m) => (
                     <option key={m} value={m}>{m}</option>
@@ -221,13 +221,13 @@ export default function NilaiPage() {
               </div>
 
               <div>
-                <label className="mb-2 block hm-label">
+                <label className="mb-2 block meta">
                   Kelas
                 </label>
                 <select
                   value={kelas}
                   onChange={(e) => setKelas(e.target.value)}
-                  className="rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-2.5 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                  className="min-h-12 rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-2.5 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                 >
                   {kelasTersedia.map((k) => (
                     <option key={k} value={k}>{k}</option>
@@ -238,14 +238,15 @@ export default function NilaiPage() {
           </div>
 
           {/* Table Rekap */}
-          <section className="hm-ledger">
-            <div className="flex flex-col gap-3 border-b border-mulberry-700/10 bg-cream-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <section className="record-list">
+            <div className="spot flex flex-col gap-3 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6">
               <div>
-                <p className="hm-label">Rekap nilai</p>
-                <h2 className="mt-1 text-lg font-bold text-ink">{mapel} · {kelas}</h2>
+                <p className="meta">Rekap nilai</p>
+                <h2 className="mt-1 text-lg font-bold text-white">{mapel} · {kelas}</h2>
+                <div className="gold-rule mt-3" aria-hidden="true" />
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="w-fit rounded-full bg-mulberry-700 px-3 py-1.5 text-xs font-bold text-white">
+                <span className="w-fit rounded-full bg-white px-3 py-1.5 text-xs font-bold text-mulberry-700">
                   {rekap.length} Siswa
                 </span>
                 {Object.keys(nilaiTugasDraft).length > 0 && (
@@ -253,7 +254,7 @@ export default function NilaiPage() {
                     type="button"
                     onClick={handleSimpanNilaiTugas}
                     disabled={savingTugas}
-                    className="rounded-lg bg-gold-500 px-4 py-2 text-sm font-bold text-[#3B0A1A] transition-colors hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="min-h-12 rounded-lg bg-gold-500 px-4 py-2 text-sm font-bold text-[#3B0A1A] transition-colors hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {savingTugas ? "Menyimpan..." : `Simpan ${Object.keys(nilaiTugasDraft).length} Nilai Tugas`}
                   </button>
@@ -262,7 +263,7 @@ export default function NilaiPage() {
                   type="button"
                   onClick={handleDownloadExcel}
                   disabled={loadingRekap || (asesmenList.length === 0 && tugasList.length === 0)}
-                  className="rounded-lg border border-mulberry-700/20 px-4 py-2 text-sm font-bold text-mulberry-700 transition-colors hover:bg-mulberry-700/5 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="min-h-12 rounded-lg border border-white/40 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {downloadingExcel ? "Mengunduh..." : "Unduh Excel"}
                 </button>
@@ -296,7 +297,7 @@ export default function NilaiPage() {
               {!loadingRekap && (asesmenList.length > 0 || tugasList.length > 0) && rekap.length > 0 && (
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
-                    <thead className="text-left hm-label">
+                    <thead className="text-left meta">
                       <tr>
                         <th className="px-4 py-3 font-bold sticky left-0 bg-white">Nama</th>
                         {asesmenList.map((a) => (
@@ -310,7 +311,7 @@ export default function NilaiPage() {
                     </thead>
                     <tbody>
                       {rekap.map((row, idx) => (
-                        <tr key={idx} className="border-t border-mulberry-700/[0.08]">
+                        <tr key={idx} className={idx === 0 ? "border-t border-mulberry-700/[0.08] bg-mulberry-700/[0.04]" : "border-t border-mulberry-700/[0.08]"}>
                           <td className="px-4 py-3 font-semibold text-ink sticky left-0 bg-white">
                             {row.siswa.name}
                           </td>

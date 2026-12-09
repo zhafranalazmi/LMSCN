@@ -98,7 +98,7 @@ export default function HasilAsesmenPage() {
 
   return (
     <main className="min-h-full space-y-6">
-      <section className="hm-head">
+      <section className="page-head">
         <div className="space-y-1">
           <h1 className="font-display text-2xl font-bold tracking-tight text-burgundy-900 sm:text-3xl">
             {loading ? "Memuat..." : asesmen?.judul}
@@ -109,21 +109,22 @@ export default function HasilAsesmenPage() {
         </div>
       </section>
 
-      <section className="hm-ledger">
-        <div className="flex flex-col gap-3 border-b border-mulberry-700/10 bg-cream-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <section className="record-list">
+        <div className="spot flex flex-col gap-3 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
-            <p className="hm-label">Pengerjaan</p>
-            <h2 className="mt-1 text-lg font-bold text-ink">Jawaban Siswa</h2>
+            <p className="meta">Pengerjaan</p>
+            <h2 className="mt-1 text-lg font-bold text-white">Jawaban Siswa</h2>
+            <div className="gold-rule mt-3" aria-hidden="true" />
           </div>
           <div className="flex items-center gap-2">
             <a
               href={`/api/guru/asesmen/${asesmenId}/export`}
               download
-              className="rounded-lg border border-emerald-200 bg-white px-3 py-2 text-xs font-bold text-emerald-700 transition-colors hover:bg-emerald-50"
+              className="flex min-h-12 items-center rounded-lg border border-white/40 bg-transparent px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-white/10"
             >
               Unduh Excel
             </a>
-            <span className="w-fit rounded-full bg-mulberry-700 px-3 py-1.5 text-xs font-bold text-white">
+            <span className="w-fit rounded-full bg-white px-3 py-1.5 text-xs font-bold text-mulberry-700">
               {jawabanList.length} Siswa
             </span>
           </div>
@@ -145,9 +146,9 @@ export default function HasilAsesmenPage() {
             </div>
           )}
 
-          <div className="space-y-3">
-            {jawabanList.map((j) => (
-              <div key={j._id} className="rounded-lg border border-mulberry-700/10 bg-cream-100 p-4">
+          <div className="space-y-4">
+            {jawabanList.map((j, idx) => (
+              <div key={j._id} className={`rounded-lg border border-mulberry-700/10 bg-cream-100 ${idx === 0 ? "p-5" : "p-4"}`}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="font-bold text-ink">{j.siswa?.name}</p>
@@ -168,7 +169,7 @@ export default function HasilAsesmenPage() {
                     </span>
                     <button
                       onClick={() => openGrading(j)}
-                      className="rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
+                      className="min-h-12 rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
                     >
                       {activeGrading === j._id ? "Tutup" : "Detail & Nilai"}
                     </button>
@@ -176,7 +177,7 @@ export default function HasilAsesmenPage() {
                 </div>
 
                 {activeGrading === j._id && (
-                  <div className="mt-4 space-y-3 border-t border-mulberry-700/10 pt-4">
+                  <div className="mt-4 space-y-3 border-t border-mulberry-700/10 pt-4 sm:ml-6">
                     {j.jawaban.map((item, idx) => {
                       const soal = soalById(item.soalId);
                       if (!soal) return null;
@@ -187,8 +188,7 @@ export default function HasilAsesmenPage() {
                           </p>
                           {item.tipe === "pg" ? (
                             <p className="text-sm text-ink/70">
-                              Jawaban: pilihan {item.jawabanPg !== null ? item.jawabanPg + 1 : "-"}{" "}
-                              — poin otomatis: {item.poinDiperoleh}/{soal.poin}
+                              Jawaban: pilihan {item.jawabanPg !== null ? item.jawabanPg + 1 : "-"}, poin otomatis: {item.poinDiperoleh}/{soal.poin}
                             </p>
                           ) : (
                             <div>
@@ -222,7 +222,7 @@ export default function HasilAsesmenPage() {
                     <button
                       onClick={() => handleSimpanNilai(j._id)}
                       disabled={saving}
-                      className="rounded-lg bg-gold-500 px-5 py-2.5 text-sm font-bold text-[#3B0A1A] transition-colors hover:bg-gold-400 disabled:opacity-60"
+                      className="btn-gold rounded-lg bg-gold-500 px-5 py-2.5 text-sm font-bold text-[#3B0A1A] transition-colors hover:bg-gold-400 disabled:opacity-60"
                     >
                       {saving ? "Menyimpan..." : "Simpan Nilai"}
                     </button>

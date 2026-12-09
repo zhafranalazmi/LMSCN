@@ -143,7 +143,7 @@ export default function ProfilePage() {
           </section>
         ) : (
           <article className="p-4 dark:border-[#38272E] dark:bg-[#21191D] sm:p-5">
-            <div className="relative h-36 overflow-hidden rounded-lg bg-mulberry-800 sm:h-40">
+            <div className="relative h-40 overflow-hidden rounded-lg bg-mulberry-800 sm:h-48">
               <svg
                 className="absolute inset-0 h-full w-full opacity-25"
                 viewBox="0 0 400 160"
@@ -168,19 +168,20 @@ export default function ProfilePage() {
             </div>
 
             <div className="relative z-10 mt-4 mb-4 flex items-end px-3 md:-mt-11">
-              <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border-4 border-white bg-mulberry-700/10 dark:border-[#21191D] dark:bg-[#38272E]">
+              <div className="h-24 w-24 shrink-0 overflow-hidden rounded-full border-4 border-white bg-mulberry-700/10 dark:border-[#21191D] dark:bg-[#38272E]">
                 <ProfileAvatarPlaceholder />
               </div>
             </div>
 
             <div className="space-y-1 px-3">
-              <h1 className="break-words font-display text-xl font-bold tracking-tight text-burgundy-900 dark:text-[#FDF5F6]">
+              <h1 className="break-words font-display text-2xl font-bold tracking-tight text-burgundy-900 dark:text-[#FDF5F6]">
                 {user.name ?? "Nama belum tersedia"}
               </h1>
+              <div className="gold-rule mt-3" aria-hidden="true" />
             </div>
 
-            <dl className="hm-ledger mt-5 divide-y divide-mulberry-700/10 dark:divide-[#38272E]">
-              <div className="grid gap-1 px-4 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:items-center sm:gap-3">
+            <dl className="record-list mt-6 divide-y divide-mulberry-700/10 dark:divide-[#38272E]">
+              <div className="grid gap-1 px-4 py-4 sm:grid-cols-[5rem_minmax(0,1fr)] sm:items-center sm:gap-3">
                 <dt className="text-xs font-medium text-[#57534E] dark:text-[#C5B6B9]">
                   Email
                 </dt>
@@ -200,7 +201,7 @@ export default function ProfilePage() {
               )}
             </dl>
 
-            <div className="mt-5 flex items-center gap-2">
+            <div className="mt-6 flex items-center gap-3">
               {dashboardHref && (
                 <Link
                   href={dashboardHref}

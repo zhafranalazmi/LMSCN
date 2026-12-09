@@ -277,7 +277,7 @@ function SiswaAdminContent() {
   return (
     <main className="min-h-full space-y-6">
       {/* Header */}
-      <section className="hm-head">
+      <section className="page-head">
         <div className="space-y-1">
           <h1 className="font-display text-2xl font-bold tracking-tight text-burgundy-900 sm:text-3xl">
             Manajemen Siswa
@@ -298,9 +298,9 @@ function SiswaAdminContent() {
         </div>
       )}
 
-      <section className="mb-6">
+      <section className="mb-8 sm:ml-12">
         <div className="mb-4">
-          <h2 className="text-base font-bold text-ink">Impor Siswa dari Excel</h2>
+          <h2 className="text-lg font-bold text-ink">Impor Siswa dari Excel</h2>
           <p className="mt-1 text-sm text-ink/55">
             Isi Nama, Email, Password, Jurusan, Tingkat Kelas, dan Nomor Urut Kelas sesuai data kelas yang tersedia.
           </p>
@@ -341,9 +341,9 @@ function SiswaAdminContent() {
       </section>
 
       {/* Form Tambah */}
-      <section className="mb-6">
+      <section className="mb-8 sm:ml-6">
         <div className="mb-5 flex flex-col gap-1">
-          <h2 className="text-base font-bold text-ink">Tambah Siswa Baru</h2>
+          <h2 className="text-lg font-bold text-ink">Tambah Siswa Baru</h2>
           <p className="text-sm text-ink/55">
             Isi data siswa dan pilih kelas tujuan.
           </p>
@@ -351,7 +351,7 @@ function SiswaAdminContent() {
 
         <form onSubmit={handleSubmit} className="flex flex-wrap items-end gap-4">
           <div>
-            <label className="mb-2 block hm-label">
+            <label className="meta mb-2 block">
               Nama
             </label>
             <input
@@ -364,7 +364,7 @@ function SiswaAdminContent() {
           </div>
 
           <div>
-            <label className="mb-2 block hm-label">
+            <label className="meta mb-2 block">
               Email
             </label>
             <input
@@ -378,7 +378,7 @@ function SiswaAdminContent() {
           </div>
 
           <div>
-            <label className="mb-2 block hm-label">
+            <label className="meta mb-2 block">
               Password Awal
             </label>
             <input
@@ -392,7 +392,7 @@ function SiswaAdminContent() {
           </div>
 
           <div>
-            <label className="mb-2 block hm-label">
+            <label className="meta mb-2 block">
               Tingkat
             </label>
             <select
@@ -407,7 +407,7 @@ function SiswaAdminContent() {
           </div>
 
           <div>
-            <label className="mb-2 block hm-label">
+            <label className="meta mb-2 block">
               Jurusan
             </label>
             <select
@@ -422,7 +422,7 @@ function SiswaAdminContent() {
           </div>
 
           <div>
-            <label className="mb-2 block hm-label">
+            <label className="meta mb-2 block">
               Kelas
             </label>
             <select
@@ -474,11 +474,11 @@ function SiswaAdminContent() {
       )}
 
       {!loading && kelasList.length > 0 && (
-        <section className="space-y-5">
+        <section className="space-y-8">
           {/* Filter 3 dropdown berjenjang */}
-          <div className="hm-ledger">
-            <div className="mb-3">
-              <h2 className="font-bold text-ink">Lihat Siswa per Kelas</h2>
+          <div className="record-list sm:ml-12">
+            <div className="mb-4">
+              <h2 className="text-lg font-bold text-ink">Lihat Siswa per Kelas</h2>
               <p className="text-xs text-ink/50">Pilih tingkat, jurusan, dan nomor kelas.</p>
             </div>
 
@@ -518,20 +518,20 @@ function SiswaAdminContent() {
           </div>
 
           {/* Table */}
-          <div className="hm-ledger">
-            <div className="flex flex-col gap-3 border-b border-mulberry-700/10 bg-cream-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="record-list">
+            <div className="spot flex flex-col gap-3 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6">
               <div>
-                <p className="hm-label">Daftar siswa</p>
-                <h2 className="mt-1 text-lg font-bold text-ink">{activeKelasNama ?? "-"}</h2>
+                <p className="meta">Daftar siswa</p>
+                <h2 className="mt-1 text-xl font-bold text-white">{activeKelasNama ?? "-"}</h2>
               </div>
-              <span className="w-fit rounded-full bg-mulberry-700 px-3 py-1.5 text-xs font-bold text-white">
+              <span className="w-fit rounded-full bg-gold-500 px-3 py-1.5 text-xs font-bold text-[#3B0A1A]">
                 {siswaDiKelasAktif.length} Siswa
               </span>
             </div>
 
             <div className="overflow-x-auto">
               <table className="w-full min-w-[560px] text-sm">
-                <thead className="text-left hm-label">
+                <thead className="meta text-left">
                   <tr>
                     <th className="px-6 py-4 font-bold">Nama</th>
                     <th className="px-6 py-4 font-bold">Email</th>
@@ -546,12 +546,12 @@ function SiswaAdminContent() {
                       </td>
                     </tr>
                   )}
-                  {siswaDiKelasAktif.map((s) => (
+                  {siswaDiKelasAktif.map((s, index) => (
                     <tr
                       key={s._id}
                       className="border-t border-mulberry-700/[0.08] transition-colors hover:bg-mulberry-700/[0.035]"
                     >
-                      <td className="px-6 py-4 font-semibold text-ink">{s.name}</td>
+                      <td className={`px-6 py-4 text-ink ${index === 0 ? "text-base font-bold" : "font-semibold"}`}>{s.name}</td>
                       <td className="px-6 py-4 text-ink/60">{s.email}</td>
                       <td className="px-6 py-4">
                         <div className="flex justify-end gap-2">
@@ -589,7 +589,7 @@ function SiswaAdminContent() {
 
             <form onSubmit={handleEditSubmit} className="space-y-4 overflow-y-auto p-6">
               <div>
-                <label className="mb-2 block hm-label">
+                <label className="meta mb-2 block">
                   Nama
                 </label>
                 <input
@@ -601,7 +601,7 @@ function SiswaAdminContent() {
               </div>
 
               <div>
-                <label className="mb-2 block hm-label">
+                <label className="meta mb-2 block">
                   Email
                 </label>
                 <input
@@ -614,7 +614,7 @@ function SiswaAdminContent() {
               </div>
 
               <div>
-                <label className="mb-2 block hm-label">
+                <label className="meta mb-2 block">
                   Password Baru (opsional)
                 </label>
                 <input
@@ -628,7 +628,7 @@ function SiswaAdminContent() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-2 block hm-label">
+                  <label className="meta mb-2 block">
                     Tingkat
                   </label>
                   <select
@@ -643,7 +643,7 @@ function SiswaAdminContent() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block hm-label">
+                  <label className="meta mb-2 block">
                     Jurusan
                   </label>
                   <select
@@ -659,7 +659,7 @@ function SiswaAdminContent() {
               </div>
 
               <div>
-                <label className="mb-2 block hm-label">
+                <label className="meta mb-2 block">
                   Kelas
                 </label>
                 <select

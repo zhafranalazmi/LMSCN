@@ -132,8 +132,8 @@ export default function SiswaDashboard() {
 
   return (
     <main className="min-h-full space-y-6">
-      {/* Kepala halaman polos — bukan kartu. Tanpa eyebrow (gate 54). */}
-      <section className="hm-head">
+      {/* Kepala halaman polos dengan hairline di bawahnya. */}
+      <section className="page-head">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-1">
             <GreetingLine />
@@ -153,32 +153,36 @@ export default function SiswaDashboard() {
         </div>
       </section>
 
-      {/* Tugas terdekat: baris pertama daftar, bukan kartu di dalam kartu.
-          Hanya tampil jika benar-benar ada tugas yang belum dikerjakan. */}
+      {/* Tugas terdekat: sorotan band burgundy, satu-satunya sorotan
+          di layar ini. Hanya tampil jika benar-benar ada tugas yang
+          belum dikerjakan. */}
       {!loading && urgentTask && (
-        <section className="hm-ledger" aria-label="Tugas terdekat">
-          <Link href="/dashboard/siswa/tugas" className="stack-item hm-ledger-row group">
-            <Clock
-              size={20}
-              aria-hidden="true"
-              className="mt-0.5 shrink-0 text-burgundy-700"
-            />
-            <span className="min-w-0 flex-1">
-              <span className="hm-label block">Tenggat terdekat</span>
-              <span className="mt-0.5 block font-bold text-base text-burgundy-900">
-                {urgentTask.judul}
+        <section className="spot" aria-label="Tugas terdekat">
+          <Link href="/dashboard/siswa/tugas" className="stack-item block p-6 sm:p-7">
+            <span className="gold-rule mb-4 block" aria-hidden="true" />
+            <span className="flex items-start gap-4">
+              <Clock
+                size={28}
+                aria-hidden="true"
+                className="mt-0.5 shrink-0 text-gold-400"
+              />
+              <span className="min-w-0 flex-1">
+                <span className="meta block">Tenggat terdekat</span>
+                <span className="mt-1 block font-display text-xl font-bold text-white">
+                  {urgentTask.judul}
+                </span>
+                <span className="mt-1 block text-sm leading-relaxed text-white/85">
+                  Batas pengumpulan: <strong>{formatDeadline(urgentTask.deadline)}</strong>
+                </span>
               </span>
-              <span className="mt-0.5 block text-xs leading-relaxed text-burgundy-900/60">
-                Batas pengumpulan: <strong>{formatDeadline(urgentTask.deadline)}</strong>
-              </span>
+              <span className="meta hidden shrink-0 sm:block">{urgentTask.mapel}</span>
             </span>
-            <span className="hm-label shrink-0">{urgentTask.mapel}</span>
           </Link>
         </section>
       )}
 
-      {/* Menu sebagai daftar beraturan (Coral "Records as an index"). */}
-      <section className="hm-ledger" aria-label="Menu siswa">
+      {/* Menu sebagai daftar catatan. */}
+      <section className="record-list" aria-label="Menu siswa">
         {menu.map((item, i) => {
           const Icon = item.icon;
           return (
@@ -186,7 +190,7 @@ export default function SiswaDashboard() {
               key={item.title}
               href={item.href}
               style={{ "--stack-i": i } as React.CSSProperties}
-              className="stack-item hm-ledger-row group"
+              className="stack-item record-row group"
             >
               <Icon
                 size={20}
@@ -201,7 +205,7 @@ export default function SiswaDashboard() {
                   {item.desc}
                 </span>
               </span>
-              <span className="hm-label shrink-0">{item.tag}</span>
+              <span className="meta shrink-0">{item.tag}</span>
             </Link>
           );
         })}

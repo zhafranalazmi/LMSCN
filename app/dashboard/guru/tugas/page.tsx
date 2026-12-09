@@ -150,7 +150,7 @@ export default function TugasPage() {
   return (
     <main className="min-h-full space-y-6">
       {/* Header */}
-      <section className="hm-head">
+      <section className="page-head">
         <div className="space-y-1">
           <h1 className="font-display text-2xl font-bold tracking-tight text-burgundy-900 sm:text-3xl">
             Tugas
@@ -179,7 +179,7 @@ export default function TugasPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="mb-2 block hm-label">
+              <label className="mb-2 block meta">
                 Judul Tugas
               </label>
               <input
@@ -192,7 +192,7 @@ export default function TugasPage() {
             </div>
 
             <div>
-              <label className="mb-2 block hm-label">
+              <label className="mb-2 block meta">
                 Deskripsi (opsional)
               </label>
               <textarea
@@ -204,9 +204,9 @@ export default function TugasPage() {
               />
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-3">
               <div>
-                <label className="mb-2 block hm-label">
+                <label className="mb-2 block meta">
                   Mapel
                 </label>
                 <select
@@ -221,7 +221,7 @@ export default function TugasPage() {
               </div>
 
               <div>
-                <label className="mb-2 block hm-label">
+                <label className="mb-2 block meta">
                   Kelas
                 </label>
                 <select
@@ -236,7 +236,7 @@ export default function TugasPage() {
               </div>
 
               <div>
-                <label className="mb-2 block hm-label">
+                <label className="mb-2 block meta">
                   Deadline
                 </label>
                 <input
@@ -250,14 +250,14 @@ export default function TugasPage() {
             </div>
 
             <div>
-              <label className="mb-2 block hm-label">
+              <label className="mb-2 block meta">
                 Jenis Lampiran
               </label>
               <div className="mb-3 flex gap-2">
                 <button
                   type="button"
                   onClick={() => setTipeLampiran("link")}
-                  className={`rounded-lg border px-4 py-2.5 text-sm font-bold transition-colors ${
+                  className={`min-h-12 rounded-lg border px-4 py-2.5 text-sm font-bold transition-colors ${
                     tipeLampiran === "link"
                       ? "border-mulberry-700 bg-mulberry-700 text-white"
                       : "border-mulberry-700/10 bg-cream-100 text-ink/65 hover:border-mulberry-700/40"
@@ -268,7 +268,7 @@ export default function TugasPage() {
                 <button
                   type="button"
                   onClick={() => setTipeLampiran("pdf")}
-                  className={`rounded-lg border px-4 py-2.5 text-sm font-bold transition-colors ${
+                  className={`min-h-12 rounded-lg border px-4 py-2.5 text-sm font-bold transition-colors ${
                     tipeLampiran === "pdf"
                       ? "border-mulberry-700 bg-mulberry-700 text-white"
                       : "border-mulberry-700/10 bg-cream-100 text-ink/65 hover:border-mulberry-700/40"
@@ -299,7 +299,7 @@ export default function TugasPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-lg bg-gold-500 px-6 py-3 text-sm font-bold text-[#3B0A1A] transition-[color,background-color,border-color,box-shadow,transform] hover:bg-gold-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+              className="btn-gold rounded-lg bg-gold-500 px-6 py-3 text-sm font-bold text-[#3B0A1A] transition-[color,background-color,border-color,box-shadow,transform] hover:bg-gold-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? (uploadingLabel ?? "Menyimpan...") : "+ Buat Tugas"}
             </button>
@@ -314,10 +314,10 @@ export default function TugasPage() {
       )}
 
       {/* Daftar Tugas */}
-      <section className="hm-ledger">
+      <section className="record-list sm:ml-12">
         <div className="flex flex-col gap-3 border-b border-mulberry-700/10 bg-cream-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
-            <p className="hm-label">Daftar aktif</p>
+            <p className="meta">Daftar aktif</p>
             <h2 className="mt-1 text-lg font-bold text-ink">Tugas yang Dibuat</h2>
           </div>
           <span className="w-fit rounded-full bg-mulberry-700 px-3 py-1.5 text-xs font-bold text-white">
@@ -325,7 +325,7 @@ export default function TugasPage() {
           </span>
         </div>
 
-        <div className="p-5 sm:p-6">
+        <div className="p-4 sm:p-6">
           {loading && (
             <div className="py-10 text-center">
               <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-mulberry-700/20 border-t-mulberry-700" />
@@ -341,61 +341,75 @@ export default function TugasPage() {
             </div>
           )}
 
-          <div className="space-y-3">
-            {tugasList.map((t) => (
-              <div
-                key={t._id}
-                className="flex flex-col gap-3 rounded-lg border border-mulberry-700/10 bg-cream-100 p-4 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div>
-                  <div className="mb-1 flex flex-wrap items-center gap-2">
-                    <h3 className="font-bold text-ink">{t.judul}</h3>
-                    <span className="rounded-full bg-mulberry-700/10 px-2.5 py-0.5 text-xs font-bold text-mulberry-700">
-                      {t.mapel}
-                    </span>
-                    <span className="rounded-full bg-mulberry-700/10 px-2.5 py-0.5 text-xs font-bold text-mulberry-700">
-                      {t.kelas}
-                    </span>
+          <div className="space-y-4">
+            {tugasList.map((t, idx) => {
+              const sorotan = idx === 0;
+              return (
+                <div
+                  key={t._id}
+                  className={`flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between ${
+                    sorotan
+                      ? "spot border-transparent p-5"
+                      : "border-mulberry-700/10 bg-cream-100"
+                  }`}
+                >
+                  <div>
+                    <div className="mb-1 flex flex-wrap items-center gap-2">
+                      <h3 className={sorotan ? "font-bold text-white sm:text-lg" : "font-bold text-ink"}>{t.judul}</h3>
+                      <span className={sorotan ? "rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-bold text-white" : "rounded-full bg-mulberry-700/10 px-2.5 py-0.5 text-xs font-bold text-mulberry-700"}>
+                        {t.mapel}
+                      </span>
+                      <span className={sorotan ? "rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-bold text-white" : "rounded-full bg-mulberry-700/10 px-2.5 py-0.5 text-xs font-bold text-mulberry-700"}>
+                        {t.kelas}
+                      </span>
+                    </div>
+                    {sorotan && <div className="gold-rule mb-2 mt-1" aria-hidden="true" />}
+                    {t.deskripsi && (
+                      <p className={sorotan ? "mb-1 text-sm text-white/75" : "mb-1 text-sm text-ink/60"}>{t.deskripsi}</p>
+                    )}
+                    <p className={sorotan ? "text-xs text-white/60" : "text-xs text-ink/50"}>
+                      Deadline: {new Date(t.deadline).toLocaleString("id-ID", {
+                        dateStyle: "medium",
+                        timeStyle: "short",
+                      })}
+                    </p>
                   </div>
-                  {t.deskripsi && (
-                    <p className="mb-1 text-sm text-ink/60">{t.deskripsi}</p>
-                  )}
-                  <p className="text-xs text-ink/50">
-                    Deadline: {new Date(t.deadline).toLocaleString("id-ID", {
-                      dateStyle: "medium",
-                      timeStyle: "short",
-                    })}
-                  </p>
-                </div>
 
-                <div className="flex items-center gap-2">
-                  <Link
-                    href={`/dashboard/guru/tugas/${t._id}`}
-                    className="rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
-                  >
-                    Lihat Pengumpulan
-                  </Link>
-
-                  {t.lampiranUrl && (
-                    <a
-                      href={t.lampiranUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
+                  <div className="flex items-center gap-2">
+                    <Link
+                      href={`/dashboard/guru/tugas/${t._id}`}
+                      className={sorotan
+                        ? "flex min-h-12 items-center rounded-lg border border-white/40 px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-white/10"
+                        : "flex min-h-12 items-center rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"}
                     >
-                      {t.tipeLampiran === "pdf" ? "Lihat PDF" : "Buka Link"}
-                    </a>
-                  )}
+                      Lihat Pengumpulan
+                    </Link>
 
-                  <button
-                    onClick={() => handleDelete(t._id)}
-                    className="rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-600 transition-colors hover:bg-red-50"
-                  >
-                    Hapus
-                  </button>
+                    {t.lampiranUrl && (
+                      <a
+                        href={t.lampiranUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={sorotan
+                          ? "flex min-h-12 items-center rounded-lg border border-white/40 px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-white/10"
+                          : "flex min-h-12 items-center rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"}
+                      >
+                        {t.tipeLampiran === "pdf" ? "Lihat PDF" : "Buka Link"}
+                      </a>
+                    )}
+
+                    <button
+                      onClick={() => handleDelete(t._id)}
+                      className={sorotan
+                        ? "min-h-12 rounded-lg border border-white/40 px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-white/10"
+                        : "min-h-12 rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-600 transition-colors hover:bg-red-50"}
+                    >
+                      Hapus
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

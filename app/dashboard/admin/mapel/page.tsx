@@ -68,9 +68,9 @@ export default function MapelPage() {
   );
 
   return (
-    <main className="min-h-full space-y-6">
+    <main className="min-h-full space-y-8">
       {/* Header */}
-      <section className="hm-head">
+      <section className="page-head">
         <div className="space-y-1">
           <h1 className="font-display text-2xl font-bold tracking-tight text-burgundy-900 sm:text-3xl">
             Manajemen Mata Pelajaran
@@ -78,13 +78,14 @@ export default function MapelPage() {
           <p className="text-xs text-burgundy-900/60 sm:text-sm">
             Kelola daftar mata pelajaran yang tersedia untuk penugasan guru.
           </p>
+          <div className="gold-rule mt-4" aria-hidden="true" />
         </div>
       </section>
 
       {/* Form Tambah */}
-      <section className="mb-6">
+      <section className="mb-8 sm:ml-12">
         <div className="mb-5 flex flex-col gap-1">
-          <h2 className="text-base font-bold text-ink">Tambah Mapel Baru</h2>
+          <h2 className="text-lg font-bold text-ink">Tambah Mapel Baru</h2>
           <p className="text-sm text-ink/55">
             Masukkan nama mata pelajaran yang belum ada di daftar.
           </p>
@@ -115,11 +116,11 @@ export default function MapelPage() {
       </section>
 
       {/* Table */}
-      <section className="hm-ledger">
-        <div className="flex flex-col gap-3 border-b border-mulberry-700/10 bg-cream-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <section className="record-list">
+        <div className="spot flex flex-col gap-3 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
-            <p className="hm-label">Daftar aktif</p>
-            <h2 className="mt-1 text-lg font-bold text-ink">Semua Mapel</h2>
+            <p className="meta">Daftar aktif</p>
+            <h2 className="mt-1 text-xl font-bold text-white">Semua Mapel</h2>
           </div>
           <div className="flex items-center gap-3">
             <input
@@ -129,7 +130,7 @@ export default function MapelPage() {
               placeholder="Cari mapel..."
               className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-2 text-sm outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10 sm:w-56"
             />
-            <span className="w-fit shrink-0 rounded-full bg-mulberry-700 px-3 py-1.5 text-xs font-bold text-white">
+            <span className="w-fit shrink-0 rounded-full bg-gold-500 px-3 py-1.5 text-xs font-bold text-[#3B0A1A]">
               {mapelList.length} Mapel
             </span>
           </div>
@@ -137,7 +138,7 @@ export default function MapelPage() {
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[420px] text-sm">
-            <thead className="text-left hm-label">
+            <thead className="meta text-left">
               <tr>
                 <th className="px-6 py-4 font-bold">Nama Mapel</th>
                 <th className="px-6 py-4 text-right font-bold">Aksi</th>
@@ -172,10 +173,10 @@ export default function MapelPage() {
                 >
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-mulberry-700/10 text-[10px] font-black text-mulberry-700">
+                      <span className={`flex items-center justify-center rounded-lg bg-mulberry-700/10 font-black text-mulberry-700 ${index === 0 ? "h-10 w-10 text-xs" : "h-8 w-8 text-[10px]"}`}>
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <span className="font-semibold text-ink">{m.nama}</span>
+                      <span className={index === 0 ? "text-base font-bold text-ink" : "font-semibold text-ink"}>{m.nama}</span>
                     </div>
                   </td>
                   <td className="px-6 py-4 text-right">

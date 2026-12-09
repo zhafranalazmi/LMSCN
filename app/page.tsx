@@ -52,32 +52,52 @@ export default function LandingPage() {
         <CylinderGate />
       </section>
 
-      {/* Peran — 3 kartu sebaris, bukan daftar 2 kolom. Kartu adalah
-          kartu tingkat atas (bukan kartu di dalam kartu), ikon 28px,
-          jarak antar kartu rata. */}
-      <section className="bg-white px-6 py-14 text-burgundy-900 sm:py-16">
+      {/* Peran — layout tetap 3 kartu sebaris, tapi dibuat lebih hidup:
+          kartu Guru jadi sorotan (latar burgundy, ikon lebih besar,
+          isinya lebih tinggi) karena guru adalah pengguna yang paling
+          sering bekerja di portal ini; kartu Pengelola turun sedikit
+          di desktop supaya barisnya tidak rata seperti penggaris;
+          kartu Siswa tetap putih polos. Bukan tiga ubin yang sama persis. */}
+      <section id="peran" className="bg-white px-6 py-14 text-burgundy-900 sm:py-16">
         <div className="mx-auto w-full max-w-6xl">
           <h2 className="mx-auto max-w-2xl text-center font-display text-xl font-bold leading-snug text-burgundy-700 sm:text-2xl">
             Dibuat untuk semua peran di sekolah
           </h2>
-          <div className="mt-10 grid gap-6 sm:grid-cols-3">
+          <div className="mt-10 grid items-start gap-6 sm:grid-cols-3">
             {FEATURES.map((f, i) => {
               const Icon = f.icon;
+              const spotlight = f.title === "Untuk Guru";
+              const offset = f.title === "Untuk Pengelola" ? "sm:translate-y-6" : "";
               return (
                 <div
                   key={f.title}
-                  className="stack-item rounded-lg border border-burgundy-700/10 bg-white p-6"
+                  className={`stack-item rounded-lg p-6 ${offset} ${
+                    spotlight
+                      ? "bg-burgundy-700 text-white shadow-md sm:py-8"
+                      : "border border-burgundy-700/10 bg-white"
+                  }`}
                   style={{ "--stack-i": i } as React.CSSProperties}
                 >
+                  {spotlight && (
+                    <span className="gold-rule mb-4 block" aria-hidden="true" />
+                  )}
                   <Icon
-                    size={28}
+                    size={spotlight ? 36 : f.title === "Untuk Pengelola" ? 24 : 28}
                     aria-hidden="true"
-                    className="text-burgundy-700"
+                    className={spotlight ? "text-gold-400" : "text-burgundy-700"}
                   />
-                  <h3 className="mt-4 font-display text-base font-bold text-burgundy-700">
+                  <h3
+                    className={`mt-4 font-display text-base font-bold ${
+                      spotlight ? "text-white" : "text-burgundy-700"
+                    }`}
+                  >
                     {f.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-burgundy-900/70">
+                  <p
+                    className={`mt-2 text-sm leading-relaxed ${
+                      spotlight ? "text-white/85" : "text-burgundy-900/70"
+                    }`}
+                  >
                     {f.text}
                   </p>
                 </div>

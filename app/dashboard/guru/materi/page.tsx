@@ -144,11 +144,11 @@ export default function MateriPage() {
   const tidakBisaUpload = mapelSaya.length === 0 || !pengajaranSaya.some((item) => item.kelas.length > 0);
 
   return (
-    <main className="min-h-full space-y-6">
+    <main className="min-h-full space-y-8">
       {/* Header */}
-      <section className="hm-head">
+      <section className="page-head">
         <div className="space-y-1">
-          <h1 className="font-display text-2xl font-bold tracking-tight text-burgundy-900 sm:text-3xl">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-burgundy-900 sm:text-4xl">
             Materi
           </h1>
           <p className="text-xs text-burgundy-900/60 sm:text-sm">
@@ -167,7 +167,7 @@ export default function MateriPage() {
       {!tidakBisaUpload && (
         <section className="mb-6">
           <div className="mb-5 flex flex-col gap-1">
-            <h2 className="text-base font-bold text-ink">Materi Baru</h2>
+            <h2 className="text-lg font-bold text-ink">Materi Baru</h2>
             <p className="text-sm text-ink/55">
               Isi detail materi dan pilih jenis lampiran.
             </p>
@@ -175,7 +175,7 @@ export default function MateriPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="mb-2 block hm-label">
+              <label className="mb-2 block meta">
                 Judul Materi
               </label>
               <input
@@ -188,7 +188,7 @@ export default function MateriPage() {
             </div>
 
             <div>
-              <label className="mb-2 block hm-label">
+              <label className="mb-2 block meta">
                 Deskripsi (opsional)
               </label>
               <textarea
@@ -202,7 +202,7 @@ export default function MateriPage() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="mb-2 block hm-label">
+                <label className="mb-2 block meta">
                   Mapel
                 </label>
                 <select
@@ -217,7 +217,7 @@ export default function MateriPage() {
               </div>
 
               <div>
-                <label className="mb-2 block hm-label">
+                <label className="mb-2 block meta">
                   Kelas
                 </label>
                 <select
@@ -233,14 +233,14 @@ export default function MateriPage() {
             </div>
 
             <div>
-              <label className="mb-2 block hm-label">
+              <label className="mb-2 block meta">
                 Jenis Lampiran
               </label>
               <div className="mb-3 flex gap-2">
                 <button
                   type="button"
                   onClick={() => setTipeLampiran("link")}
-                  className={`rounded-lg border px-4 py-2.5 text-sm font-bold transition-colors ${
+                  className={`min-h-12 rounded-lg border px-4 py-2.5 text-sm font-bold transition-colors ${
                     tipeLampiran === "link"
                       ? "border-mulberry-700 bg-mulberry-700 text-white"
                       : "border-mulberry-700/10 bg-cream-100 text-ink/65 hover:border-mulberry-700/40"
@@ -251,7 +251,7 @@ export default function MateriPage() {
                 <button
                   type="button"
                   onClick={() => setTipeLampiran("pdf")}
-                  className={`rounded-lg border px-4 py-2.5 text-sm font-bold transition-colors ${
+                  className={`min-h-12 rounded-lg border px-4 py-2.5 text-sm font-bold transition-colors ${
                     tipeLampiran === "pdf"
                       ? "border-mulberry-700 bg-mulberry-700 text-white"
                       : "border-mulberry-700/10 bg-cream-100 text-ink/65 hover:border-mulberry-700/40"
@@ -282,7 +282,7 @@ export default function MateriPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-lg bg-gold-500 px-6 py-3 text-sm font-bold text-[#3B0A1A] transition-[color,background-color,border-color,box-shadow,transform] hover:bg-gold-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+              className="btn-gold rounded-lg bg-gold-500 px-6 py-3 text-sm font-bold text-[#3B0A1A] transition-[color,background-color,border-color,box-shadow,transform] hover:bg-gold-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? (uploadingLabel ?? "Menyimpan...") : "+ Unggah Materi"}
             </button>
@@ -297,13 +297,14 @@ export default function MateriPage() {
       )}
 
       {/* Daftar Materi */}
-      <section className="hm-ledger">
-        <div className="flex flex-col gap-3 border-b border-mulberry-700/10 bg-cream-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <section className="record-list sm:ml-6">
+        <div className="spot flex flex-col gap-3 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
-            <p className="hm-label">Daftar aktif</p>
-            <h2 className="mt-1 text-lg font-bold text-ink">Materi yang Diunggah</h2>
+            <p className="meta">Daftar aktif</p>
+            <h2 className="mt-1 text-lg font-bold text-white">Materi yang Diunggah</h2>
+            <div className="gold-rule mt-3" aria-hidden="true" />
           </div>
-          <span className="w-fit rounded-full bg-mulberry-700 px-3 py-1.5 text-xs font-bold text-white">
+          <span className="w-fit rounded-full bg-white px-3 py-1.5 text-xs font-bold text-mulberry-700">
             {materiList.length} Materi
           </span>
         </div>
@@ -324,7 +325,7 @@ export default function MateriPage() {
             </div>
           )}
 
-          <div className="space-y-3">
+          <div className="space-y-4">
             {materiList.map((m) => (
               <div
                 key={m._id}
@@ -355,13 +356,13 @@ export default function MateriPage() {
                     href={m.lampiranUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
+                    className="flex min-h-12 items-center rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
                   >
                     {m.tipeLampiran === "pdf" ? "Lihat PDF" : "Buka Link"}
                   </a>
                   <button
                     onClick={() => handleDelete(m._id)}
-                    className="rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-600 transition-colors hover:bg-red-50"
+                    className="min-h-12 rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-600 transition-colors hover:bg-red-50"
                   >
                     Hapus
                   </button>

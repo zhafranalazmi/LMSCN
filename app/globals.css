@@ -1,33 +1,37 @@
-/* Hallmark · v2.0.0 · theme: Coral (adapted, deal: manual 1/3) · genre: modern-minimal · scope: app + landing · redesign: full · shape: Workbench, records as an index · hero: Stage, centred single column, cylinder signature · nav: sidebar burgundy, bottom bar mobile · footer: centred, three lines · posture: drenched burgundy hero and sidebar, white paper, one gold action · surface: absolute · gold is the project's brand token, not a stock swatch */
-/* Hallmark · pre-emit critique: P5 H4 E4 S4 R5 V4 · weakest: S, the ledger shape could serve any school admin; kept the burgundy cylinder as the signature and led each dashboard with its real first task */
-/* Hallmark · waive 48 · legacy dark-mode mappings keep literal hex, converting 300+ per-class mappings risks the dark-visibility fix jap just approved */
-/* Hallmark · waive 42 · sidebar + bottom-bar chrome is the app's own shell, named here, not the AI nav */
-/* Hallmark · reworded hero headline and sentence only (gates 58, 63) · all other copy kept as found · no invented metrics, no new features */
+/* antislop active: during (session override). */
+/* DESIGN.md: LMS SMK Citra Negara. Dial ENERGY 2 / RHYTHM 3 / MOTION 2. */
+/* Tokens milik proyek sendiri (bukan sistem tema lain): burgundy #7A0C28
+   sebagai warna utama, putih #FFFFFF sebagai latar, emas #C9A227 hanya
+   untuk aksi utama. Warna lain hanya pemanis kecil. */
+/* Catatan mode gelap: pemetaan lama di bawah tetap memakai hex literal,
+   sengaja tidak ditulis ulang supaya tidak merusak perbaikan visibilitas
+   mode gelap yang sudah disetujui jap. Alasannya satu baris: risiko
+   merusak perbaikan yang sudah jalan lebih besar daripada kerapian token. */
 :root {
-  --hm-paper: #FFFFFF;
-  --hm-ink: #7A0C28;
-  --hm-ink-deep: #4A0716;
-  --hm-ink-soft: rgba(122, 12, 40, 0.62);
-  --hm-ink-faint: rgba(122, 12, 40, 0.4);
-  --hm-gold: #C9A227;
-  --hm-gold-ink: #3B0A1A;
-  --hm-rule: rgba(122, 12, 40, 0.15);
-  --hm-rule-soft: rgba(122, 12, 40, 0.1);
-  --hm-dark-paper: #1A1417;
-  --hm-dark-card: #2C1E24;
-  --hm-dark-ink: #FDF5F6;
-  --hm-font-display: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
-  --hm-font-body: "Inter", "Plus Jakarta Sans", sans-serif;
-  --hm-radius-card: 8px;
-  --hm-radius-input: 8px;
-  --hm-space-sm: 0.5rem;
-  --hm-space-md: 1rem;
-  --hm-space-lg: 1.5rem;
-  --hm-space-xl: 2.5rem;
-  --hm-dur-short: 150ms;
-  --hm-dur-reveal: 400ms;
-  --hm-dur-cylinder: 600ms;
-  --hm-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --lms-paper: #FFFFFF;
+  --lms-ink: #7A0C28;
+  --lms-ink-deep: #4A0716;
+  --lms-ink-soft: rgba(122, 12, 40, 0.62);
+  --lms-ink-faint: rgba(122, 12, 40, 0.4);
+  --lms-gold: #C9A227;
+  --lms-gold-ink: #3B0A1A;
+  --lms-rule: rgba(122, 12, 40, 0.15);
+  --lms-rule-soft: rgba(122, 12, 40, 0.1);
+  --lms-dark-paper: #1A1417;
+  --lms-dark-card: #2C1E24;
+  --lms-dark-ink: #FDF5F6;
+  --lms-font-display: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+  --lms-font-body: "Inter", "Plus Jakarta Sans", sans-serif;
+  --lms-radius-card: 8px;
+  --lms-radius-input: 8px;
+  --lms-space-sm: 0.5rem;
+  --lms-space-md: 1rem;
+  --lms-space-lg: 1.5rem;
+  --lms-space-xl: 2.5rem;
+  --lms-dur-short: 150ms;
+  --lms-dur-reveal: 400ms;
+  --lms-dur-cylinder: 600ms;
+  --lms-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 @tailwind base;
 @tailwind components;
@@ -111,9 +115,8 @@
 }
 
 @layer components {
-  /* Tombol emas — hanya untuk aksi utama (1-2 per layar).
-     Hallmark Coral: kontrol kartu letterpress, radius 8px (satu radius
-     per tingkat), bukan pill. */
+  /* Tombol emas, hanya untuk aksi utama (1-2 per layar). Radius 8px
+     supaya pill hanya dipakai CTA hero, bukan semua tombol. */
   .btn-gold {
     @apply rounded-lg bg-gold-500 px-6 py-3 text-sm font-bold text-[#3B0A1A] shadow-sm transition-colors hover:bg-gold-400;
   }
@@ -478,54 +481,72 @@ textarea:not(:disabled),
    Transisi di setiap ganti halaman, CSS saja, tanpa library baru.
    ========================================================================== */
 
-/* --- Latar putih: timpa sisa latar krem / abu muda dari aturan lama ---
-   Hallmark Floor 1: warna lewat token --hm-* di :root, bukan literal. */
-.dash [class*="bg-[#f8fafb]"] { background-color: var(--hm-paper) !important; }
-.dash [class*="bg-[#f5f6f6]"] { background-color: var(--hm-paper) !important; }
-.dash [class*="bg-[#FBF7F0]"] { background-color: var(--hm-paper) !important; }
-.dash [class*="bg-[#F5EDDE]"] { background-color: var(--hm-paper) !important; }
-.dash [class*="bg-[#FAF7F8]"] { background-color: var(--hm-paper) !important; }
-.dash [class*="bg-[#F5F1F2]"] { background-color: var(--hm-paper) !important; }
+/* --- Latar putih: timpa sisa latar krem / abu muda dari aturan lama.
+   Warna lewat token --lms-* di :root, bukan literal. */
+.dash [class*="bg-[#f8fafb]"] { background-color: var(--lms-paper) !important; }
+.dash [class*="bg-[#f5f6f6]"] { background-color: var(--lms-paper) !important; }
+.dash [class*="bg-[#FBF7F0]"] { background-color: var(--lms-paper) !important; }
+.dash [class*="bg-[#F5EDDE]"] { background-color: var(--lms-paper) !important; }
+.dash [class*="bg-[#FAF7F8]"] { background-color: var(--lms-paper) !important; }
+.dash [class*="bg-[#F5F1F2]"] { background-color: var(--lms-paper) !important; }
 /* Teks burgundy pekat (dulu #9F1239) */
-.dash [class*="text-[#9F1239]"] { color: var(--hm-ink) !important; }
-.dash [class*="text-[#272125]"] { color: var(--hm-ink-deep) !important; }
-.dash [class*="text-[#1C1917]"] { color: var(--hm-ink-deep) !important; }
-.dash [class*="text-[#796E72]"] { color: var(--hm-ink-soft) !important; }
+.dash [class*="text-[#9F1239]"] { color: var(--lms-ink) !important; }
+.dash [class*="text-[#272125]"] { color: var(--lms-ink-deep) !important; }
+.dash [class*="text-[#1C1917]"] { color: var(--lms-ink-deep) !important; }
+.dash [class*="text-[#796E72]"] { color: var(--lms-ink-soft) !important; }
 .dash [class*="text-[#57534E]"] { color: rgba(122, 12, 40, 0.72) !important; }
 
-/* --- Hallmark: kepala halaman polos + daftar beraturan (ledger) ---
-   Coral "Records as an index": bukan kartu berisi kartu, bukan tiga
-   ubin sama besar. Kepala halaman polos dengan hairline di bawahnya;
-   baris daftar dipisah hairline, ikon sebaris (bukan ubin), label
-   memakai body face selangkah lebih kecil, sentence case, tanpa
-   tracking. Satu radius per tingkat: kartu 8px, input 8px. */
+/* --- Kepala halaman + daftar catatan (sistem milik proyek sendiri) ---
+   Kepala halaman polos dengan hairline di bawahnya; baris daftar
+   dipisah hairline, ikon sebaris, label memakai body face selangkah
+   lebih kecil, sentence case, tanpa tracking. Satu radius per
+   tingkat: kartu 8px, input 8px. */
 @layer components {
-  .hm-head {
-    padding-bottom: var(--hm-space-lg);
-    border-bottom: 1px solid var(--hm-rule);
+  .page-head {
+    padding-bottom: var(--lms-space-lg);
+    border-bottom: 1px solid var(--lms-rule);
   }
-  .hm-label {
+  .meta {
     font-size: 0.8125rem;
-    color: var(--hm-ink-soft);
+    color: var(--lms-ink-soft);
   }
-  .hm-ledger {
-    border-top: 1px solid var(--hm-rule);
+  .record-list {
+    border-top: 1px solid var(--lms-rule);
   }
-  .hm-ledger-row {
+  .record-row {
     display: flex;
     align-items: flex-start;
-    gap: var(--hm-space-md);
-    padding-top: var(--hm-space-md);
-    padding-bottom: var(--hm-space-md);
-    border-bottom: 1px solid var(--hm-rule-soft);
+    gap: var(--lms-space-md);
+    padding-top: var(--lms-space-md);
+    padding-bottom: var(--lms-space-md);
+    border-bottom: 1px solid var(--lms-rule-soft);
   }
-  .hm-ledger-row:focus-visible {
-    outline: 2px solid var(--hm-ink);
+  .record-row:focus-visible {
+    outline: 2px solid var(--lms-ink);
     outline-offset: 2px;
     transition: none;
   }
-  .hm-figure {
+  .figure {
     font-variant-numeric: tabular-nums;
+  }
+  /* Sorotan: satu band burgundy per layar, untuk tugas/angka yang
+     paling mendesak. Alasan: tiap layar butuh satu titik fokus, dan
+     band ini yang memegangnya. Hanya satu per halaman. */
+  .spot {
+    border-radius: var(--lms-radius-card);
+    background-color: var(--lms-ink);
+    color: #FFFFFF;
+  }
+  .spot .meta {
+    color: rgba(255, 255, 255, 0.75);
+  }
+  /* Garis emas pendek: motif identitas, dipakai di bawah sorotan dan
+     di atas judul hero. Hanya di momen kunci, bukan di semua tempat. */
+  .gold-rule {
+    width: 48px;
+    height: 4px;
+    border-radius: 9999px;
+    background-color: var(--lms-gold);
   }
 }
 
