@@ -136,9 +136,6 @@ export default function CylinderGate() {
           >
             Masuk ke Portal Pembelajaran
           </button>
-          <span className="mt-4 text-xs text-white/60">
-            Geser ke kiri di hape untuk masuk
-          </span>
         </div>
 
         {/* Panel 2 — Login (pratinjau, putar 120°; hanya terlihat saat berputar masuk).

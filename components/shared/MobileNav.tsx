@@ -185,12 +185,12 @@ export default function MobileNav({
                 ) : (
                   <>
                     {/* Ikon Tab Tidak Aktif */}
-                    <div className="mb-1 flex h-6 w-6 items-center justify-center text-[#796E72] dark:text-[#A8989C] transition-colors">
+                    <div className="mb-1 flex h-6 w-6 items-center justify-center text-[#57534E] dark:text-[#D4C4C8] transition-colors">
                       {Icon && <Icon size={19} aria-hidden="true" />}
                     </div>
 
                     {/* Label Tab Tidak Aktif (Baseline sejajar rata dengan tab aktif) */}
-                    <span className="text-[10px] font-medium text-[#796E72] dark:text-[#A8989C] tracking-tight truncate max-w-[60px] leading-tight">
+                    <span className="text-[10px] font-medium text-[#57534E] dark:text-[#D4C4C8] tracking-tight truncate max-w-[60px] leading-tight">
                       {displayLabel}
                     </span>
                   </>
@@ -297,7 +297,7 @@ export default function MobileNav({
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all ${
                         active
                           ? "border-2 border-gold-400 dark:border-[#FFAEC0] bg-white/10 dark:bg-[#3B1E28] text-gold-300 dark:text-[#FFAEC0]"
-                          : "text-[#796E72] dark:text-[#A8989C]"
+                          : "text-white/70"
                       }`}
                     >
                       {Icon && <Icon size={16} aria-hidden="true" />}
