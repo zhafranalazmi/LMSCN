@@ -167,7 +167,7 @@ export default function ProfilePage() {
               </svg>
             </div>
 
-            <div className="relative z-10 mt-4 mb-4 flex items-end px-3 md:-mt-11">
+            <div className="relative z-10 -mt-10 mb-3 flex items-end px-3">
               <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border-4 border-white bg-[#DFE5E7] shadow-md dark:border-[#21191D] dark:bg-[#38272E]">
                 <ProfileAvatarPlaceholder />
               </div>
@@ -177,6 +177,9 @@ export default function ProfilePage() {
               <h1 className="break-words font-display text-xl font-bold tracking-tight text-[#1C1917] dark:text-[#FDF5F6]">
                 {user.name ?? "Nama belum tersedia"}
               </h1>
+              <p className="text-sm font-medium text-[#57534E] dark:text-[#C5B6B9]">
+                {user.role ? user.role.charAt(0).toUpperCase() + user.role.slice(1) : "Peran belum tersedia"}
+              </p>
             </div>
 
             <dl className="mt-5 divide-y divide-[#E8E2E4] rounded-2xl border border-[#E8E2E4] bg-[#FAF7F8] dark:divide-[#38272E] dark:border-[#38272E] dark:bg-[#2C1E24]">
