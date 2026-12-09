@@ -146,7 +146,7 @@ export default function SiswaDashboard() {
           </div>
           <Link
             href="/dashboard/siswa/tugas"
-            className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-lg bg-gold-500 px-5 py-3 text-sm font-bold text-[#3B0A1A] shadow-xs transition hover:bg-gold-400"
+            className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-lg bg-gold-500 px-5 py-3 text-sm font-bold text-[#3B0A1A] shadow-xs transition-colors hover:bg-gold-400"
           >
             Periksa Tugas
           </Link>
@@ -191,7 +191,7 @@ export default function SiswaDashboard() {
               <Icon
                 size={20}
                 aria-hidden="true"
-                className="mt-0.5 shrink-0 text-burgundy-700 transition group-hover:text-burgundy-800"
+                className="mt-0.5 shrink-0 text-burgundy-700 transition-colors group-hover:text-burgundy-800"
               />
               <span className="min-w-0 flex-1">
                 <span className="block font-bold text-base text-burgundy-900">

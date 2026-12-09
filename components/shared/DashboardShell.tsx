@@ -97,7 +97,7 @@ export default function DashboardShell({
           <button
             type="button"
             onClick={() => signOut({ callbackUrl: "/login" })}
-            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-xs font-semibold text-white/70 dark:text-[#C5B6B9] transition hover:bg-white/10 dark:hover:bg-[#3B1E28] hover:text-white dark:hover:text-[#FFAEC0]"
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-xs font-semibold text-white/70 dark:text-[#C5B6B9] transition-colors hover:bg-white/10 dark:hover:bg-[#3B1E28] hover:text-white dark:hover:text-[#FFAEC0]"
           >
             <LogOut size={17} aria-hidden="true" />
             Keluar

@@ -257,7 +257,7 @@ export default function KerjakanAsesmenPage() {
                   {s.pilihan.map((p, pi) => (
                     <label
                       key={pi}
-                      className={`flex cursor-pointer items-center gap-3 rounded-lg border px-4 py-3 text-sm transition ${
+                      className={`flex cursor-pointer items-center gap-3 rounded-lg border px-4 py-3 text-sm transition-colors ${
                         jawaban[s._id]?.jawabanPg === pi
                           ? "border-mulberry-700 bg-mulberry-700/5"
                           : "border-mulberry-700/10 bg-cream-100 hover:border-mulberry-700/30"

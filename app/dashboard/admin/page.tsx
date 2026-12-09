@@ -99,7 +99,7 @@ export default function AdminDashboard() {
           <button
             type="button"
             onClick={() => setAttempt((value) => value + 1)}
-            className="mt-3 min-h-12 rounded-lg bg-gold-500 px-5 py-2 text-xs font-bold text-[#3B0A1A] transition hover:bg-gold-400"
+            className="mt-3 min-h-12 rounded-lg bg-gold-500 px-5 py-2 text-xs font-bold text-[#3B0A1A] transition-colors hover:bg-gold-400"
           >
             Coba lagi
           </button>

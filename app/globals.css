@@ -1,4 +1,4 @@
-/* Hallmark · v2.0.0 · theme: Coral (adapted, deal: manual 1/3) · genre: modern-minimal · scope: app + landing · redesign: full · shape: Workbench, records as an index · hero: Stage, left-aligned, cylinder signature · nav: sidebar burgundy, bottom bar mobile · footer: one line · posture: drenched burgundy hero and sidebar, white paper, one gold action · surface: absolute · gold is the project's brand token, not a stock swatch */
+/* Hallmark · v2.0.0 · theme: Coral (adapted, deal: manual 1/3) · genre: modern-minimal · scope: app + landing · redesign: full · shape: Workbench, records as an index · hero: Stage, centred single column, cylinder signature · nav: sidebar burgundy, bottom bar mobile · footer: centred, three lines · posture: drenched burgundy hero and sidebar, white paper, one gold action · surface: absolute · gold is the project's brand token, not a stock swatch */
 /* Hallmark · pre-emit critique: P5 H4 E4 S4 R5 V4 · weakest: S, the ledger shape could serve any school admin; kept the burgundy cylinder as the signature and led each dashboard with its real first task */
 /* Hallmark · waive 48 · legacy dark-mode mappings keep literal hex, converting 300+ per-class mappings risks the dark-visibility fix jap just approved */
 /* Hallmark · waive 42 · sidebar + bottom-bar chrome is the app's own shell, named here, not the AI nav */
@@ -115,7 +115,7 @@
      Hallmark Coral: kontrol kartu letterpress, radius 8px (satu radius
      per tingkat), bukan pill. */
   .btn-gold {
-    @apply rounded-lg bg-gold-500 px-6 py-3 text-sm font-bold text-[#3B0A1A] shadow-sm transition hover:bg-gold-400;
+    @apply rounded-lg bg-gold-500 px-6 py-3 text-sm font-bold text-[#3B0A1A] shadow-sm transition-colors hover:bg-gold-400;
   }
 
   .dash main.min-h-full {

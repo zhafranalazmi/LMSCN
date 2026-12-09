@@ -49,7 +49,7 @@ export default function KepsekDashboard() {
               <Icon
                 size={20}
                 aria-hidden="true"
-                className="mt-0.5 shrink-0 text-burgundy-700 transition group-hover:text-burgundy-800"
+                className="mt-0.5 shrink-0 text-burgundy-700 transition-colors group-hover:text-burgundy-800"
               />
               <span className="min-w-0 flex-1">
                 <span className="block font-bold text-base text-burgundy-900">

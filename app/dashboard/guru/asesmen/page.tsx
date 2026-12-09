@@ -2,6 +2,7 @@
 
 import { useEffect, useState, FormEvent } from "react";
 import Link from "next/link";
+import { X } from "lucide-react";
 import type { PengajaranGuru } from "@/lib/pengajaranGuru";
 
 type TipeSoal = "pg" | "esai";
@@ -420,9 +421,10 @@ export default function AsesmenPage() {
                             <button
                               type="button"
                               onClick={() => hapusPilihan(index, pi)}
+                              aria-label="Hapus pilihan"
                               className="text-xs font-bold text-red-600"
                             >
-                              ✕
+                              <X size={14} aria-hidden="true" />
                             </button>
                           )}
                         </div>

@@ -28,6 +28,15 @@ import { useRouter } from "next/navigation";
  * memakai latar burgundy yang sama dengan hero supaya menyatu,
  * bukan kotak putih.
  *
+ * Perbaikan posisi (2026-12-09): hero SATU kolom di tengah (dipilih
+ * karena silinder tidak bisa dibuat terlihat tanpa kotak — panelnya
+ * hanya teks). Panel di tengah, teks rata tengah, gap antar elemen
+ * rata 20px (bukan 200px lalu 35px), tinggi silinder dipangkas dari
+ * 440px ke 300px supaya tidak ada ruang kosong 160px di bawah tombol,
+ * dan judul tidak yatim lagi: lebar kolom ~672px muat satu baris pada
+ * 36px + text-balance. Tombol emas diperkecil dari ~415x75px jadi
+ * tinggi 52px, padding 14px 28px, radius penuh — bukan balok.
+ *
  * Mobile: swipe ke kiri (touch / pointer). Desktop: drag mouse ke kiri
  * atau klik tombol emas. prefers-reduced-motion: langsung pindah
  * tanpa putaran.
@@ -101,36 +110,36 @@ export default function CylinderGate() {
 
   return (
     <div
-      className={`cylinder-scene w-full max-w-md select-none ${
+      className={`cylinder-scene mx-auto w-full max-w-2xl select-none ${
         dragging ? "cursor-grabbing" : "cursor-grab"
       }`}
       onPointerDown={onPointerDown}
     >
       <div
-        className={`cylinder mx-auto h-[440px] w-full max-w-sm sm:h-[400px] sm:max-w-md ${
+        className={`cylinder mx-auto h-[300px] w-full ${
           spinning ? "cylinder-spin" : ""
         }`}
         aria-live="polite"
       >
         {/* Panel 1 — Landing (aktif): transparan, tanpa kotak — teks
-            langsung di atas latar burgundy hero. Hallmark: tanpa eyebrow,
-            tanpa petunjuk geser, rata kiri, headline 5 kata, satu kalimat
-            9 kata. */}
+            langsung di atas latar burgundy hero, rata tengah. Hallmark:
+            tanpa eyebrow, tanpa petunjuk geser, headline 5 kata, satu
+            kalimat 9 kata, gap antar elemen rata 20px. */}
         <div
-          className={`cylinder-face flex flex-col items-start justify-center bg-transparent p-6 text-left text-white [transform:rotateY(0deg)_translateZ(150px)] ${visibleFace}`}
+          className={`cylinder-face flex flex-col items-center justify-center gap-5 bg-transparent px-4 text-center text-white [transform:rotateY(0deg)_translateZ(150px)] ${visibleFace}`}
           aria-hidden={spinning}
         >
-          <p className="font-display text-2xl font-bold leading-tight sm:text-3xl">
+          <p className="text-balance font-display text-3xl font-bold leading-tight sm:text-4xl">
             Satu portal, semua proses belajar
           </p>
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-white/80 sm:text-base">
+          <p className="max-w-md text-balance text-sm leading-relaxed text-white/80 sm:text-base">
             Materi, tugas, asesmen, dan nilai dalam satu portal.
           </p>
           <button
             type="button"
             onClick={goToLogin}
             disabled={spinning}
-            className="mt-6 inline-flex min-h-12 items-center justify-center rounded-lg bg-gold-500 px-8 py-3.5 text-base font-bold text-[#3B0A1A] shadow-md transition hover:bg-gold-400 disabled:opacity-70"
+            className="inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-gold-500 px-7 py-3 text-[15px] font-bold text-[#3B0A1A] shadow-md transition-colors hover:bg-gold-400 disabled:opacity-70 sm:w-auto"
           >
             Masuk ke Portal Pembelajaran
           </button>
@@ -139,29 +148,27 @@ export default function CylinderGate() {
         {/* Panel 2 — Login (pratinjau, putar 120°; hanya terlihat saat berputar masuk).
             Latarnya burgundy yang sama dengan hero supaya menyatu, bukan kotak putih. */}
         <div
-          className={`cylinder-face flex flex-col items-start justify-center bg-burgundy-700 p-6 text-left text-white [transform:rotateY(120deg)_translateZ(150px)] ${
+          className={`cylinder-face flex flex-col items-center justify-center gap-5 bg-burgundy-700 px-4 text-center text-white [transform:rotateY(120deg)_translateZ(150px)] ${
             spinning ? visibleFace : hiddenFace
           }`}
           aria-hidden={!spinning}
         >
-          <p className="font-display text-2xl font-bold">Masuk</p>
-          <p className="mt-2 text-sm text-white/80">
-            Portal Pembelajaran
-            <br />
-            SMK Citra Negara
+          <p className="font-display text-3xl font-bold">Masuk</p>
+          <p className="text-sm text-white/80">
+            Portal Pembelajaran SMK Citra Negara
           </p>
-          <span className="mt-5 inline-flex min-h-12 items-center justify-center rounded-lg bg-gold-500 px-8 py-3.5 text-base font-bold text-[#3B0A1A]">
+          <span className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-gold-500 px-7 py-3 text-[15px] font-bold text-[#3B0A1A]">
             Masuk
           </span>
         </div>
 
         {/* Panel 3 — Dashboard (selalu tersembunyi; sebelumnya bocor ke bawah kartu) */}
         <div
-          className={`cylinder-face flex flex-col items-start justify-center bg-burgundy-700 p-6 text-left text-white [transform:rotateY(240deg)_translateZ(150px)] ${hiddenFace}`}
+          className={`cylinder-face flex flex-col items-center justify-center gap-5 bg-burgundy-700 px-4 text-center text-white [transform:rotateY(240deg)_translateZ(150px)] ${hiddenFace}`}
           aria-hidden="true"
         >
-          <p className="font-display text-2xl font-bold">Dashboard</p>
-          <p className="mt-2 text-sm font-semibold">
+          <p className="font-display text-3xl font-bold">Dashboard</p>
+          <p className="text-sm font-semibold">
             Materi, tugas, asesmen, nilai
           </p>
         </div>

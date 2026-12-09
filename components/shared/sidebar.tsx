@@ -32,14 +32,14 @@ export default function Sidebar({
         </div>
       </div>
 
-      <button className="mx-5 mt-4 flex items-center justify-between text-xs text-white/50 uppercase tracking-wide">
+      <button className="mx-5 mt-4 flex items-center justify-between text-xs text-white/50">
         {roleLabel} <ChevronDown size={14} />
       </button>
 
       <nav className="flex-1 px-3 mt-4 space-y-6 overflow-y-auto">
         {groups.map((group) => (
           <div key={group.label}>
-            <p className="px-2 mb-1 text-[11px] font-medium text-white/40 uppercase tracking-wide">
+            <p className="px-2 mb-1 text-[11px] font-medium text-white/40">
               {group.label}
             </p>
             {group.items.map((item) => {
@@ -48,7 +48,7 @@ export default function Sidebar({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-3 px-3 py-2 mb-1 rounded-lg text-sm transition ${
+                  className={`flex items-center gap-3 px-3 py-2 mb-1 rounded-lg text-sm transition-colors ${
                     isActive(item.href)
                       ? "bg-white/10 text-white font-medium border-l-2 border-gold-400"
                       : "text-white/70 hover:bg-white/10"
@@ -66,7 +66,7 @@ export default function Sidebar({
       <div className="px-3 pb-2">
         <button
           onClick={() => {/* signOut() */}}
-          className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-white/70 hover:bg-white/10 transition"
+          className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-white/70 hover:bg-white/10 transition-colors"
         >
           <LogOut size={18} />
           Keluar

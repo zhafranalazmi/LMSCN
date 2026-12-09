@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, FormEvent } from "react";
+import { School } from "lucide-react";
 
 const JURUSAN_LIST = ["PPLG", "MPLB", "PM", "TJKT", "DKV", "Perhotelan"];
 const TINGKAT_LIST = ["X", "XI", "XII"];
@@ -247,7 +248,7 @@ export default function KelasPage() {
       {!loading && groupKeys.length === 0 && (
         <div className="rounded-lg border border-dashed border-mulberry-700/20 px-6 py-16 text-center">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-lg bg-mulberry-700/10 text-xl">
-            🏫
+            <School size={28} aria-hidden="true" className="text-mulberry-700" />
           </div>
           <h3 className="font-bold text-ink">Belum ada kelas</h3>
           <p className="mt-1 text-sm text-ink/50">

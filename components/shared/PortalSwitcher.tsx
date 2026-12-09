@@ -21,7 +21,7 @@ export default function PortalSwitcher({ compact = false }: { compact?: boolean 
 
   return (
     <div className={compact ? "px-3 py-2" : "px-3 pb-2 pt-3"}>
-      <div className="rounded-xl border border-white/10 dark:border-[#38272E] bg-white/10 dark:bg-[#2A2024] p-2">
+      <div className="rounded-lg border border-white/10 dark:border-[#38272E] bg-white/10 dark:bg-[#2A2024] p-2">
         <div className="mb-1.5 flex items-center gap-1.5 px-1 text-xs font-semibold text-white/60 dark:text-[#C5B6B9]">
           <Shield size={11} className="text-gold-300 dark:text-[#FFAEC0]" aria-hidden="true" />
           <span>Portal super admin</span>
@@ -33,7 +33,7 @@ export default function PortalSwitcher({ compact = false }: { compact?: boolean 
               <Link
                 key={portal.href}
                 href={portal.href}
-                className={`rounded-lg px-2 py-1.5 text-center text-[11px] font-semibold transition ${
+                className={`rounded-lg px-2 py-1.5 text-center text-[11px] font-semibold transition-colors ${
                   active
                     ? "bg-white/15 text-white dark:bg-[#F5EAEB] dark:text-[#1A1417] shadow-2xs"
                     : "text-white/70 dark:text-[#C5B6B9] hover:bg-white/10 dark:hover:bg-[#38272E] hover:text-white"
