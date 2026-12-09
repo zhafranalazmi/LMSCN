@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import GreetingLine from "@/components/shared/GreetingLine";
 import Link from "next/link";
-import { BookOpen, ClipboardList, Clock, FileCheck2 } from "lucide-react";
+import { BookOpen, ChevronRight, ClipboardList, Clock, FileCheck2 } from "lucide-react";
 
 interface TugasItem {
   _id: string;
@@ -99,10 +99,10 @@ export default function SiswaDashboard() {
       tag: loading
         ? "Memuat..."
         : pendingTasks.length > 0
-        ? `${pendingTasks.length} belum kumpul`
+        ? `${pendingTasks.length} Belum Kumpul`
         : tugasList.length > 0
-        ? "Semua selesai"
-        : "Belum ada tugas",
+        ? "Semua Selesai"
+        : "Belum Ada Tugas",
     },
     {
       title: "Materi",
@@ -112,8 +112,8 @@ export default function SiswaDashboard() {
       tag: loading
         ? "Memuat..."
         : materiCount !== null
-        ? `${materiCount} modul`
-        : "Bank modul",
+        ? `${materiCount} Modul`
+        : "Bank Modul",
     },
     {
       title: "Asesmen CBT",
@@ -123,20 +123,25 @@ export default function SiswaDashboard() {
       tag: loading
         ? "Memuat..."
         : pendingAsesmen.length > 0
-        ? `${pendingAsesmen.length} siap ujian`
+        ? `${pendingAsesmen.length} Siap Ujian`
         : asesmenList.length > 0
-        ? "Semua selesai"
-        : "Belum ada ujian",
+        ? "Semua Selesai"
+        : "Belum Ada Ujian",
     },
   ];
 
   return (
     <main className="min-h-full space-y-6">
-      {/* Kepala halaman polos dengan hairline di bawahnya. */}
-      <section className="page-head">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      {/* Header Banner */}
+      <section className="rounded-2xl border border-burgundy-700/15 bg-white p-6 shadow-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <GreetingLine />
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center rounded-full border border-burgundy-700/20 bg-burgundy-700/5 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-burgundy-700">
+                PORTAL SISWA
+              </span>
+              <GreetingLine />
+            </div>
             <h1 className="font-display text-2xl font-bold tracking-tight text-burgundy-900 sm:text-3xl">
               Ringkasan Belajar Siswa
             </h1>
@@ -144,45 +149,53 @@ export default function SiswaDashboard() {
               Pantau tenggat tugas, unduh materi kejuruan, dan ikuti ujian daring terjadwal.
             </p>
           </div>
-          <Link
-            href="/dashboard/siswa/tugas"
-            className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-lg bg-gold-500 px-5 py-3 text-sm font-bold text-[#3B0A1A] shadow-xs transition-colors hover:bg-gold-400"
-          >
-            Periksa Tugas
-          </Link>
+
+          <div className="flex items-center gap-2 self-start sm:self-auto">
+            <Link
+              href="/dashboard/siswa/tugas"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-gold-500 px-5 py-3 text-sm font-bold text-[#3B0A1A] shadow-xs transition hover:bg-gold-400"
+            >
+              <span>Periksa Tugas</span>
+              <ChevronRight size={16} />
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* Tugas terdekat: sorotan band burgundy, satu-satunya sorotan
-          di layar ini. Hanya tampil jika benar-benar ada tugas yang
-          belum dikerjakan. */}
+      {/* Spotlight Tugas Terdekat: HANYA tampil jika benar-benar ada tugas yang belum dikerjakan dari guru */}
       {!loading && urgentTask && (
-        <section className="spot" aria-label="Tugas terdekat">
-          <Link href="/dashboard/siswa/tugas" className="stack-item block p-6 sm:p-7">
-            <span className="gold-rule mb-4 block" aria-hidden="true" />
-            <span className="flex items-start gap-4">
-              <Clock
-                size={28}
-                aria-hidden="true"
-                className="mt-0.5 shrink-0 text-gold-400"
-              />
-              <span className="min-w-0 flex-1">
-                <span className="meta block">Tenggat terdekat</span>
-                <span className="mt-1 block font-display text-xl font-bold text-white">
-                  {urgentTask.judul}
+        <section className="rounded-2xl border-2 border-burgundy-700/20 bg-white p-5 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center gap-1 rounded font-mono text-[10px] font-bold uppercase text-white bg-burgundy-700 px-2 py-0.5">
+                  <Clock size={12} />
+                  Tenggat Terdekat
                 </span>
-                <span className="mt-1 block text-sm leading-relaxed text-white/85">
-                  Batas pengumpulan: <strong>{formatDeadline(urgentTask.deadline)}</strong>
+                <span className="text-xs font-semibold text-burgundy-700">
+                  {urgentTask.mapel}
                 </span>
-              </span>
-              <span className="meta hidden shrink-0 sm:block">{urgentTask.mapel}</span>
-            </span>
-          </Link>
+              </div>
+              <h2 className="text-base font-bold text-burgundy-900">
+                {urgentTask.judul}
+              </h2>
+              <p className="text-xs text-burgundy-900/70">
+                Batas pengumpulan: <strong>{formatDeadline(urgentTask.deadline)}</strong>
+              </p>
+            </div>
+
+            <Link
+              href="/dashboard/siswa/tugas"
+              className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-gold-500 px-5 py-3 text-sm font-bold text-[#3B0A1A] transition hover:bg-gold-400 shadow-xs"
+            >
+              Kumpulkan Jawaban
+            </Link>
+          </div>
         </section>
       )}
 
-      {/* Menu sebagai daftar catatan. */}
-      <section className="record-list" aria-label="Menu siswa">
+      {/* Main Feature Cards — menumpuk vertikal di hape (stack momentum) */}
+      <section className="grid gap-4 sm:grid-cols-3">
         {menu.map((item, i) => {
           const Icon = item.icon;
           return (
@@ -190,22 +203,31 @@ export default function SiswaDashboard() {
               key={item.title}
               href={item.href}
               style={{ "--stack-i": i } as React.CSSProperties}
-              className="stack-item record-row group"
+              className="stack-item group block h-full"
             >
-              <Icon
-                size={20}
-                aria-hidden="true"
-                className="mt-0.5 shrink-0 text-burgundy-700 transition-colors group-hover:text-burgundy-800"
-              />
-              <span className="min-w-0 flex-1">
-                <span className="block font-bold text-base text-burgundy-900">
-                  {item.title}
-                </span>
-                <span className="mt-0.5 block text-xs leading-relaxed text-burgundy-900/60">
-                  {item.desc}
-                </span>
-              </span>
-              <span className="meta shrink-0">{item.tag}</span>
+              <div className="flex h-full flex-col justify-between rounded-2xl border border-burgundy-700/15 bg-white p-5 shadow-xs transition hover:border-burgundy-700/40 hover:shadow-sm">
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-burgundy-700/10 text-burgundy-700 transition group-hover:bg-burgundy-700 group-hover:text-white">
+                      <Icon size={20} />
+                    </span>
+                    <span className="font-mono text-[10px] font-bold text-burgundy-700 bg-burgundy-700/5 px-2 py-0.5 rounded-full border border-burgundy-700/20">
+                      {item.tag}
+                    </span>
+                  </div>
+                  <h3 className="font-bold text-base text-burgundy-900 mb-1">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-burgundy-900/60 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-burgundy-700/10 flex items-center justify-between text-xs font-semibold text-burgundy-700 group-hover:text-burgundy-800">
+                  <span>Buka Halaman</span>
+                  <ChevronRight size={14} className="transition transform group-hover:translate-x-1" />
+                </div>
+              </div>
             </Link>
           );
         })}

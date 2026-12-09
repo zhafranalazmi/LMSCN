@@ -43,9 +43,8 @@ export default function GreetingLine() {
   if (!greet) return null;
 
   return (
-    <span className="block text-xs font-medium text-[#796E72] dark:text-[#C5B6B9]">
-      {greet}
-      {name ? `, ${name}` : ""}
+    <span className="truncate text-xs font-medium text-[#796E72] dark:text-[#C5B6B9] md:hidden">
+      • {greet}{name ? `, ${name}` : ""}
     </span>
   );
 }

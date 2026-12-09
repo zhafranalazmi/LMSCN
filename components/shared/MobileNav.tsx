@@ -108,7 +108,7 @@ export default function MobileNav({
     <>
       {/* Header atas mobile (Ringkas, rapi, dan tidak memakan banyak tempat) */}
       <div className="mnav-fade sticky top-0 z-30 bg-cream-100/90 dark:bg-[#1A1417]/90 backdrop-blur-xs px-3 pb-2 pt-[calc(0.75rem+env(safe-area-inset-top))] md:hidden transition-colors">
-        <header className="flex items-center justify-between rounded-lg border border-[#E8E2E4] dark:border-[#38272E] bg-white dark:bg-[#21191D] px-3.5 py-2.5 shadow-2xs">
+        <header className="flex items-center justify-between rounded-2xl border border-[#E8E2E4] dark:border-[#38272E] bg-white dark:bg-[#21191D] px-3.5 py-2.5 shadow-2xs">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-mulberry-700 font-display text-xs font-bold text-white shadow-xs">
               CN
@@ -132,7 +132,7 @@ export default function MobileNav({
               aria-label="Buka menu lengkap"
               aria-haspopup="dialog"
               aria-expanded={open}
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-mulberry-100 dark:bg-[#3B1E28] text-mulberry-800 dark:text-[#FFAEC0] transition-colors hover:bg-mulberry-200"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-mulberry-100 dark:bg-[#3B1E28] text-mulberry-800 dark:text-[#FFAEC0] transition hover:bg-mulberry-200"
             >
               <Menu size={16} aria-hidden="true" />
             </button>
@@ -173,7 +173,7 @@ export default function MobileNav({
                     </div>
 
                     {/* Gelembung Lingkaran Timbul Aktif (Floating Circular Bubble) */}
-                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white dark:border-[#FFAEC0]/80 bg-mulberry-700 dark:bg-[#2C1E24] text-white dark:text-[#FFAEC0] shadow-md transition-[color,background-color,border-color,transform,box-shadow] duration-200">
+                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white dark:border-[#FFAEC0]/80 bg-mulberry-700 dark:bg-[#2C1E24] text-white dark:text-[#FFAEC0] shadow-md transition-all duration-200">
                       {Icon && <Icon size={20} aria-hidden="true" />}
                     </div>
 
@@ -258,7 +258,7 @@ export default function MobileNav({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Tutup menu"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 dark:bg-[#2C1E24] text-white dark:text-[#F5EAEB] transition-colors hover:bg-white/20"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 dark:bg-[#2C1E24] text-white dark:text-[#F5EAEB] transition hover:bg-white/20"
               >
                 <X size={18} aria-hidden="true" />
               </button>
@@ -271,7 +271,7 @@ export default function MobileNav({
               >
                 {initials}
               </span>
-              <p className="text-xs font-semibold text-white dark:text-[#F5EAEB]">
+              <p className="text-xs font-bold uppercase tracking-wider text-white dark:text-[#F5EAEB]">
                 {roleLabel}
               </p>
             </div>
@@ -287,14 +287,14 @@ export default function MobileNav({
                     key={item.href}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors ${
+                    className={`flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold transition ${
                       active
                         ? "border border-gold-400/40 dark:border-[#5C2B3C] bg-white/10 dark:bg-[#2C1E24] text-white dark:text-[#FFAEC0] shadow-xs"
                         : "text-white/70 dark:text-[#C5B6B9] active:bg-white/10 dark:active:bg-[#3B1E28]"
                     }`}
                   >
                     <div
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-[color,background-color,border-color,transform,box-shadow] ${
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all ${
                         active
                           ? "border-2 border-gold-400 dark:border-[#FFAEC0] bg-white/10 dark:bg-[#3B1E28] text-gold-300 dark:text-[#FFAEC0]"
                           : "text-[#796E72] dark:text-[#A8989C]"
@@ -314,7 +314,7 @@ export default function MobileNav({
               <button
                 type="button"
                 onClick={() => signOut({ callbackUrl: LOGOUT_HREF })}
-                className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2.5 text-xs font-semibold text-white/70 dark:text-[#C5B6B9] transition-colors hover:bg-white/10 dark:hover:bg-[#3B1E28] hover:text-white dark:hover:text-[#FFAEC0]"
+                className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold text-white/70 dark:text-[#C5B6B9] transition hover:bg-white/10 dark:hover:bg-[#3B1E28] hover:text-white dark:hover:text-[#FFAEC0]"
               >
                 <LogOut size={18} aria-hidden="true" />
                 Keluar
@@ -322,7 +322,7 @@ export default function MobileNav({
             </div>
 
             <div className="border-t border-white/10 dark:border-[#38272E] px-5 py-3 text-[11px] text-white/40 dark:text-[#8C7C81]">
-              SMK Citra Negara, 2026
+              SMK Citra Negara · 2026
             </div>
           </aside>
         </div>

@@ -148,28 +148,31 @@ export default function TugasPage() {
   const tidakBisaBuatTugas = mapelSaya.length === 0 || !pengajaranSaya.some((item) => item.kelas.length > 0);
 
   return (
-    <main className="min-h-full space-y-6">
+    <main className="min-h-full rounded-[28px] bg-cream-200 p-4 sm:p-6 lg:p-8">
       {/* Header */}
-      <section className="page-head">
-        <div className="space-y-1">
-          <h1 className="font-display text-2xl font-bold tracking-tight text-burgundy-900 sm:text-3xl">
+      <section className="mb-6 overflow-hidden rounded-[24px] bg-mulberry-800 px-6 py-7 text-white shadow-lg sm:px-8">
+        <div className="max-w-3xl">
+          <span className="mb-3 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wider">
+            PORTAL GURU
+          </span>
+          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
             Tugas
           </h1>
-          <p className="text-xs text-burgundy-900/60 sm:text-sm">
+          <p className="mt-2 max-w-xl text-sm leading-6 text-white/75 sm:text-base">
             Buat dan kelola tugas untuk mata pelajaran serta kelas yang Anda ampu.
           </p>
         </div>
       </section>
 
       {tidakBisaBuatTugas && !loading && (
-        <div className="mb-6 rounded-lg border border-mulberry-700/10 bg-mulberry-700/10 px-4 py-3 text-sm text-mulberry-700">
+        <div className="mb-6 rounded-2xl border border-mulberry-700/10 bg-mulberry-700/10 px-4 py-3 text-sm text-mulberry-700">
           Akun Anda belum memiliki penugasan mata pelajaran atau kelas. Hubungi administrator sekolah.
           sebelum membuat tugas.
         </div>
       )}
 
       {!tidakBisaBuatTugas && (
-        <section className="mb-6">
+        <section className="mb-6 rounded-[24px] border border-mulberry-700/10 bg-white p-5 shadow-sm sm:p-6">
           <div className="mb-5 flex flex-col gap-1">
             <h2 className="text-base font-bold text-ink">Tugas Baru</h2>
             <p className="text-sm text-ink/55">
@@ -179,7 +182,7 @@ export default function TugasPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="mb-2 block meta">
+              <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
                 Judul Tugas
               </label>
               <input
@@ -187,12 +190,12 @@ export default function TugasPage() {
                 value={judul}
                 onChange={(e) => setJudul(e.target.value)}
                 placeholder="Misal: Latihan Soal Bab 3"
-                className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
               />
             </div>
 
             <div>
-              <label className="mb-2 block meta">
+              <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
                 Deskripsi (opsional)
               </label>
               <textarea
@@ -200,19 +203,19 @@ export default function TugasPage() {
                 onChange={(e) => setDeskripsi(e.target.value)}
                 placeholder="Instruksi tambahan untuk siswa..."
                 rows={3}
-                className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
               />
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-3">
               <div>
-                <label className="mb-2 block meta">
+                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
                   Mapel
                 </label>
                 <select
                   value={mapel}
                   onChange={(e) => setMapel(e.target.value)}
-                  className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                  className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                 >
                   {mapelSaya.map((m) => (
                     <option key={m} value={m}>{m}</option>
@@ -221,13 +224,13 @@ export default function TugasPage() {
               </div>
 
               <div>
-                <label className="mb-2 block meta">
+                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
                   Kelas
                 </label>
                 <select
                   value={kelas}
                   onChange={(e) => setKelas(e.target.value)}
-                  className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                  className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                 >
                   {kelasTersedia.map((k) => (
                     <option key={k} value={k}>{k}</option>
@@ -236,7 +239,7 @@ export default function TugasPage() {
               </div>
 
               <div>
-                <label className="mb-2 block meta">
+                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
                   Deadline
                 </label>
                 <input
@@ -244,22 +247,22 @@ export default function TugasPage() {
                   type="datetime-local"
                   value={deadline}
                   onChange={(e) => setDeadline(e.target.value)}
-                  className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                  className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-2 block meta">
+              <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
                 Jenis Lampiran
               </label>
               <div className="mb-3 flex gap-2">
                 <button
                   type="button"
                   onClick={() => setTipeLampiran("link")}
-                  className={`min-h-12 rounded-lg border px-4 py-2.5 text-sm font-bold transition-colors ${
+                  className={`rounded-xl border px-4 py-2.5 text-sm font-bold transition-all ${
                     tipeLampiran === "link"
-                      ? "border-mulberry-700 bg-mulberry-700 text-white"
+                      ? "border-mulberry-700 bg-mulberry-700 text-white shadow-sm"
                       : "border-mulberry-700/10 bg-cream-100 text-ink/65 hover:border-mulberry-700/40"
                   }`}
                 >
@@ -268,9 +271,9 @@ export default function TugasPage() {
                 <button
                   type="button"
                   onClick={() => setTipeLampiran("pdf")}
-                  className={`min-h-12 rounded-lg border px-4 py-2.5 text-sm font-bold transition-colors ${
+                  className={`rounded-xl border px-4 py-2.5 text-sm font-bold transition-all ${
                     tipeLampiran === "pdf"
-                      ? "border-mulberry-700 bg-mulberry-700 text-white"
+                      ? "border-mulberry-700 bg-mulberry-700 text-white shadow-sm"
                       : "border-mulberry-700/10 bg-cream-100 text-ink/65 hover:border-mulberry-700/40"
                   }`}
                 >
@@ -284,14 +287,14 @@ export default function TugasPage() {
                   value={linkUrl}
                   onChange={(e) => setLinkUrl(e.target.value)}
                   placeholder="https://drive.google.com/..."
-                  className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                  className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                 />
               ) : (
                 <input
                   type="file"
                   accept="application/pdf"
                   onChange={(e) => setPdfFile(e.target.files?.[0] ?? null)}
-                  className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition-colors file:mr-3 file:rounded-lg file:border-0 file:bg-mulberry-700 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-white"
+                  className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition file:mr-3 file:rounded-lg file:border-0 file:bg-mulberry-700 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-white"
                 />
               )}
             </div>
@@ -299,13 +302,13 @@ export default function TugasPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="btn-gold rounded-lg bg-gold-500 px-6 py-3 text-sm font-bold text-[#3B0A1A] transition-[color,background-color,border-color,box-shadow,transform] hover:bg-gold-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-xl bg-gold-500 px-6 py-3 text-sm font-bold text-[#3B0A1A] shadow-sm transition hover:bg-gold-400 hover:shadow-md active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? (uploadingLabel ?? "Menyimpan...") : "+ Buat Tugas"}
             </button>
 
             {error && (
-              <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+              <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
                 {error}
               </div>
             )}
@@ -314,10 +317,10 @@ export default function TugasPage() {
       )}
 
       {/* Daftar Tugas */}
-      <section className="record-list sm:ml-12">
+      <section className="overflow-hidden rounded-[24px] border border-mulberry-700/10 bg-white shadow-sm">
         <div className="flex flex-col gap-3 border-b border-mulberry-700/10 bg-cream-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
-            <p className="meta">Daftar aktif</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-mulberry-700/60">Daftar Aktif</p>
             <h2 className="mt-1 text-lg font-bold text-ink">Tugas yang Dibuat</h2>
           </div>
           <span className="w-fit rounded-full bg-mulberry-700 px-3 py-1.5 text-xs font-bold text-white">
@@ -325,7 +328,7 @@ export default function TugasPage() {
           </span>
         </div>
 
-        <div className="p-4 sm:p-6">
+        <div className="p-5 sm:p-6">
           {loading && (
             <div className="py-10 text-center">
               <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-mulberry-700/20 border-t-mulberry-700" />
@@ -334,82 +337,68 @@ export default function TugasPage() {
           )}
 
           {!loading && tugasList.length === 0 && (
-            <div className="rounded-lg border border-dashed border-mulberry-700/20 bg-cream-100 px-4 py-8 text-center">
+            <div className="rounded-2xl border border-dashed border-mulberry-700/20 bg-cream-100 px-4 py-8 text-center">
               <p className="text-sm font-medium text-ink/50">
                 Belum ada tugas yang dibuat.
               </p>
             </div>
           )}
 
-          <div className="space-y-4">
-            {tugasList.map((t, idx) => {
-              const sorotan = idx === 0;
-              return (
-                <div
-                  key={t._id}
-                  className={`flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between ${
-                    sorotan
-                      ? "spot border-transparent p-5"
-                      : "border-mulberry-700/10 bg-cream-100"
-                  }`}
-                >
-                  <div>
-                    <div className="mb-1 flex flex-wrap items-center gap-2">
-                      <h3 className={sorotan ? "font-bold text-white sm:text-lg" : "font-bold text-ink"}>{t.judul}</h3>
-                      <span className={sorotan ? "rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-bold text-white" : "rounded-full bg-mulberry-700/10 px-2.5 py-0.5 text-xs font-bold text-mulberry-700"}>
-                        {t.mapel}
-                      </span>
-                      <span className={sorotan ? "rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-bold text-white" : "rounded-full bg-mulberry-700/10 px-2.5 py-0.5 text-xs font-bold text-mulberry-700"}>
-                        {t.kelas}
-                      </span>
-                    </div>
-                    {sorotan && <div className="gold-rule mb-2 mt-1" aria-hidden="true" />}
-                    {t.deskripsi && (
-                      <p className={sorotan ? "mb-1 text-sm text-white/75" : "mb-1 text-sm text-ink/60"}>{t.deskripsi}</p>
-                    )}
-                    <p className={sorotan ? "text-xs text-white/60" : "text-xs text-ink/50"}>
-                      Deadline: {new Date(t.deadline).toLocaleString("id-ID", {
-                        dateStyle: "medium",
-                        timeStyle: "short",
-                      })}
-                    </p>
+          <div className="space-y-3">
+            {tugasList.map((t) => (
+              <div
+                key={t._id}
+                className="flex flex-col gap-3 rounded-2xl border border-mulberry-700/10 bg-cream-100 p-4 sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div>
+                  <div className="mb-1 flex flex-wrap items-center gap-2">
+                    <h3 className="font-bold text-ink">{t.judul}</h3>
+                    <span className="rounded-full bg-mulberry-700/10 px-2.5 py-0.5 text-xs font-bold text-mulberry-700">
+                      {t.mapel}
+                    </span>
+                    <span className="rounded-full bg-mulberry-700/10 px-2.5 py-0.5 text-xs font-bold text-mulberry-700">
+                      {t.kelas}
+                    </span>
                   </div>
-
-                  <div className="flex items-center gap-2">
-                    <Link
-                      href={`/dashboard/guru/tugas/${t._id}`}
-                      className={sorotan
-                        ? "flex min-h-12 items-center rounded-lg border border-white/40 px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-white/10"
-                        : "flex min-h-12 items-center rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"}
-                    >
-                      Lihat Pengumpulan
-                    </Link>
-
-                    {t.lampiranUrl && (
-                      <a
-                        href={t.lampiranUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={sorotan
-                          ? "flex min-h-12 items-center rounded-lg border border-white/40 px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-white/10"
-                          : "flex min-h-12 items-center rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"}
-                      >
-                        {t.tipeLampiran === "pdf" ? "Lihat PDF" : "Buka Link"}
-                      </a>
-                    )}
-
-                    <button
-                      onClick={() => handleDelete(t._id)}
-                      className={sorotan
-                        ? "min-h-12 rounded-lg border border-white/40 px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-white/10"
-                        : "min-h-12 rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-600 transition-colors hover:bg-red-50"}
-                    >
-                      Hapus
-                    </button>
-                  </div>
+                  {t.deskripsi && (
+                    <p className="mb-1 text-sm text-ink/60">{t.deskripsi}</p>
+                  )}
+                  <p className="text-xs text-ink/50">
+                    Deadline: {new Date(t.deadline).toLocaleString("id-ID", {
+                      dateStyle: "medium",
+                      timeStyle: "short",
+                    })}
+                  </p>
                 </div>
-              );
-            })}
+
+                <div className="flex items-center gap-2">
+                  <Link
+                    href={`/dashboard/guru/tugas/${t._id}`}
+                    className="rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
+                  >
+                    Lihat Pengumpulan
+                  </Link>
+
+                  {t.lampiranUrl && (
+                    <a
+                      href={t.lampiranUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
+                    >
+                      {t.tipeLampiran === "pdf" ? "Lihat PDF" : "Buka Link"}
+                    </a>
+                  )}
+
+                  <button
+                    onClick={() => handleDelete(t._id)}
+                    className="rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-600 transition hover:bg-red-50"
+                  >
+                    Hapus
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

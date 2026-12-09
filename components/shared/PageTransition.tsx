@@ -13,7 +13,7 @@ import { usePathname } from "next/navigation";
 export default function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? "";
   return (
-    <div key={pathname} className="page-reveal mx-auto w-full max-w-[1200px]">
+    <div key={pathname} className="page-reveal">
       {children}
     </div>
   );

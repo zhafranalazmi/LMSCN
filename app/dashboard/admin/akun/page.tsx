@@ -142,22 +142,24 @@ export default function AkunPage() {
   }
 
   return (
-    <main className="min-h-full space-y-6">
+    <main className="min-h-full rounded-[28px] bg-cream-200 p-4 sm:p-6 lg:p-8">
       {/* Header */}
-      <section className="page-head">
-        <div className="space-y-1">
-          <h1 className="font-display text-2xl font-bold tracking-tight text-burgundy-900 sm:text-3xl">
+      <section className="mb-6 overflow-hidden rounded-[24px] bg-mulberry-800 px-6 py-7 text-white shadow-lg sm:px-8">
+        <div className="max-w-3xl">
+          <span className="mb-3 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wider">
+            ADMINISTRASI AKUN
+          </span>
+          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
             Manajemen Akun Pengelola
           </h1>
-          <p className="text-xs text-burgundy-900/60 sm:text-sm">
+          <p className="mt-2 max-w-xl text-sm leading-6 text-white/75 sm:text-base">
             Kelola akun Kepala Sekolah dan Kurikulum.
           </p>
-          <div className="gold-rule mt-4" aria-hidden="true" />
         </div>
       </section>
 
       {/* Tab pilih role */}
-      <div className="mb-8 flex flex-wrap gap-2 sm:ml-6">
+      <div className="mb-6 flex flex-wrap gap-2">
         {(isSuperAdmin ? (["kepsek", "kurikulum", "admins"] as Role[]) : (["kepsek", "kurikulum"] as Role[])).map((role) => (
           <button
             key={role}
@@ -165,9 +167,9 @@ export default function AkunPage() {
               setActiveRole(role);
               resetForm();
             }}
-            className={`rounded-lg border px-5 py-2.5 text-sm font-bold transition-colors ${
+            className={`rounded-xl border px-5 py-2.5 text-sm font-bold transition-all ${
               activeRole === role
-                ? "border-mulberry-700 bg-mulberry-700 text-white"
+                ? "border-mulberry-700 bg-mulberry-700 text-white shadow-sm"
                 : "border-mulberry-700/10 bg-white text-ink/65 hover:border-mulberry-700/40 hover:bg-mulberry-700/10 hover:text-mulberry-700"
             }`}
           >
@@ -177,9 +179,9 @@ export default function AkunPage() {
       </div>
 
       {/* Form Tambah */}
-      <section className="mb-8 sm:ml-12">
+      <section className="mb-6 rounded-[24px] border border-mulberry-700/10 bg-white p-5 shadow-sm sm:p-6">
         <div className="mb-5 flex flex-col gap-1">
-          <h2 className="text-lg font-bold text-ink">
+          <h2 className="text-base font-bold text-ink">
             Tambah Akun {ROLE_LABEL[activeRole]}
           </h2>
           <p className="text-sm text-ink/55">
@@ -190,7 +192,7 @@ export default function AkunPage() {
         <form onSubmit={handleSubmit} className="flex flex-col gap-4 lg:flex-row lg:items-end">
           <div className="grid flex-1 gap-4 sm:grid-cols-3">
             <div>
-              <label className="meta mb-2 block">
+              <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
                 Nama
               </label>
               <input
@@ -198,12 +200,12 @@ export default function AkunPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={`Nama ${ROLE_LABEL[activeRole]}`}
-                className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
               />
             </div>
 
             <div>
-              <label className="meta mb-2 block">
+              <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
                 Email
               </label>
               <input
@@ -212,12 +214,12 @@ export default function AkunPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="nama@citranegara.sch.id"
-                className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
               />
             </div>
 
             <div>
-              <label className="meta mb-2 block">
+              <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
                 Password Awal
               </label>
               <input
@@ -226,7 +228,7 @@ export default function AkunPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="password123"
-                className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
               />
             </div>
           </div>
@@ -234,34 +236,34 @@ export default function AkunPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-lg bg-gold-500 px-6 py-3 text-sm font-bold text-[#3B0A1A] transition-[color,background-color,border-color,box-shadow,transform] hover:bg-gold-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-xl bg-gold-500 px-6 py-3 text-sm font-bold text-[#3B0A1A] shadow-sm transition hover:bg-gold-400 hover:shadow-md active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? "Menambah..." : `+ Tambah ${ROLE_LABEL[activeRole]}`}
           </button>
         </form>
 
         {error && (
-          <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+          <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
             {error}
           </div>
         )}
       </section>
 
       {/* Table */}
-      <section className="record-list">
-        <div className="spot flex flex-col gap-3 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <section className="overflow-hidden rounded-[24px] border border-mulberry-700/10 bg-white shadow-sm">
+        <div className="flex flex-col gap-3 border-b border-mulberry-700/10 bg-cream-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
-            <p className="meta">Daftar aktif</p>
-            <h2 className="mt-1 text-xl font-bold text-white">{ROLE_LABEL[activeRole]}</h2>
+            <p className="text-xs font-bold uppercase tracking-wider text-mulberry-700/60">Daftar Aktif</p>
+            <h2 className="mt-1 text-lg font-bold text-ink">{ROLE_LABEL[activeRole]}</h2>
           </div>
-          <span className="w-fit rounded-full bg-gold-500 px-3 py-1.5 text-xs font-bold text-[#3B0A1A]">
+          <span className="w-fit rounded-full bg-mulberry-700 px-3 py-1.5 text-xs font-bold text-white">
             {currentList.length} Akun
           </span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[480px] text-sm">
-            <thead className="meta text-left">
+            <thead className="bg-cream-200/20 text-left text-xs uppercase tracking-wider text-ink/55">
               <tr>
                 <th className="px-6 py-4 font-bold">Nama</th>
                 <th className="px-6 py-4 font-bold">Email</th>
@@ -286,14 +288,14 @@ export default function AkunPage() {
               {currentList.map((a, index) => (
                 <tr
                   key={a._id}
-                  className="border-t border-mulberry-700/[0.08] transition-colors hover:bg-mulberry-700/[0.035]"
+                  className="border-t border-mulberry-700/[0.08] transition hover:bg-mulberry-700/[0.035]"
                 >
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
-                      <span className={`flex items-center justify-center rounded-lg bg-mulberry-700/10 font-black text-mulberry-700 ${index === 0 ? "h-10 w-10 text-xs" : "h-9 w-9 text-[10px]"}`}>
+                      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-mulberry-700/10 text-[10px] font-black text-mulberry-700">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <span className={index === 0 ? "text-base font-bold text-ink" : "font-semibold text-ink"}>{a.name}</span>
+                      <span className="font-semibold text-ink">{a.name}</span>
                     </div>
                   </td>
                   <td className="px-6 py-4 text-ink/60">{a.email}</td>
@@ -301,13 +303,13 @@ export default function AkunPage() {
                     <div className="flex justify-end gap-2">
                       <button
                         onClick={() => openEdit(a)}
-                        className="rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
+                        className="rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
                       >
                         Edit
                       </button>
                       <button
                         onClick={() => handleDelete(a._id)}
-                        className="rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-600 transition-colors hover:bg-red-50"
+                        className="rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-600 transition hover:bg-red-50"
                       >
                         Hapus
                       </button>
@@ -323,27 +325,27 @@ export default function AkunPage() {
       {/* Modal Edit */}
       {editTarget && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/55 backdrop-blur-sm sm:items-center sm:px-4 sm:py-6">
-          <div className="sheet-panel max-h-[92dvh] w-full max-w-sm overflow-y-auto rounded-b-none rounded-t-lg bg-white pb-[env(safe-area-inset-bottom)] shadow-2xl sm:max-h-[85vh] sm:rounded-lg sm:pb-0">
+          <div className="sheet-panel max-h-[92dvh] w-full max-w-sm overflow-y-auto rounded-b-none rounded-t-[28px] bg-white pb-[env(safe-area-inset-bottom)] shadow-2xl sm:max-h-[85vh] sm:rounded-[28px] sm:pb-0">
             <div className="bg-mulberry-800 px-6 py-5 text-white">
-              <p className="text-sm text-white/70">Data akun</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-white/60">Data Akun</p>
               <h3 className="mt-1 text-xl font-bold">Edit {ROLE_LABEL[activeRole]}</h3>
             </div>
 
             <form onSubmit={handleEditSubmit} className="space-y-4 p-6">
               <div>
-                <label className="meta mb-2 block">
+                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
                   Nama
                 </label>
                 <input
                   required
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
-                  className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                  className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                 />
               </div>
 
               <div>
-                <label className="meta mb-2 block">
+                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
                   Email
                 </label>
                 <input
@@ -351,12 +353,12 @@ export default function AkunPage() {
                   type="email"
                   value={editEmail}
                   onChange={(e) => setEditEmail(e.target.value)}
-                  className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                  className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                 />
               </div>
 
               <div>
-                <label className="meta mb-2 block">
+                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
                   Password Baru (opsional)
                 </label>
                 <input
@@ -364,12 +366,12 @@ export default function AkunPage() {
                   value={editPassword}
                   onChange={(e) => setEditPassword(e.target.value)}
                   placeholder="Kosongkan kalau gak diubah"
-                  className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                  className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                 />
               </div>
 
               {editError && (
-                <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+                <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
                   {editError}
                 </div>
               )}
@@ -378,14 +380,14 @@ export default function AkunPage() {
                 <button
                   type="button"
                   onClick={() => setEditTarget(null)}
-                  className="rounded-lg px-5 py-3 text-sm font-bold text-ink/60 transition-colors hover:bg-ink/5"
+                  className="rounded-xl px-5 py-3 text-sm font-bold text-ink/60 transition hover:bg-ink/5"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={editSubmitting}
-                  className="rounded-lg bg-gold-500 px-5 py-3 text-sm font-bold text-[#3B0A1A] transition-colors hover:bg-gold-400 disabled:opacity-60"
+                  className="rounded-xl bg-gold-500 px-5 py-3 text-sm font-bold text-[#3B0A1A] transition hover:bg-gold-400 disabled:opacity-60"
                 >
                   {editSubmitting ? "Menyimpan..." : "Simpan"}
                 </button>
