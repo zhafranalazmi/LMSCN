@@ -36,10 +36,6 @@ export default function LandingPage() {
           Desktop: silinder di tengah dengan panel lebih lebar. */}
       <section className="flex flex-1 flex-col items-center justify-center px-4 py-10 sm:px-6">
         <CylinderGate />
-        <p className="mt-8 max-w-xl text-center text-sm text-white/80">
-          Materi, tugas, asesmen, dan rekap nilai untuk siswa, guru, serta
-          pengelola sekolah dalam satu portal.
-        </p>
       </section>
 
       {/* Fitur per peran — kartu menumpuk vertikal di hape (stack momentum). */}
