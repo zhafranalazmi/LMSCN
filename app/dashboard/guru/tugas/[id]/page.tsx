@@ -48,25 +48,22 @@ export default function PengumpulanTugasPage() {
   }
 
   return (
-    <main className="min-h-full rounded-[28px] bg-cream-200 p-4 sm:p-6 lg:p-8">
-      <section className="mb-6 overflow-hidden rounded-[24px] bg-mulberry-800 px-6 py-7 text-white shadow-lg sm:px-8">
-        <div className="max-w-3xl">
-          <span className="mb-3 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wider">
-            HASIL PENGUMPULAN
-          </span>
-          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+    <main className="min-h-full space-y-6">
+      <section className="hm-head">
+        <div className="space-y-1">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-burgundy-900 sm:text-3xl">
             {loading ? "Memuat..." : judulTugas}
           </h1>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-white/75 sm:text-base">
+          <p className="text-xs text-burgundy-900/60 sm:text-sm">
             Lihat tugas yang dikumpulkan siswa dan beri nilai.
           </p>
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-[24px] border border-mulberry-700/10 bg-white shadow-sm">
+      <section className="hm-ledger">
         <div className="flex flex-col gap-3 border-b border-mulberry-700/10 bg-cream-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-mulberry-700/60">Pengumpulan</p>
+            <p className="hm-label">Pengumpulan</p>
             <h2 className="mt-1 text-lg font-bold text-ink">Siswa yang Mengumpulkan</h2>
           </div>
           <span className="w-fit rounded-full bg-mulberry-700 px-3 py-1.5 text-xs font-bold text-white">
@@ -83,7 +80,7 @@ export default function PengumpulanTugasPage() {
           )}
 
           {!loading && pengumpulanList.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-mulberry-700/20 bg-cream-100 px-4 py-8 text-center">
+            <div className="rounded-lg border border-dashed border-mulberry-700/20 bg-cream-100 px-4 py-8 text-center">
               <p className="text-sm font-medium text-ink/50">
                 Belum ada siswa yang mengumpulkan tugas ini.
               </p>
@@ -94,7 +91,7 @@ export default function PengumpulanTugasPage() {
             {pengumpulanList.map((p) => (
               <div
                 key={p._id}
-                className="flex flex-col gap-3 rounded-2xl border border-mulberry-700/10 bg-cream-100 p-4 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-3 rounded-lg border border-mulberry-700/10 bg-cream-100 p-4 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>
                   <p className="font-bold text-ink">{p.siswa?.name}</p>
@@ -106,7 +103,7 @@ export default function PengumpulanTugasPage() {
                     href={p.lampiranUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
+                    className="rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
                   >
                     {p.tipeLampiran === "pdf" ? "Lihat PDF" : "Buka Link"}
                   </a>
@@ -131,7 +128,7 @@ export default function PengumpulanTugasPage() {
                       <button
                         onClick={() => handleSimpanNilai(p._id)}
                         disabled={saving === p._id}
-                        className="rounded-lg bg-gold-500 px-3 py-2 text-xs font-bold text-[#3B0A1A] transition hover:bg-gold-400 disabled:opacity-60"
+                        className="rounded-lg bg-gold-500 px-3 py-2 text-xs font-bold text-[#3B0A1A] transition-colors hover:bg-gold-400 disabled:opacity-60"
                       >
                         {saving === p._id ? "..." : "Simpan"}
                       </button>

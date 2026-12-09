@@ -108,14 +108,14 @@ export default function ProfilePage() {
         {loading ? (
           <p
             role="status"
-            className="rounded-[28px] border border-[#E8E2E4] bg-white p-5 text-sm text-[#57534E] dark:border-[#38272E] dark:bg-[#21191D] dark:text-[#C5B6B9]"
+            className="rounded-lg border border-mulberry-700/10 bg-white p-5 text-sm text-burgundy-900/60 dark:border-[#38272E] dark:bg-[#21191D] dark:text-[#C5B6B9]"
           >
             Memuat data profil...
           </p>
         ) : error ? (
           <section
             role="alert"
-            className="space-y-4 rounded-xl border border-[#FECDD3] bg-[#FFE4E6] p-5 dark:border-[#5C2B3C] dark:bg-[#3B1E28]"
+            className="space-y-4 rounded-lg border border-mulberry-700/20 p-5 dark:border-[#5C2B3C] dark:bg-[#3B1E28]"
           >
             <p className="text-sm font-semibold text-mulberry-800 dark:text-[#FFAEC0]">
               Profil gagal dimuat. Periksa koneksi Anda lalu coba lagi.
@@ -123,27 +123,27 @@ export default function ProfilePage() {
             <button
               type="button"
               onClick={() => setAttempt((v) => v + 1)}
-              className="min-h-11 rounded-lg bg-mulberry-700 px-5 text-sm font-semibold text-white transition hover:bg-mulberry-800 active:scale-[0.98]"
+              className="min-h-11 rounded-lg bg-mulberry-700 px-5 text-sm font-semibold text-white transition-[color,background-color,border-color,box-shadow,transform] hover:bg-mulberry-800 active:scale-[0.98]"
             >
               Coba lagi
             </button>
           </section>
         ) : !user ? (
-          <section className="space-y-4 rounded-xl border border-[#E8E2E4] bg-white p-5 dark:border-[#38272E] dark:bg-[#21191D]">
+          <section className="space-y-4 rounded-lg border border-mulberry-700/10 bg-white p-5 dark:border-[#38272E] dark:bg-[#21191D]">
             <p className="text-sm text-[#796E72] dark:text-[#C5B6B9]">
               Data profil belum tersedia untuk akun ini.
             </p>
             <button
               type="button"
               onClick={() => setAttempt((v) => v + 1)}
-              className="min-h-11 rounded-lg bg-mulberry-700 px-5 text-sm font-semibold text-white transition hover:bg-mulberry-800 active:scale-[0.98]"
+              className="min-h-11 rounded-lg bg-mulberry-700 px-5 text-sm font-semibold text-white transition-[color,background-color,border-color,box-shadow,transform] hover:bg-mulberry-800 active:scale-[0.98]"
             >
               Muat ulang
             </button>
           </section>
         ) : (
-          <article className="overflow-hidden rounded-[28px] border border-[#E8E2E4] bg-white p-4 shadow-sm dark:border-[#38272E] dark:bg-[#21191D] sm:p-5">
-            <div className="relative h-36 overflow-hidden rounded-2xl bg-gradient-to-tr from-[#6A0A26] via-[#881337] to-[#BE185D] sm:h-40">
+          <article className="p-4 dark:border-[#38272E] dark:bg-[#21191D] sm:p-5">
+            <div className="relative h-36 overflow-hidden rounded-lg bg-mulberry-800 sm:h-40">
               <svg
                 className="absolute inset-0 h-full w-full opacity-25"
                 viewBox="0 0 400 160"
@@ -168,18 +168,18 @@ export default function ProfilePage() {
             </div>
 
             <div className="relative z-10 mt-4 mb-4 flex items-end px-3 md:-mt-11">
-              <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border-4 border-white bg-[#DFE5E7] shadow-md dark:border-[#21191D] dark:bg-[#38272E]">
+              <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border-4 border-white bg-mulberry-700/10 dark:border-[#21191D] dark:bg-[#38272E]">
                 <ProfileAvatarPlaceholder />
               </div>
             </div>
 
             <div className="space-y-1 px-3">
-              <h1 className="break-words font-display text-xl font-bold tracking-tight text-[#1C1917] dark:text-[#FDF5F6]">
+              <h1 className="break-words font-display text-xl font-bold tracking-tight text-burgundy-900 dark:text-[#FDF5F6]">
                 {user.name ?? "Nama belum tersedia"}
               </h1>
             </div>
 
-            <dl className="mt-5 divide-y divide-[#E8E2E4] rounded-2xl border border-[#E8E2E4] bg-[#FAF7F8] dark:divide-[#38272E] dark:border-[#38272E] dark:bg-[#2C1E24]">
+            <dl className="hm-ledger mt-5 divide-y divide-mulberry-700/10 dark:divide-[#38272E]">
               <div className="grid gap-1 px-4 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:items-center sm:gap-3">
                 <dt className="text-xs font-medium text-[#57534E] dark:text-[#C5B6B9]">
                   Email
@@ -204,7 +204,7 @@ export default function ProfilePage() {
               {dashboardHref && (
                 <Link
                   href={dashboardHref}
-                  className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-[#1C1917] px-4 text-sm font-bold text-white transition hover:bg-mulberry-800 active:scale-[0.99] dark:bg-[#FDF5F6] dark:text-[#1C1917] dark:hover:bg-white"
+                  className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-burgundy-900 px-4 text-sm font-bold text-white transition-colors hover:bg-mulberry-800 active:scale-[0.99] dark:bg-[#FDF5F6] dark:text-burgundy-900 dark:hover:bg-white"
                 >
                   <ArrowLeft size={16} aria-hidden="true" />
                   <span>Kembali ke Ringkasan</span>
@@ -214,7 +214,7 @@ export default function ProfilePage() {
                 type="button"
                 onClick={() => signOut({ callbackUrl: "/login" })}
                 aria-label="Keluar dari akun"
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#E8E2E4] bg-white text-[#57534E] transition hover:border-[#FECDD3] hover:bg-[#FFF5F7] hover:text-mulberry-800 active:scale-[0.95] dark:border-[#38272E] dark:bg-[#2C1E24] dark:text-[#C5B6B9] dark:hover:bg-[#3B1E28] dark:hover:text-[#FFAEC0]"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-mulberry-700/10 bg-white text-burgundy-900/60 transition-colors hover:border-mulberry-700/20 hover:bg-mulberry-700/5 hover:text-mulberry-800 active:scale-[0.95] dark:border-[#38272E] dark:bg-[#2C1E24] dark:text-[#C5B6B9] dark:hover:bg-[#3B1E28] dark:hover:text-[#FFAEC0]"
               >
                 <LogOut size={18} aria-hidden="true" />
               </button>

@@ -275,24 +275,21 @@ function SiswaAdminContent() {
   const siswaDiKelasAktif = siswaList.filter((s) => s.kelas === activeKelasNama);
 
   return (
-    <main className="min-h-full rounded-[28px] bg-cream-200 p-4 sm:p-6 lg:p-8">
+    <main className="min-h-full space-y-6">
       {/* Header */}
-      <section className="mb-6 overflow-hidden rounded-[24px] bg-mulberry-800 px-6 py-7 text-white shadow-lg sm:px-8">
-        <div className="max-w-3xl">
-          <span className="mb-3 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wider">
-            PORTAL ADMIN
-          </span>
-          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+      <section className="hm-head">
+        <div className="space-y-1">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-burgundy-900 sm:text-3xl">
             Manajemen Siswa
           </h1>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-white/75 sm:text-base">
+          <p className="text-xs text-burgundy-900/60 sm:text-sm">
             Tambah dan kelola akun siswa berdasarkan kelas.
           </p>
         </div>
       </section>
 
       {kelasList.length === 0 && !loading && (
-        <div className="mb-6 rounded-2xl border border-mulberry-700/10 bg-mulberry-700/10 px-4 py-3 text-sm text-mulberry-700">
+        <div className="mb-6 rounded-lg border border-mulberry-700/10 bg-mulberry-700/10 px-4 py-3 text-sm text-mulberry-700">
           Belum ada kelas. Buat kelas dulu di halaman{" "}
           <a href="/dashboard/admin/kelas" className="font-semibold underline">
             Manajemen Kelas
@@ -301,7 +298,7 @@ function SiswaAdminContent() {
         </div>
       )}
 
-      <section className="mb-6 rounded-[24px] border border-mulberry-700/10 bg-white p-5 shadow-sm sm:p-6">
+      <section className="mb-6">
         <div className="mb-4">
           <h2 className="text-base font-bold text-ink">Impor Siswa dari Excel</h2>
           <p className="mt-1 text-sm text-ink/55">
@@ -319,20 +316,20 @@ function SiswaAdminContent() {
           <div className="flex flex-wrap gap-2">
             <label
               htmlFor="siswa-excel-file"
-              className="cursor-pointer rounded-xl border border-mulberry-700/20 px-4 py-2.5 text-sm font-bold text-mulberry-700 transition hover:bg-mulberry-700/5"
+              className="cursor-pointer rounded-lg border border-mulberry-700/20 px-4 py-2.5 text-sm font-bold text-mulberry-700 transition-colors hover:bg-mulberry-700/5"
             >
               Pilih File Excel
             </label>
             <a
               href="/api/admin/siswa/import"
-              className="rounded-xl border border-mulberry-700/20 px-4 py-2.5 text-sm font-bold text-mulberry-700 transition hover:bg-mulberry-700/5"
+              className="rounded-lg border border-mulberry-700/20 px-4 py-2.5 text-sm font-bold text-mulberry-700 transition-colors hover:bg-mulberry-700/5"
             >
               Unduh Template
             </a>
             <button
               type="submit"
               disabled={!excelFile || importingExcel}
-              className="rounded-xl bg-gold-500 px-4 py-2.5 text-sm font-bold text-[#3B0A1A] transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-lg bg-gold-500 px-4 py-2.5 text-sm font-bold text-[#3B0A1A] transition-colors hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {importingExcel ? "Mengimpor..." : "Masukkan Excel"}
             </button>
@@ -344,7 +341,7 @@ function SiswaAdminContent() {
       </section>
 
       {/* Form Tambah */}
-      <section className="mb-6 rounded-[24px] border border-mulberry-700/10 bg-white p-5 shadow-sm sm:p-6">
+      <section className="mb-6">
         <div className="mb-5 flex flex-col gap-1">
           <h2 className="text-base font-bold text-ink">Tambah Siswa Baru</h2>
           <p className="text-sm text-ink/55">
@@ -354,7 +351,7 @@ function SiswaAdminContent() {
 
         <form onSubmit={handleSubmit} className="flex flex-wrap items-end gap-4">
           <div>
-            <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
+            <label className="mb-2 block hm-label">
               Nama
             </label>
             <input
@@ -362,12 +359,12 @@ function SiswaAdminContent() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Nama siswa"
-              className="rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+              className="rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
+            <label className="mb-2 block hm-label">
               Email
             </label>
             <input
@@ -376,12 +373,12 @@ function SiswaAdminContent() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="siswa@citranegara.sch.id"
-              className="rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+              className="rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
+            <label className="mb-2 block hm-label">
               Password Awal
             </label>
             <input
@@ -390,18 +387,18 @@ function SiswaAdminContent() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="password123"
-              className="rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+              className="rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
+            <label className="mb-2 block hm-label">
               Tingkat
             </label>
             <select
               value={tingkat}
               onChange={(e) => setTingkat(e.target.value)}
-              className="rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+              className="rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
             >
               {TINGKAT_LIST.map((t) => (
                 <option key={t} value={t}>{t}</option>
@@ -410,13 +407,13 @@ function SiswaAdminContent() {
           </div>
 
           <div>
-            <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
+            <label className="mb-2 block hm-label">
               Jurusan
             </label>
             <select
               value={jurusan}
               onChange={(e) => setJurusan(e.target.value)}
-              className="rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+              className="rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
             >
               {JURUSAN_LIST.map((j) => (
                 <option key={j} value={j}>{j}</option>
@@ -425,7 +422,7 @@ function SiswaAdminContent() {
           </div>
 
           <div>
-            <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
+            <label className="mb-2 block hm-label">
               Kelas
             </label>
             <select
@@ -433,7 +430,7 @@ function SiswaAdminContent() {
               value={kelas}
               onChange={(e) => setKelas(e.target.value)}
               disabled={filteredKelas.length === 0}
-              className="rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+              className="rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
             >
               {filteredKelas.length === 0 && (
                 <option value="">Belum ada kelas {tingkat} {jurusan}</option>
@@ -447,14 +444,14 @@ function SiswaAdminContent() {
           <button
             type="submit"
             disabled={submitting || filteredKelas.length === 0}
-            className="rounded-xl bg-gold-500 px-6 py-3 text-sm font-bold text-[#3B0A1A] shadow-sm transition hover:bg-gold-400 hover:shadow-md active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-lg bg-gold-500 px-6 py-3 text-sm font-bold text-[#3B0A1A] transition-[color,background-color,border-color,box-shadow,transform] hover:bg-gold-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? "Menambah..." : "+ Tambah Siswa"}
           </button>
         </form>
 
         {error && (
-          <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+          <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
             {error}
           </div>
         )}
@@ -462,14 +459,14 @@ function SiswaAdminContent() {
 
       {/* Loading / Empty */}
       {loading && (
-        <div className="rounded-[24px] border border-mulberry-700/10 bg-white px-6 py-14 text-center shadow-sm">
+        <div className="rounded-lg border border-mulberry-700/10 bg-white px-6 py-14 text-center">
           <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-mulberry-700/20 border-t-mulberry-700" />
           <p className="text-sm font-medium text-ink/50">Memuat data...</p>
         </div>
       )}
 
       {!loading && kelasList.length === 0 && (
-        <div className="rounded-[24px] border border-dashed border-mulberry-700/20 bg-white px-6 py-16 text-center">
+        <div className="rounded-lg border border-dashed border-mulberry-700/20 px-6 py-16 text-center">
           <p className="text-sm font-medium text-ink/50">
             Belum ada kelas untuk ditampilkan.
           </p>
@@ -479,7 +476,7 @@ function SiswaAdminContent() {
       {!loading && kelasList.length > 0 && (
         <section className="space-y-5">
           {/* Filter 3 dropdown berjenjang */}
-          <div className="rounded-[24px] border border-mulberry-700/10 bg-white p-4 shadow-sm sm:p-5">
+          <div className="hm-ledger">
             <div className="mb-3">
               <h2 className="font-bold text-ink">Lihat Siswa per Kelas</h2>
               <p className="text-xs text-ink/50">Pilih tingkat, jurusan, dan nomor kelas.</p>
@@ -489,7 +486,7 @@ function SiswaAdminContent() {
               <select
                 value={viewTingkat}
                 onChange={(e) => setViewTingkat(e.target.value)}
-                className="rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-2.5 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                className="rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-2.5 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
               >
                 {TINGKAT_LIST.map((t) => (
                   <option key={t} value={t}>{t}</option>
@@ -499,7 +496,7 @@ function SiswaAdminContent() {
               <select
                 value={viewJurusan}
                 onChange={(e) => setViewJurusan(e.target.value)}
-                className="rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-2.5 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                className="rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-2.5 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
               >
                 {JURUSAN_LIST.map((j) => (
                   <option key={j} value={j}>{j}</option>
@@ -510,7 +507,7 @@ function SiswaAdminContent() {
                 value={viewNomor}
                 onChange={(e) => setViewNomor(e.target.value)}
                 disabled={viewNomorList.length === 0}
-                className="rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-2.5 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                className="rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-2.5 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
               >
                 {viewNomorList.length === 0 && <option value="">-</option>}
                 {viewNomorList.map((n) => (
@@ -521,10 +518,10 @@ function SiswaAdminContent() {
           </div>
 
           {/* Table */}
-          <div className="overflow-hidden rounded-[24px] border border-mulberry-700/10 bg-white shadow-sm">
+          <div className="hm-ledger">
             <div className="flex flex-col gap-3 border-b border-mulberry-700/10 bg-cream-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-mulberry-700/60">Daftar Siswa</p>
+                <p className="hm-label">Daftar siswa</p>
                 <h2 className="mt-1 text-lg font-bold text-ink">{activeKelasNama ?? "-"}</h2>
               </div>
               <span className="w-fit rounded-full bg-mulberry-700 px-3 py-1.5 text-xs font-bold text-white">
@@ -534,7 +531,7 @@ function SiswaAdminContent() {
 
             <div className="overflow-x-auto">
               <table className="w-full min-w-[560px] text-sm">
-                <thead className="bg-cream-200/20 text-left text-xs uppercase tracking-wider text-ink/55">
+                <thead className="text-left hm-label">
                   <tr>
                     <th className="px-6 py-4 font-bold">Nama</th>
                     <th className="px-6 py-4 font-bold">Email</th>
@@ -552,7 +549,7 @@ function SiswaAdminContent() {
                   {siswaDiKelasAktif.map((s) => (
                     <tr
                       key={s._id}
-                      className="border-t border-mulberry-700/[0.08] transition hover:bg-mulberry-700/[0.035]"
+                      className="border-t border-mulberry-700/[0.08] transition-colors hover:bg-mulberry-700/[0.035]"
                     >
                       <td className="px-6 py-4 font-semibold text-ink">{s.name}</td>
                       <td className="px-6 py-4 text-ink/60">{s.email}</td>
@@ -560,13 +557,13 @@ function SiswaAdminContent() {
                         <div className="flex justify-end gap-2">
                           <button
                             onClick={() => openEdit(s)}
-                            className="rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
+                            className="rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
                           >
                             Edit
                           </button>
                           <button
                             onClick={() => handleDelete(s._id)}
-                            className="rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-600 transition hover:bg-red-50"
+                            className="rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-600 transition-colors hover:bg-red-50"
                           >
                             Hapus
                           </button>
@@ -584,27 +581,27 @@ function SiswaAdminContent() {
       {/* Modal Edit */}
       {editTarget && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/55 backdrop-blur-sm sm:items-center sm:px-4 sm:py-6">
-          <div className="sheet-panel flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-b-none rounded-t-[28px] bg-white pb-[env(safe-area-inset-bottom)] shadow-2xl sm:max-h-[85vh] sm:rounded-[28px] sm:pb-0">
+          <div className="sheet-panel flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-b-none rounded-t-lg bg-white pb-[env(safe-area-inset-bottom)] shadow-2xl sm:max-h-[85vh] sm:rounded-lg sm:pb-0">
             <div className="bg-mulberry-800 px-6 py-5 text-white">
-              <p className="text-xs font-bold uppercase tracking-wider text-white/60">Data Siswa</p>
+              <p className="text-sm text-white/70">Data siswa</p>
               <h3 className="mt-1 text-xl font-bold">Edit Siswa</h3>
             </div>
 
             <form onSubmit={handleEditSubmit} className="space-y-4 overflow-y-auto p-6">
               <div>
-                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
+                <label className="mb-2 block hm-label">
                   Nama
                 </label>
                 <input
                   required
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
-                  className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                  className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                 />
               </div>
 
               <div>
-                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
+                <label className="mb-2 block hm-label">
                   Email
                 </label>
                 <input
@@ -612,12 +609,12 @@ function SiswaAdminContent() {
                   type="email"
                   value={editEmail}
                   onChange={(e) => setEditEmail(e.target.value)}
-                  className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                  className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                 />
               </div>
 
               <div>
-                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
+                <label className="mb-2 block hm-label">
                   Password Baru (opsional)
                 </label>
                 <input
@@ -625,19 +622,19 @@ function SiswaAdminContent() {
                   value={editPassword}
                   onChange={(e) => setEditPassword(e.target.value)}
                   placeholder="Kosongkan kalau gak diubah"
-                  className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                  className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                 />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
+                  <label className="mb-2 block hm-label">
                     Tingkat
                   </label>
                   <select
                     value={editTingkat}
                     onChange={(e) => setEditTingkat(e.target.value)}
-                    className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                    className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                   >
                     {TINGKAT_LIST.map((t) => (
                       <option key={t} value={t}>{t}</option>
@@ -646,13 +643,13 @@ function SiswaAdminContent() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
+                  <label className="mb-2 block hm-label">
                     Jurusan
                   </label>
                   <select
                     value={editJurusan}
                     onChange={(e) => setEditJurusan(e.target.value)}
-                    className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                    className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                   >
                     {JURUSAN_LIST.map((j) => (
                       <option key={j} value={j}>{j}</option>
@@ -662,7 +659,7 @@ function SiswaAdminContent() {
               </div>
 
               <div>
-                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
+                <label className="mb-2 block hm-label">
                   Kelas
                 </label>
                 <select
@@ -670,7 +667,7 @@ function SiswaAdminContent() {
                   value={editKelas}
                   onChange={(e) => setEditKelas(e.target.value)}
                   disabled={editFilteredKelas.length === 0}
-                  className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                  className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                 >
                   {editFilteredKelas.length === 0 && (
                     <option value="">Belum ada kelas {editTingkat} {editJurusan}</option>
@@ -682,7 +679,7 @@ function SiswaAdminContent() {
               </div>
 
               {editError && (
-                <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+                <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
                   {editError}
                 </div>
               )}
@@ -691,14 +688,14 @@ function SiswaAdminContent() {
                 <button
                   type="button"
                   onClick={() => setEditTarget(null)}
-                  className="rounded-xl px-5 py-3 text-sm font-bold text-ink/60 transition hover:bg-ink/5"
+                  className="rounded-lg px-5 py-3 text-sm font-bold text-ink/60 transition-colors hover:bg-ink/5"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={editSubmitting || editFilteredKelas.length === 0}
-                  className="rounded-xl bg-gold-500 px-5 py-3 text-sm font-bold text-[#3B0A1A] transition hover:bg-gold-400 disabled:opacity-60"
+                  className="rounded-lg bg-gold-500 px-5 py-3 text-sm font-bold text-[#3B0A1A] transition-colors hover:bg-gold-400 disabled:opacity-60"
                 >
                   {editSubmitting ? "Menyimpan..." : "Simpan"}
                 </button>

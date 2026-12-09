@@ -68,24 +68,21 @@ export default function MapelPage() {
   );
 
   return (
-    <main className="min-h-full rounded-[28px] bg-cream-200 p-4 sm:p-6 lg:p-8">
+    <main className="min-h-full space-y-6">
       {/* Header */}
-      <section className="mb-6 overflow-hidden rounded-[24px] bg-mulberry-800 px-6 py-7 text-white shadow-lg sm:px-8">
-        <div className="max-w-3xl">
-          <span className="mb-3 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wider">
-            PORTAL ADMIN
-          </span>
-          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+      <section className="hm-head">
+        <div className="space-y-1">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-burgundy-900 sm:text-3xl">
             Manajemen Mata Pelajaran
           </h1>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-white/75 sm:text-base">
+          <p className="text-xs text-burgundy-900/60 sm:text-sm">
             Kelola daftar mata pelajaran yang tersedia untuk penugasan guru.
           </p>
         </div>
       </section>
 
       {/* Form Tambah */}
-      <section className="mb-6 rounded-[24px] border border-mulberry-700/10 bg-white p-5 shadow-sm sm:p-6">
+      <section className="mb-6">
         <div className="mb-5 flex flex-col gap-1">
           <h2 className="text-base font-bold text-ink">Tambah Mapel Baru</h2>
           <p className="text-sm text-ink/55">
@@ -99,29 +96,29 @@ export default function MapelPage() {
             value={namaMapelBaru}
             onChange={(e) => setNamaMapelBaru(e.target.value)}
             placeholder="Nama mapel, misal: Matematika"
-            className="flex-1 rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+            className="flex-1 rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
           />
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-xl bg-gold-500 px-6 py-3 text-sm font-bold text-[#3B0A1A] shadow-sm transition hover:bg-gold-400 hover:shadow-md active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-lg bg-gold-500 px-6 py-3 text-sm font-bold text-[#3B0A1A] transition-[color,background-color,border-color,box-shadow,transform] hover:bg-gold-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? "Menambah..." : "+ Tambah Mapel"}
           </button>
         </form>
 
         {error && (
-          <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+          <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
             {error}
           </div>
         )}
       </section>
 
       {/* Table */}
-      <section className="overflow-hidden rounded-[24px] border border-mulberry-700/10 bg-white shadow-sm">
+      <section className="hm-ledger">
         <div className="flex flex-col gap-3 border-b border-mulberry-700/10 bg-cream-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-mulberry-700/60">Daftar Aktif</p>
+            <p className="hm-label">Daftar aktif</p>
             <h2 className="mt-1 text-lg font-bold text-ink">Semua Mapel</h2>
           </div>
           <div className="flex items-center gap-3">
@@ -130,7 +127,7 @@ export default function MapelPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari mapel..."
-              className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-2 text-sm outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10 sm:w-56"
+              className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-2 text-sm outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10 sm:w-56"
             />
             <span className="w-fit shrink-0 rounded-full bg-mulberry-700 px-3 py-1.5 text-xs font-bold text-white">
               {mapelList.length} Mapel
@@ -140,7 +137,7 @@ export default function MapelPage() {
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[420px] text-sm">
-            <thead className="bg-cream-200/20 text-left text-xs uppercase tracking-wider text-ink/55">
+            <thead className="text-left hm-label">
               <tr>
                 <th className="px-6 py-4 font-bold">Nama Mapel</th>
                 <th className="px-6 py-4 text-right font-bold">Aksi</th>
@@ -171,7 +168,7 @@ export default function MapelPage() {
               {filteredMapel.map((m, index) => (
                 <tr
                   key={m._id}
-                  className="border-t border-mulberry-700/[0.08] transition hover:bg-mulberry-700/[0.035]"
+                  className="border-t border-mulberry-700/[0.08] transition-colors hover:bg-mulberry-700/[0.035]"
                 >
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
@@ -184,7 +181,7 @@ export default function MapelPage() {
                   <td className="px-6 py-4 text-right">
                     <button
                       onClick={() => handleDelete(m._id)}
-                      className="rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-600 transition hover:bg-red-50"
+                      className="rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-600 transition-colors hover:bg-red-50"
                     >
                       Hapus
                     </button>

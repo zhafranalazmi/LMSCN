@@ -113,59 +113,56 @@ export default function CylinderGate() {
         aria-live="polite"
       >
         {/* Panel 1 — Landing (aktif): transparan, tanpa kotak — teks
-            langsung di atas latar burgundy hero. */}
+            langsung di atas latar burgundy hero. Hallmark: tanpa eyebrow,
+            tanpa petunjuk geser, rata kiri, headline 5 kata, satu kalimat
+            9 kata. */}
         <div
-          className={`cylinder-face flex flex-col items-center justify-center bg-transparent p-6 text-center text-white [transform:rotateY(0deg)_translateZ(150px)] ${visibleFace}`}
+          className={`cylinder-face flex flex-col items-start justify-center bg-transparent p-6 text-left text-white [transform:rotateY(0deg)_translateZ(150px)] ${visibleFace}`}
           aria-hidden={spinning}
         >
-          <span className="mb-3 text-xs font-semibold uppercase tracking-widest text-gold-300">
-            Portal Pembelajaran
-          </span>
           <p className="font-display text-2xl font-bold leading-tight sm:text-3xl">
-            Satu portal untuk seluruh proses belajar di Citra Negara
+            Satu portal, semua proses belajar
           </p>
-          <p className="mt-3 max-w-xs text-sm text-white/80">
-            Materi, tugas, asesmen, dan rekap nilai untuk siswa, guru, serta
-            pengelola sekolah dalam satu portal.
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-white/80 sm:text-base">
+            Materi, tugas, asesmen, dan nilai dalam satu portal.
           </p>
           <button
             type="button"
             onClick={goToLogin}
             disabled={spinning}
-            className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-gold-500 px-8 py-3.5 text-base font-bold text-[#3B0A1A] shadow-md transition hover:bg-gold-400 disabled:opacity-70 sm:w-auto"
+            className="mt-6 inline-flex min-h-12 items-center justify-center rounded-lg bg-gold-500 px-8 py-3.5 text-base font-bold text-[#3B0A1A] shadow-md transition hover:bg-gold-400 disabled:opacity-70"
           >
             Masuk ke Portal Pembelajaran
           </button>
-          <span className="mt-4 text-xs text-white/60">
-            Geser ke kiri di hape untuk masuk
-          </span>
         </div>
 
         {/* Panel 2 — Login (pratinjau, putar 120°; hanya terlihat saat berputar masuk).
             Latarnya burgundy yang sama dengan hero supaya menyatu, bukan kotak putih. */}
         <div
-          className={`cylinder-face flex flex-col items-center justify-center bg-burgundy-700 p-6 text-center text-white [transform:rotateY(120deg)_translateZ(150px)] ${
+          className={`cylinder-face flex flex-col items-start justify-center bg-burgundy-700 p-6 text-left text-white [transform:rotateY(120deg)_translateZ(150px)] ${
             spinning ? visibleFace : hiddenFace
           }`}
           aria-hidden={!spinning}
         >
           <p className="font-display text-2xl font-bold">Masuk</p>
           <p className="mt-2 text-sm text-white/80">
-            Portal Pembelajaran · SMK Citra Negara
+            Portal Pembelajaran
+            <br />
+            SMK Citra Negara
           </p>
-          <span className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-gold-500 px-8 py-3.5 text-base font-bold text-[#3B0A1A]">
+          <span className="mt-5 inline-flex min-h-12 items-center justify-center rounded-lg bg-gold-500 px-8 py-3.5 text-base font-bold text-[#3B0A1A]">
             Masuk
           </span>
         </div>
 
         {/* Panel 3 — Dashboard (selalu tersembunyi; sebelumnya bocor ke bawah kartu) */}
         <div
-          className={`cylinder-face flex flex-col items-center justify-center bg-burgundy-700 p-6 text-center text-white [transform:rotateY(240deg)_translateZ(150px)] ${hiddenFace}`}
+          className={`cylinder-face flex flex-col items-start justify-center bg-burgundy-700 p-6 text-left text-white [transform:rotateY(240deg)_translateZ(150px)] ${hiddenFace}`}
           aria-hidden="true"
         >
           <p className="font-display text-2xl font-bold">Dashboard</p>
           <p className="mt-2 text-sm font-semibold">
-            Materi • Tugas • Asesmen • Nilai
+            Materi, tugas, asesmen, nilai
           </p>
         </div>
       </div>

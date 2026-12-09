@@ -173,7 +173,7 @@ export default function MobileNav({
                     </div>
 
                     {/* Gelembung Lingkaran Timbul Aktif (Floating Circular Bubble) */}
-                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white dark:border-[#FFAEC0]/80 bg-mulberry-700 dark:bg-[#2C1E24] text-white dark:text-[#FFAEC0] shadow-md transition-all duration-200">
+                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white dark:border-[#FFAEC0]/80 bg-mulberry-700 dark:bg-[#2C1E24] text-white dark:text-[#FFAEC0] shadow-md transition-[color,background-color,border-color,transform,box-shadow] duration-200">
                       {Icon && <Icon size={20} aria-hidden="true" />}
                     </div>
 
@@ -271,7 +271,7 @@ export default function MobileNav({
               >
                 {initials}
               </span>
-              <p className="text-xs font-bold uppercase tracking-wider text-white dark:text-[#F5EAEB]">
+              <p className="text-xs font-semibold text-white dark:text-[#F5EAEB]">
                 {roleLabel}
               </p>
             </div>
@@ -294,7 +294,7 @@ export default function MobileNav({
                     }`}
                   >
                     <div
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all ${
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-[color,background-color,border-color,transform,box-shadow] ${
                         active
                           ? "border-2 border-gold-400 dark:border-[#FFAEC0] bg-white/10 dark:bg-[#3B1E28] text-gold-300 dark:text-[#FFAEC0]"
                           : "text-[#796E72] dark:text-[#A8989C]"
@@ -322,7 +322,7 @@ export default function MobileNav({
             </div>
 
             <div className="border-t border-white/10 dark:border-[#38272E] px-5 py-3 text-[11px] text-white/40 dark:text-[#8C7C81]">
-              SMK Citra Negara · 2026
+              SMK Citra Negara, 2026
             </div>
           </aside>
         </div>

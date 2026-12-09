@@ -22,9 +22,9 @@ export default function PortalSwitcher({ compact = false }: { compact?: boolean 
   return (
     <div className={compact ? "px-3 py-2" : "px-3 pb-2 pt-3"}>
       <div className="rounded-xl border border-white/10 dark:border-[#38272E] bg-white/10 dark:bg-[#2A2024] p-2">
-        <div className="mb-1.5 flex items-center gap-1.5 px-1 text-[10px] font-bold uppercase tracking-wider text-white/60 dark:text-[#C5B6B9]">
+        <div className="mb-1.5 flex items-center gap-1.5 px-1 text-xs font-semibold text-white/60 dark:text-[#C5B6B9]">
           <Shield size={11} className="text-gold-300 dark:text-[#FFAEC0]" aria-hidden="true" />
-          <span>Super Admin • Portal</span>
+          <span>Portal super admin</span>
         </div>
         <div className="grid grid-cols-3 gap-1">
           {PORTALS.map((portal) => {

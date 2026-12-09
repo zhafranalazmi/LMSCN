@@ -96,18 +96,17 @@ export default function NilaiReportPanel({ roleLabel }: { roleLabel: string }) {
   const filterValid = filter === "semua" || !!nilaiFilter;
 
   return (
-    <main className="min-h-full rounded-[28px] bg-cream-200 p-4 sm:p-6 lg:p-8">
-      <section className="mb-6 overflow-hidden rounded-[24px] bg-mulberry-800 px-6 py-7 text-white shadow-lg sm:px-8">
-        <span className="mb-3 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wider">
-          PORTAL {roleLabel.toUpperCase()}
-        </span>
-        <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Rekap Nilai</h1>
-        <p className="mt-2 max-w-xl text-sm leading-6 text-white/75 sm:text-base">
+    <main className="min-h-full space-y-6">
+      <section className="hm-head">
+        <div className="space-y-1">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-burgundy-900 sm:text-3xl">Rekap Nilai</h1>
+          <p className="text-xs text-burgundy-900/60 sm:text-sm">
           Tinjau dan unduh rekap nilai per kelas atau keseluruhan.
         </p>
+        </div>
       </section>
 
-      <section className="mb-6 max-w-4xl rounded-[20px] border border-mulberry-700/10 bg-white p-5 shadow-sm sm:p-6">
+      <section className="mb-6 max-w-4xl">
         <div className="grid gap-4 sm:grid-cols-[minmax(200px,0.8fr)_minmax(240px,1.2fr)]">
           <label className="block text-sm font-semibold text-ink">
             Pilihan rekap
@@ -119,7 +118,7 @@ export default function NilaiReportPanel({ roleLabel }: { roleLabel: string }) {
                 setRows([]);
                 setSudahMuat(false);
               }}
-              className="mt-2 w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 font-normal outline-none focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+              className="mt-2 w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 font-normal outline-none focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
             >
               {(Object.keys(FILTER_LABELS) as Filter[]).map((item) => (
                 <option key={item} value={item}>{FILTER_LABELS[item]}</option>
@@ -133,7 +132,7 @@ export default function NilaiReportPanel({ roleLabel }: { roleLabel: string }) {
                 value={nilaiFilter}
                 onChange={(event) => setNilaiFilter(event.target.value)}
                 disabled={loadingOptions || values.length === 0}
-                className="mt-2 w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 font-normal outline-none focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10 disabled:opacity-60"
+                className="mt-2 w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 font-normal outline-none focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10 disabled:opacity-60"
               >
                 <option value="">{loadingOptions ? "Memuat pilihan..." : "Pilih..."}</option>
                 {values.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
@@ -146,7 +145,7 @@ export default function NilaiReportPanel({ roleLabel }: { roleLabel: string }) {
             type="button"
             onClick={loadRows}
             disabled={!filterValid || loadingRows || loadingOptions}
-            className="rounded-xl bg-gold-500 px-5 py-3 text-sm font-bold text-[#3B0A1A] transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-lg bg-gold-500 px-5 py-3 text-sm font-bold text-[#3B0A1A] transition-colors hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loadingRows ? "Memuat..." : "Muat Rekap"}
           </button>
@@ -154,7 +153,7 @@ export default function NilaiReportPanel({ roleLabel }: { roleLabel: string }) {
             <button
               type="button"
               onClick={downloadRows}
-              className="inline-flex items-center gap-2 rounded-xl border border-mulberry-700/20 px-5 py-3 text-sm font-bold text-mulberry-700 transition hover:bg-mulberry-700/5"
+              className="inline-flex items-center gap-2 rounded-lg border border-mulberry-700/20 px-5 py-3 text-sm font-bold text-mulberry-700 transition-colors hover:bg-mulberry-700/5"
             >
               <Download size={17} aria-hidden="true" />
               Unduh Excel
@@ -166,7 +165,7 @@ export default function NilaiReportPanel({ roleLabel }: { roleLabel: string }) {
       </section>
 
       {sudahMuat && (
-        <section className="overflow-hidden rounded-[20px] border border-mulberry-700/10 bg-white shadow-sm">
+        <section className="hm-ledger">
           <div className="flex items-center justify-between border-b border-mulberry-700/10 px-5 py-4 sm:px-6">
             <h2 className="text-lg font-bold text-ink">Hasil Rekap</h2>
             <span className="rounded-full bg-mulberry-700 px-3 py-1.5 text-xs font-bold text-white">{rows.length} Data</span>
@@ -178,7 +177,7 @@ export default function NilaiReportPanel({ roleLabel }: { roleLabel: string }) {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[1050px] text-sm">
-                <thead className="bg-cream-200/20 text-left text-xs uppercase tracking-wider text-ink/55">
+                <thead className="text-left hm-label">
                   <tr>
                     <th className="px-4 py-3 font-bold">Nama Siswa</th>
                     <th className="px-4 py-3 font-bold">Kelas</th>

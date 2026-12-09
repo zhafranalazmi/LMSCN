@@ -19,54 +19,58 @@ const FEATURES = [
   },
 ];
 
+/*
+ * Hallmark (Coral, adapted) · landing, full redesign.
+ * Hero: Stage, rata kiri — headline 5 kata, satu kalimat 9 kata, satu
+ * aksi emas. Tanpa eyebrow, tanpa kalimat ganda (dulu kalimat yang sama
+ * muncul dua kali: di dalam silinder dan di bawahnya).
+ * Peran: bukan tiga ubin sama besar dengan ikon di atas judul (gate 3),
+ * melainkan daftar beraturan Coral "Records as an index": ikon sebaris,
+ * judul, teks, dipisah hairline. Tanpa kartu di dalam kartu.
+ */
 export default function LandingPage() {
   return (
     <main className="page-reveal flex min-h-[100dvh] flex-col bg-burgundy-700 text-white">
       {/* Header landing: hanya brand di kiri. Tombol "Masuk" di kanan
           dihapus (2026-12-09) — satu-satunya tombol Masuk di landing
           adalah CTA emas "Masuk ke Portal Pembelajaran" di hero. */}
-      <header className="flex items-center justify-between px-5 py-5 sm:px-8 sm:py-6">
+      <header className="mx-auto w-full max-w-[1360px] px-5 py-5 sm:px-8 sm:py-6">
         <span className="font-display text-lg font-bold text-white">
           SMK Citra Negara
         </span>
       </header>
 
       {/* Hero — Cylinder Carousel (efek No. 9) sebagai transisi ke login.
-          Mobile: 1 kolom, silinder di tengah, bisa di-swipe ke kiri.
-          Desktop: silinder di tengah dengan panel lebih lebar. */}
-      <section className="flex flex-1 flex-col items-center justify-center px-4 py-10 sm:px-6">
+          Rata kiri di semua ukuran; silinder transparan, tanpa kotak. */}
+      <section className="mx-auto flex w-full max-w-[1360px] flex-1 flex-col items-start justify-center px-5 py-10 sm:px-8">
         <CylinderGate />
-        <p className="mt-8 max-w-xl text-center text-sm text-white/80">
-          Materi, tugas, asesmen, dan rekap nilai untuk siswa, guru, serta
-          pengelola sekolah dalam satu portal.
-        </p>
       </section>
 
-      {/* Fitur per peran — kartu menumpuk vertikal di hape (stack momentum). */}
+      {/* Peran — daftar beraturan, bukan tiga ubin. */}
       <section className="bg-white px-5 pb-14 pt-10 text-burgundy-900 sm:px-8">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="text-center font-display text-xl font-bold text-burgundy-700 sm:text-2xl">
+        <div className="mx-auto grid w-full max-w-[1360px] gap-8 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <h2 className="font-display text-xl font-bold leading-snug text-burgundy-700 sm:text-2xl">
             Dibuat untuk semua peran di sekolah
           </h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            {FEATURES.map((f, i) => {
+          <div className="hm-ledger">
+            {FEATURES.map((f) => {
               const Icon = f.icon;
               return (
-                <article
-                  key={f.title}
-                  style={{ "--stack-i": i } as React.CSSProperties}
-                  className="stack-item rounded-2xl border border-burgundy-700/15 bg-white p-6 shadow-sm"
-                >
-                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-burgundy-700/10 text-burgundy-700">
-                    <Icon size={22} aria-hidden="true" />
+                <div key={f.title} className="hm-ledger-row">
+                  <Icon
+                    size={20}
+                    aria-hidden="true"
+                    className="mt-0.5 shrink-0 text-burgundy-700"
+                  />
+                  <div className="min-w-0">
+                    <h3 className="font-display text-base font-bold text-burgundy-700">
+                      {f.title}
+                    </h3>
+                    <p className="mt-1 text-sm leading-relaxed text-burgundy-900/70">
+                      {f.text}
+                    </p>
                   </div>
-                  <h3 className="font-display text-base font-bold text-burgundy-700">
-                    {f.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-burgundy-900/70">
-                    {f.text}
-                  </p>
-                </article>
+                </div>
               );
             })}
           </div>

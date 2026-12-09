@@ -77,12 +77,12 @@ export default function LoginPage() {
         <form
           onSubmit={handleSubmit}
           aria-busy={loading}
-          className={`w-full rounded-2xl border border-burgundy-700/15 bg-white p-6 shadow-lg sm:p-8 ${leaving ? "cylinder-spin" : ""} ${goingBack ? "cylinder-spin-back" : ""}`}
+          className={`w-full rounded-lg border border-burgundy-700/15 bg-white p-6 shadow-lg sm:p-8 ${leaving ? "cylinder-spin" : ""} ${goingBack ? "cylinder-spin-back" : ""}`}
         >
           <h1 className="mb-1 font-display text-2xl font-bold text-burgundy-700">
             Masuk
           </h1>
-          <p className="mb-6 text-sm text-burgundy-900/60">Portal Pembelajaran · SMK Citra Negara</p>
+          <p className="mb-6 text-sm text-burgundy-900/60">Portal Pembelajaran SMK Citra Negara</p>
 
           {error && (
             <div
@@ -122,7 +122,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading || leaving}
-            className="min-h-12 w-full rounded-full bg-gold-500 py-3.5 text-base font-bold text-[#3B0A1A] transition hover:bg-gold-400 disabled:opacity-60"
+            className="min-h-12 w-full rounded-lg bg-gold-500 py-3.5 text-base font-bold text-[#3B0A1A] transition hover:bg-gold-400 disabled:opacity-60"
           >
             {loading ? "Memproses..." : "Masuk"}
           </button>
@@ -137,7 +137,7 @@ export default function LoginPage() {
           onClick={() => navigateWithCylinder("/", true)}
           className="mt-4 w-full text-center text-sm font-semibold text-white/80 transition hover:text-white"
         >
-          ← Kembali ke Beranda
+          Kembali ke beranda
         </button>
       </div>
 

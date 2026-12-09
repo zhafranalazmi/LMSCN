@@ -224,24 +224,21 @@ export default function AsesmenPage() {
   const tidakBisaBuat = mapelSaya.length === 0 || !pengajaranSaya.some((item) => item.kelas.length > 0);
 
   return (
-    <main className="min-h-full rounded-[28px] bg-cream-200 p-4 sm:p-6 lg:p-8">
+    <main className="min-h-full space-y-6">
       {/* Header */}
-      <section className="mb-6 overflow-hidden rounded-[24px] bg-mulberry-800 px-6 py-7 text-white shadow-lg sm:px-8">
-        <div className="max-w-3xl">
-          <span className="mb-3 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wider">
-            PORTAL GURU
-          </span>
-          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+      <section className="hm-head">
+        <div className="space-y-1">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-burgundy-900 sm:text-3xl">
             Asesmen
           </h1>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-white/75 sm:text-base">
+          <p className="text-xs text-burgundy-900/60 sm:text-sm">
             Buat asesmen daring dan tinjau hasil pengerjaan siswa.
           </p>
         </div>
       </section>
 
       {tidakBisaBuat && !loading && (
-        <div className="mb-6 rounded-2xl border border-mulberry-700/10 bg-mulberry-700/10 px-4 py-3 text-sm text-mulberry-700">
+        <div className="mb-6 rounded-lg border border-mulberry-700/10 bg-mulberry-700/10 px-4 py-3 text-sm text-mulberry-700">
             Akun Anda belum memiliki penugasan mata pelajaran atau kelas. Hubungi administrator sekolah.
           sebelum bisa membuat asesmen.
         </div>
@@ -250,14 +247,14 @@ export default function AsesmenPage() {
       {!tidakBisaBuat && !showForm && (
         <button
           onClick={() => setShowForm(true)}
-          className="mb-6 rounded-xl bg-gold-500 px-6 py-3 text-sm font-bold text-[#3B0A1A] shadow-sm transition hover:bg-gold-400 hover:shadow-md active:scale-[0.98]"
+          className="mb-6 rounded-lg bg-gold-500 px-6 py-3 text-sm font-bold text-[#3B0A1A] transition-[color,background-color,border-color,box-shadow,transform] hover:bg-gold-400 active:scale-[0.98]"
         >
           + Buat Asesmen Baru
         </button>
       )}
 
       {!tidakBisaBuat && showForm && (
-        <section className="mb-6 rounded-[24px] border border-mulberry-700/10 bg-white p-5 shadow-sm sm:p-6">
+        <section className="mb-6">
           <div className="mb-5 flex items-center justify-between">
             <div>
               <h2 className="text-base font-bold text-ink">Asesmen Baru</h2>
@@ -273,7 +270,7 @@ export default function AsesmenPage() {
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
+              <label className="mb-2 block hm-label">
                 Judul Asesmen
               </label>
               <input
@@ -281,12 +278,12 @@ export default function AsesmenPage() {
                 value={judul}
                 onChange={(e) => setJudul(e.target.value)}
                 placeholder="Misal: Ulangan Harian Bab 3"
-                className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
               />
             </div>
 
             <div>
-              <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
+              <label className="mb-2 block hm-label">
                 Deskripsi (opsional)
               </label>
               <textarea
@@ -294,19 +291,19 @@ export default function AsesmenPage() {
                 onChange={(e) => setDeskripsi(e.target.value)}
                 rows={2}
                 placeholder="Instruksi tambahan untuk siswa..."
-                className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
               />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
-                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
+                <label className="mb-2 block hm-label">
                   Mapel
                 </label>
                 <select
                   value={mapel}
                   onChange={(e) => setMapel(e.target.value)}
-                  className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                  className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                 >
                   {mapelSaya.map((m) => (
                     <option key={m} value={m}>{m}</option>
@@ -315,13 +312,13 @@ export default function AsesmenPage() {
               </div>
 
               <div>
-                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
+                <label className="mb-2 block hm-label">
                   Kelas
                 </label>
                 <select
                   value={kelas}
                   onChange={(e) => setKelas(e.target.value)}
-                  className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                  className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                 >
                   {kelasTersedia.map((k) => (
                     <option key={k} value={k}>{k}</option>
@@ -330,7 +327,7 @@ export default function AsesmenPage() {
               </div>
 
               <div>
-                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
+                <label className="mb-2 block hm-label">
                   Durasi (menit)
                 </label>
                 <input
@@ -339,13 +336,13 @@ export default function AsesmenPage() {
                   min={1}
                   value={durasiMenit}
                   onChange={(e) => setDurasiMenit(Number(e.target.value))}
-                  className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                  className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                 />
               </div>
             </div>
 
             {/* Import dari Word */}
-            <div className="rounded-2xl border border-dashed border-mulberry-700/20 bg-cream-100 p-4">
+            <div className="rounded-lg border border-dashed border-mulberry-700/20 bg-cream-100 p-4">
               <p className="mb-2 text-sm font-bold text-ink">Import Soal dari Word (.docx)</p>
               <p className="mb-3 text-xs text-ink/50">
                 Format mengikuti ekspor bank soal CBT: setiap soal diawali <span className="font-mono">Q1&gt;:</span>,
@@ -370,13 +367,13 @@ export default function AsesmenPage() {
             {/* Daftar Soal */}
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold uppercase tracking-wide text-ink/60">
+                <label className="hm-label">
                   Soal ({soalForm.length})
                 </label>
               </div>
 
               {soalForm.map((s, index) => (
-                <div key={index} className="rounded-2xl border border-mulberry-700/10 bg-cream-100 p-4">
+                <div key={index} className="rounded-lg border border-mulberry-700/10 bg-cream-100 p-4">
                   <div className="mb-3 flex items-center justify-between">
                     <span className="rounded-full bg-mulberry-700/10 px-3 py-1 text-xs font-bold text-mulberry-700">
                       Soal {index + 1} · {s.tipe === "pg" ? "Pilihan Ganda" : "Esai"}
@@ -398,7 +395,7 @@ export default function AsesmenPage() {
                     onChange={(e) => updateSoal(index, { pertanyaan: e.target.value })}
                     placeholder="Tulis pertanyaan..."
                     rows={2}
-                    className="mb-3 w-full rounded-xl border border-mulberry-700/15 bg-white px-4 py-3 text-sm outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                    className="mb-3 w-full rounded-lg border border-mulberry-700/15 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                   />
 
                   {s.tipe === "pg" && (
@@ -460,14 +457,14 @@ export default function AsesmenPage() {
                 <button
                   type="button"
                   onClick={() => tambahSoal("pg")}
-                  className="rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
+                  className="rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
                 >
                   + Soal Pilihan Ganda
                 </button>
                 <button
                   type="button"
                   onClick={() => tambahSoal("esai")}
-                  className="rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
+                  className="rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
                 >
                   + Soal Esai
                 </button>
@@ -477,13 +474,13 @@ export default function AsesmenPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-xl bg-gold-500 px-6 py-3 text-sm font-bold text-[#3B0A1A] shadow-sm transition hover:bg-gold-400 hover:shadow-md active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-lg bg-gold-500 px-6 py-3 text-sm font-bold text-[#3B0A1A] transition-[color,background-color,border-color,box-shadow,transform] hover:bg-gold-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? "Menyimpan..." : "Simpan Asesmen"}
             </button>
 
             {error && (
-              <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+              <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
                 {error}
               </div>
             )}
@@ -492,10 +489,10 @@ export default function AsesmenPage() {
       )}
 
       {/* Daftar Asesmen */}
-      <section className="overflow-hidden rounded-[24px] border border-mulberry-700/10 bg-white shadow-sm">
+      <section className="hm-ledger">
         <div className="flex flex-col gap-3 border-b border-mulberry-700/10 bg-cream-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-mulberry-700/60">Daftar Aktif</p>
+            <p className="hm-label">Daftar aktif</p>
             <h2 className="mt-1 text-lg font-bold text-ink">Asesmen yang Dibuat</h2>
           </div>
           <span className="w-fit rounded-full bg-mulberry-700 px-3 py-1.5 text-xs font-bold text-white">
@@ -512,7 +509,7 @@ export default function AsesmenPage() {
           )}
 
           {!loading && asesmenList.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-mulberry-700/20 bg-cream-100 px-4 py-8 text-center">
+            <div className="rounded-lg border border-dashed border-mulberry-700/20 bg-cream-100 px-4 py-8 text-center">
               <p className="text-sm font-medium text-ink/50">
                 Belum ada asesmen yang dibuat.
               </p>
@@ -523,7 +520,7 @@ export default function AsesmenPage() {
             {asesmenList.map((a) => (
               <div
                 key={a._id}
-                className="flex flex-col gap-3 rounded-2xl border border-mulberry-700/10 bg-cream-100 p-4 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-3 rounded-lg border border-mulberry-700/10 bg-cream-100 p-4 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>
                   <div className="mb-1 flex flex-wrap items-center gap-2">
@@ -543,20 +540,20 @@ export default function AsesmenPage() {
                 <div className="flex items-center gap-2">
                   <Link
                     href={`/dashboard/guru/asesmen/${a._id}`}
-                    className="rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
+                    className="rounded-lg border border-mulberry-700/15 px-3 py-2 text-xs font-bold text-mulberry-700 transition-colors hover:border-mulberry-700/35 hover:bg-mulberry-700/5"
                   >
                     Lihat Hasil
                   </Link>
                   <a
     href={`/api/guru/asesmen/${a._id}/export`}
    download
-   className="rounded-lg border border-emerald-200 px-3 py-2 text-xs font-bold text-emerald-700 transition hover:bg-emerald-50"
+   className="rounded-lg border border-emerald-200 px-3 py-2 text-xs font-bold text-emerald-700 transition-colors hover:bg-emerald-50"
 >
   Unduh Excel
   </a>
                   <button
                     onClick={() => handleDelete(a._id)}
-                    className="rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-600 transition hover:bg-red-50"
+                    className="rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-600 transition-colors hover:bg-red-50"
                     
                   >
                     Hapus

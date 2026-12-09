@@ -66,18 +66,17 @@ export default function DataExportPanel({ roleLabel }: { roleLabel: string }) {
   }
 
   return (
-    <main className="min-h-full rounded-[28px] bg-cream-200 p-4 sm:p-6 lg:p-8">
-      <section className="mb-6 overflow-hidden rounded-[24px] bg-mulberry-800 px-6 py-7 text-white shadow-lg sm:px-8">
-        <span className="mb-3 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wider">
-          PORTAL {roleLabel.toUpperCase()}
-        </span>
-        <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Unduh Data</h1>
-        <p className="mt-2 max-w-xl text-sm leading-6 text-white/75 sm:text-base">
+    <main className="min-h-full space-y-6">
+      <section className="hm-head">
+        <div className="space-y-1">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-burgundy-900 sm:text-3xl">Unduh Data</h1>
+          <p className="text-xs text-burgundy-900/60 sm:text-sm">
           Ekspor data siswa atau guru ke file Excel untuk satu kelas atau keseluruhan.
         </p>
+        </div>
       </section>
 
-      <section className="max-w-3xl rounded-[20px] border border-mulberry-700/10 bg-white p-5 shadow-sm sm:p-7">
+      <section className="max-w-3xl">
         <div className="grid gap-5 sm:grid-cols-2">
           <label className="block text-sm font-semibold text-ink">
             Jenis data
@@ -88,7 +87,7 @@ export default function DataExportPanel({ roleLabel }: { roleLabel: string }) {
                 setFilter("semua");
                 setNilai("");
               }}
-              className="mt-2 w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 font-normal outline-none focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+              className="mt-2 w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 font-normal outline-none focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
             >
               <option value="siswa">Data siswa</option>
               <option value="guru">Data guru</option>
@@ -102,7 +101,7 @@ export default function DataExportPanel({ roleLabel }: { roleLabel: string }) {
                 setFilter(event.target.value as Filter);
                 setNilai("");
               }}
-              className="mt-2 w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 font-normal outline-none focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+              className="mt-2 w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 font-normal outline-none focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
             >
               {filters.map((item) => <option key={item} value={item}>{FILTER_LABELS[item]}</option>)}
             </select>
@@ -114,7 +113,7 @@ export default function DataExportPanel({ roleLabel }: { roleLabel: string }) {
                 value={nilai}
                 onChange={(event) => setNilai(event.target.value)}
                 disabled={loading || values.length === 0}
-                className="mt-2 w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 font-normal outline-none focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10 disabled:opacity-60"
+                className="mt-2 w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 font-normal outline-none focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10 disabled:opacity-60"
               >
                 <option value="">{loading ? "Memuat pilihan..." : "Pilih..."}</option>
                 {values.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
@@ -127,7 +126,7 @@ export default function DataExportPanel({ roleLabel }: { roleLabel: string }) {
             type="button"
             onClick={download}
             disabled={loading || downloading || (filter !== "semua" && !nilai)}
-            className="inline-flex items-center gap-2 rounded-xl bg-gold-500 px-5 py-3 text-sm font-bold text-[#3B0A1A] transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg bg-gold-500 px-5 py-3 text-sm font-bold text-[#3B0A1A] transition-colors hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Download size={17} aria-hidden="true" />
             {downloading ? "Menyiapkan file..." : "Unduh Excel"}

@@ -136,7 +136,7 @@ export default function KerjakanAsesmenPage() {
     return (
       <LayarPenuh>
         <main className="flex min-h-full items-center justify-center p-4">
-          <div className="rounded-[24px] border border-mulberry-700/10 bg-white px-10 py-14 text-center shadow-sm">
+          <div className="rounded-lg border border-mulberry-700/10 bg-white px-10 py-14 text-center">
             <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-mulberry-700/20 border-t-mulberry-700" />
             <p className="text-sm font-medium text-ink/50">Memuat soal...</p>
           </div>
@@ -149,13 +149,13 @@ export default function KerjakanAsesmenPage() {
     return (
       <LayarPenuh>
         <main className="flex min-h-full items-center justify-center p-4">
-          <div className="max-w-md rounded-[24px] border border-red-200 bg-red-50 px-8 py-12 text-center">
+          <div className="max-w-md rounded-lg border border-red-200 bg-white px-8 py-12 text-center">
             <p className="mb-4 text-sm font-medium text-red-600">
               {errorAwal ?? "Asesmen tidak ditemukan"}
             </p>
             <button
               onClick={() => router.push("/dashboard/siswa/asesmen")}
-              className="rounded-xl bg-mulberry-700 px-5 py-2.5 text-sm font-bold text-white"
+              className="rounded-lg bg-mulberry-700 px-5 py-2.5 text-sm font-bold text-white"
             >
               Kembali
             </button>
@@ -170,9 +170,9 @@ export default function KerjakanAsesmenPage() {
     return (
       <LayarPenuh>
         <main className="flex min-h-full items-center justify-center p-4">
-          <div className="w-full max-w-lg rounded-[24px] border border-mulberry-700/10 bg-white p-8 text-center shadow-sm">
-            <span className="mb-3 inline-flex rounded-full bg-mulberry-700/10 px-3 py-1 text-xs font-bold tracking-wider text-mulberry-700">
-              SIAP MENGERJAKAN
+          <div className="w-full max-w-lg rounded-lg border border-mulberry-700/10 bg-white p-8 text-center">
+            <span className="mb-3 inline-flex rounded-full bg-mulberry-700/10 px-3 py-1 hm-label">
+              Siap mengerjakan
             </span>
             <h1 className="mb-2 font-display text-2xl font-bold text-ink">
               {asesmen.judul}
@@ -184,13 +184,13 @@ export default function KerjakanAsesmenPage() {
             <div className="flex gap-3">
               <button
                 onClick={() => router.push("/dashboard/siswa/asesmen")}
-                className="flex-1 rounded-xl border border-mulberry-700/15 px-5 py-3 text-sm font-bold text-mulberry-700 hover:bg-mulberry-700/5"
+                className="flex-1 rounded-lg border border-mulberry-700/15 px-5 py-3 text-sm font-bold text-mulberry-700 hover:bg-mulberry-700/5"
               >
                 Kembali
               </button>
               <button
                 onClick={mulaiUjian}
-                className="flex-1 rounded-xl bg-gold-500 px-5 py-3 text-sm font-bold text-[#3B0A1A] shadow-sm transition hover:bg-gold-400 active:scale-[0.98]"
+                className="flex-1 rounded-lg bg-gold-500 px-5 py-3 text-sm font-bold text-[#3B0A1A] transition-[color,background-color,border-color,box-shadow,transform] hover:bg-gold-400 active:scale-[0.98]"
               >
                 Mulai Ujian
               </button>
@@ -204,20 +204,16 @@ export default function KerjakanAsesmenPage() {
   return (
     <LayarPenuh>
       {/* Bar atas: judul + timer, tetap terlihat saat scroll */}
-      <div className="sticky top-0 z-10 bg-mulberry-800 px-4 py-3 text-white shadow-lg sm:px-8">
+      <div className="sticky top-0 z-10 bg-mulberry-800 px-4 py-3 text-white sm:px-8">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-white/60">
-              Sedang dikerjakan
-            </p>
+            <p className="text-sm text-white/70">Sedang dikerjakan</p>
             <h1 className="truncate font-display text-base font-bold sm:text-lg">
               {asesmen.judul}
             </h1>
           </div>
-          <div className="shrink-0 rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-center">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-white/60">
-              Sisa Waktu
-            </p>
+          <div className="shrink-0 rounded-lg border border-white/20 bg-white/10 px-4 py-2 text-center">
+            <p className="text-sm text-white/70">Sisa waktu</p>
             <p
               className={`font-display text-xl font-bold ${
                 sisaDetik <= 60 ? "text-red-200" : ""
@@ -231,7 +227,7 @@ export default function KerjakanAsesmenPage() {
 
       <main className="mx-auto max-w-4xl p-4 sm:p-6 lg:p-8">
         {keluarFullscreen && (
-          <div className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          <div className="mb-4 flex items-center justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
             <span>Anda keluar dari mode layar penuh.</span>
             <button
               onClick={() => document.documentElement.requestFullscreen().catch(() => {})}
@@ -247,7 +243,7 @@ export default function KerjakanAsesmenPage() {
           {asesmen.soal.map((s, index) => (
             <section
               key={s._id}
-              className="rounded-[24px] border border-mulberry-700/10 bg-white p-5 shadow-sm sm:p-6"
+              className="rounded-lg border border-mulberry-700/10 bg-white p-5 sm:p-6"
             >
               <div className="mb-3 flex items-center justify-between">
                 <span className="rounded-full bg-mulberry-700/10 px-3 py-1 text-xs font-bold text-mulberry-700">
@@ -261,7 +257,7 @@ export default function KerjakanAsesmenPage() {
                   {s.pilihan.map((p, pi) => (
                     <label
                       key={pi}
-                      className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm transition ${
+                      className={`flex cursor-pointer items-center gap-3 rounded-lg border px-4 py-3 text-sm transition ${
                         jawaban[s._id]?.jawabanPg === pi
                           ? "border-mulberry-700 bg-mulberry-700/5"
                           : "border-mulberry-700/10 bg-cream-100 hover:border-mulberry-700/30"
@@ -288,7 +284,7 @@ export default function KerjakanAsesmenPage() {
                   }
                   placeholder="Tulis jawaban Anda..."
                   rows={4}
-                  className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                  className="w-full rounded-lg border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition-colors focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                 />
               )}
             </section>
@@ -298,7 +294,7 @@ export default function KerjakanAsesmenPage() {
         <button
           onClick={handleSubmit}
           disabled={submitting}
-          className="mt-4 w-full rounded-xl bg-gold-500 px-6 py-4 text-sm font-bold text-[#3B0A1A] shadow-sm transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-4 w-full rounded-lg bg-gold-500 px-6 py-4 text-sm font-bold text-[#3B0A1A] transition-colors hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? "Mengumpulkan..." : "Kumpulkan Jawaban"}
         </button>
