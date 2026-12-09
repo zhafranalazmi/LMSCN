@@ -17,12 +17,16 @@ import { useRouter } from "next/navigation";
  * - Hanya panel aktif yang terlihat: panel tidak aktif
  *   visibility:hidden + opacity:0 + pointer-events:none. Panel Dashboard
  *   tidak pernah ditampilkan di landing (itu yang bocor).
- * - Scene overflow:hidden dengan tinggi tetap (lihat globals.css) dan
- *   tiap panel inset 10%, supaya panel depan yang membesar karena
- *   perspektif tetap muat di dalam kartu.
- * - Tiap panel berlatar penuh dan buram (burgundy / putih / emas).
+ * - Scene overflow:hidden dengan tinggi tetap (lihat globals.css).
  * - Drag mouse + swipe touch dalam satu handler pointer events
  *   (ambang -50px ke kiri); teks tidak terseleksi saat drag.
+ *
+ * Revisi landing transparan (2026-12-09): hero TIDAK boleh jadi kotak
+ * di tengah. Semua panel transparan / sewarna latar hero (#7A0C28),
+ * tanpa border, tanpa shadow, tanpa border-radius — teks duduk
+ * langsung di atas latar burgundy hero. Panel Login saat berputar
+ * memakai latar burgundy yang sama dengan hero supaya menyatu,
+ * bukan kotak putih.
  *
  * Mobile: swipe ke kiri (touch / pointer). Desktop: drag mouse ke kiri
  * atau klik tombol emas. prefers-reduced-motion: langsung pindah
@@ -103,14 +107,15 @@ export default function CylinderGate() {
       onPointerDown={onPointerDown}
     >
       <div
-        className={`cylinder mx-auto h-[560px] w-full max-w-sm sm:h-[460px] sm:max-w-md ${
+        className={`cylinder mx-auto h-[440px] w-full max-w-sm sm:h-[400px] sm:max-w-md ${
           spinning ? "cylinder-spin" : ""
         }`}
         aria-live="polite"
       >
-        {/* Panel 1 — Landing (aktif) */}
+        {/* Panel 1 — Landing (aktif): transparan, tanpa kotak — teks
+            langsung di atas latar burgundy hero. */}
         <div
-          className={`cylinder-face flex flex-col items-center justify-center bg-burgundy-700 p-6 text-center text-white shadow-xl [transform:rotateY(0deg)_translateZ(150px)] ${visibleFace}`}
+          className={`cylinder-face flex flex-col items-center justify-center bg-transparent p-6 text-center text-white [transform:rotateY(0deg)_translateZ(150px)] ${visibleFace}`}
           aria-hidden={spinning}
         >
           <span className="mb-3 text-xs font-semibold uppercase tracking-widest text-gold-300">
@@ -136,15 +141,16 @@ export default function CylinderGate() {
           </span>
         </div>
 
-        {/* Panel 2 — Login (pratinjau, putar 120°; hanya terlihat saat berputar masuk) */}
+        {/* Panel 2 — Login (pratinjau, putar 120°; hanya terlihat saat berputar masuk).
+            Latarnya burgundy yang sama dengan hero supaya menyatu, bukan kotak putih. */}
         <div
-          className={`cylinder-face flex flex-col items-center justify-center border-2 border-burgundy-700 bg-white p-6 text-center text-burgundy-700 shadow-xl [transform:rotateY(120deg)_translateZ(150px)] ${
+          className={`cylinder-face flex flex-col items-center justify-center bg-burgundy-700 p-6 text-center text-white [transform:rotateY(120deg)_translateZ(150px)] ${
             spinning ? visibleFace : hiddenFace
           }`}
           aria-hidden={!spinning}
         >
           <p className="font-display text-2xl font-bold">Masuk</p>
-          <p className="mt-2 text-sm text-burgundy-700/70">
+          <p className="mt-2 text-sm text-white/80">
             Portal Pembelajaran · SMK Citra Negara
           </p>
           <span className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-gold-500 px-8 py-3.5 text-base font-bold text-[#3B0A1A]">
@@ -154,7 +160,7 @@ export default function CylinderGate() {
 
         {/* Panel 3 — Dashboard (selalu tersembunyi; sebelumnya bocor ke bawah kartu) */}
         <div
-          className={`cylinder-face flex flex-col items-center justify-center bg-gold-500 p-6 text-center text-[#3B0A1A] shadow-xl [transform:rotateY(240deg)_translateZ(150px)] ${hiddenFace}`}
+          className={`cylinder-face flex flex-col items-center justify-center bg-burgundy-700 p-6 text-center text-white [transform:rotateY(240deg)_translateZ(150px)] ${hiddenFace}`}
           aria-hidden="true"
         >
           <p className="font-display text-2xl font-bold">Dashboard</p>

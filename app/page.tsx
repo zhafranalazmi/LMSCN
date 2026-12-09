@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { BookOpen, GraduationCap, Users } from "lucide-react";
 import CylinderGate from "@/components/shared/CylinderGate";
 
@@ -23,16 +22,13 @@ const FEATURES = [
 export default function LandingPage() {
   return (
     <main className="page-reveal flex min-h-[100dvh] flex-col bg-burgundy-700 text-white">
+      {/* Header landing: hanya brand di kiri. Tombol "Masuk" di kanan
+          dihapus (2026-12-09) — satu-satunya tombol Masuk di landing
+          adalah CTA emas "Masuk ke Portal Pembelajaran" di hero. */}
       <header className="flex items-center justify-between px-5 py-5 sm:px-8 sm:py-6">
         <span className="font-display text-lg font-bold text-white">
           SMK Citra Negara
         </span>
-        <Link
-          href="/login"
-          className="inline-flex min-h-11 items-center rounded-full border border-white/60 bg-transparent px-5 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
-        >
-          Masuk
-        </Link>
       </header>
 
       {/* Hero — Cylinder Carousel (efek No. 9) sebagai transisi ke login.

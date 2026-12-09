@@ -511,10 +511,17 @@ textarea:not(:disabled),
    dengan CSS 3D rotateY. Sekali per pindah halaman, tidak berputar terus. */
 /* Perbaikan tumpuk (2026-12-09): panel depan membesar karena perspektif
    3D (translateZ 150px), jadi scene harus overflow:hidden dengan tinggi
-   tetap dan panel inset 10% supaya panel yang membesar tetap muat di
-   dalam kartu. Perspektif diperbesar ke 1200px supaya pembesarannya
-   lebih kecil. user-select:none + touch-action:pan-y supaya drag mouse /
-   swipe touch tidak menyeleksi teks dan scroll vertikal tetap jalan. */
+   tetap. Perspektif diperbesar ke 1200px supaya pembesarannya lebih
+   kecil. user-select:none + touch-action:pan-y supaya drag mouse /
+   swipe touch tidak menyeleksi teks dan scroll vertikal tetap jalan.
+   Revisi landing transparan (2026-12-09): hero TIDAK boleh jadi kotak
+   di tengah — .cylinder-face tanpa border, tanpa shadow, tanpa
+   border-radius. Latar diatur per panel di CylinderGate.tsx:
+   panel Landing transparan (teks langsung di atas latar burgundy
+   hero #7A0C28), panel yang berputar memakai burgundy yang sama
+   dengan hero supaya teks panel di belakangnya tidak tembus saat
+   rotasi — bukan kotak kontras. inset 0 supaya tidak ada lagi
+   area kotak yang lebih kecil dari scene. */
 .cylinder-scene {
   perspective: 1200px;
   overflow: hidden;
@@ -529,9 +536,11 @@ textarea:not(:disabled),
 }
 .cylinder-face {
   position: absolute;
-  inset: 10%;
+  inset: 0;
   backface-visibility: hidden;
-  border-radius: 1rem;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 @media (prefers-reduced-motion: no-preference) {
   .cylinder-spin {
@@ -553,4 +562,112 @@ textarea:not(:disabled),
   .cylinder {
     transform: none !important;
   }
+}
+
+/* ==========================================================================
+   PERBAIKAN MODE GELAP (2026-12-09) — teks yang tidak kelihatan
+   --------------------------------------------------------------------------
+   Masalah yang ditemukan saat audit (semua di dalam .dash, karena aturan
+   mode gelap memang hanya berlaku di area dashboard; landing & login
+   sengaja tetap terang dan teksnya sudah kelihatan di sana):
+   1. Teks burgundy (text-burgundy-700/800/900 + varian /40 /50 /60 /70)
+      tidak punya padanan mode gelap sama sekali, jadi tetap burgundy
+      gelap #4A0716/#7A0C28 di atas kartu gelap #2C1E24 — tidak kelihatan.
+      Sama untuk text-mulberry-700/60 (kelas dasarnya dipetakan, varian
+      /60-nya tidak) dan hover:text-mulberry-900.
+   2. Teks redup text-ink/40 /45 /50 /55 /65 /75 tidak dipetakan
+      (hanya /60 dan /70 yang ada) — label form, isi tabel, dan teks
+      sekunder hilang di mode gelap.
+   3. Input/table dengan bg-cream-100 / bg-cream-200 tidak punya aturan
+      gelap, sementara text-ink di dalamnya berubah jadi terang di mode
+      gelap — teks terang di atas input putih = tidak kelihatan.
+   4. Tint burgundy/mulberry-700/10 di mode gelap nyaris sama dengan
+      kartu gelap, dan teks di dalamnya butuh tint rose yang terang.
+   Blok ini diletakkan PALING AKHIR supaya menang dari aturan lama
+   (spesifisitas .dark .dash + !important, sesuai pola file ini).
+   Warna tetap burgundy #7A0C28 / putih / emas #C9A227; rose terang
+   (#FDF5F6 / #FFAEC0) hanya sebagai teks terang di atas latar gelap.
+   ========================================================================== */
+
+/* 1. Teks burgundy pekat -> putih mawar terang di mode gelap. */
+.dark .dash .text-burgundy-600,
+.dark .dash .text-burgundy-700,
+.dark .dash .text-burgundy-800,
+.dark .dash .text-burgundy-900,
+.dark .dash .text-mulberry-900 {
+  color: #FDF5F6 !important;
+}
+/* Varian opacity (badge, judul kartu, ikon, teks redup burgundy). */
+.dark .dash .text-burgundy-700\/40,
+.dark .dash .text-burgundy-900\/40,
+.dark .dash .text-burgundy-900\/50,
+.dark .dash .text-burgundy-900\/60,
+.dark .dash .text-burgundy-900\/70 {
+  color: rgba(253, 245, 246, 0.72) !important;
+}
+/* Tangkap varian opacity lain yang mungkin ditambah nanti. */
+.dark .dash [class*="text-burgundy-700"],
+.dark .dash [class*="text-burgundy-800"],
+.dark .dash [class*="text-burgundy-900"],
+.dark .dash [class*="text-mulberry-900"] {
+  color: #FDF5F6 !important;
+}
+/* Teks aksen mulberry (rose) + varian opacity-nya. */
+.dark .dash .text-mulberry-700\/60 {
+  color: rgba(255, 174, 192, 0.75) !important;
+}
+.dark .dash [class*="text-mulberry-700/"] {
+  color: rgba(255, 174, 192, 0.75) !important;
+}
+/* Teks burgundy/mulberry saat hover di mode gelap (sebelumnya berubah
+   jadi burgundy gelap di atas latar gelap = hilang saat di-hover). */
+.dark .dash .hover\:text-mulberry-700:hover,
+.dark .dash .hover\:text-mulberry-900:hover,
+.dark .dash .hover\:text-burgundy-700:hover {
+  color: #FFAEC0 !important;
+}
+/* Padanan rose untuk pemetaan lama yang memakai biru baja. */
+.dark .dash .text-\[\#9F1239\]\/60 {
+  color: rgba(255, 174, 192, 0.7) !important;
+}
+
+/* 2. Teks redup (ink) — semua varian opacity yang dipakai di halaman. */
+.dark .dash .text-ink\/40,
+.dark .dash .text-ink\/45,
+.dark .dash .text-ink\/50,
+.dark .dash .text-ink\/55,
+.dark .dash .text-ink\/60,
+.dark .dash .text-ink\/65,
+.dark .dash .text-ink\/70,
+.dark .dash .text-ink\/75 {
+  color: rgba(245, 234, 235, 0.65) !important;
+}
+.dark .dash [class*="text-ink/"] {
+  color: rgba(245, 234, 235, 0.65) !important;
+}
+
+/* 3. Latar cream (input, thead tabel, kartu) -> latar gelap di mode gelap,
+   supaya teks terang di dalamnya (text-ink yang sudah dipetakan) kelihatan.
+   Tanpa ini, input tetap putih sementara teks ketikannya jadi terang. */
+.dark .dash .bg-cream-100,
+.dark .dash input.bg-cream-100,
+.dark .dash select.bg-cream-100,
+.dark .dash textarea.bg-cream-100,
+.dark .dash [class*="bg-cream-100"] {
+  background-color: #2C1E24 !important;
+}
+.dark .dash .bg-cream-200,
+.dark .dash [class*="bg-cream-200"] {
+  background-color: #21191D !important;
+}
+
+/* 4. Tint burgundy/mulberry (badge, ikon, info bar) -> tint rose terang
+   di mode gelap, supaya teks rose di dalamnya tetap terbaca. */
+.dark .dash [class*="bg-burgundy-700/"],
+.dark .dash [class*="bg-mulberry-700/"] {
+  background-color: rgba(240, 201, 196, 0.1) !important;
+}
+.dark .dash .bg-mulberry-100,
+.dark .dash .bg-mulberry-200 {
+  background-color: #3B1E28 !important;
 }
