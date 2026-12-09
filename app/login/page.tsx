@@ -68,12 +68,47 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="page-reveal flex min-h-[100dvh] flex-col items-center justify-center bg-burgundy-800 px-4 py-8">
-      <p className="mb-6 text-center font-display text-sm font-bold tracking-wide text-white/80">
+    <main className="page-reveal relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden bg-burgundy-800 px-4 py-8">
+      {/* Latar belakang form login — motif ombak seperti banner profil
+          (garis putih + satu garis emas) dan lingkaran burgundy lembut
+          di pojok, supaya tidak polos. Hanya dekorasi, form tetap sama. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-burgundy-700" />
+        <div className="absolute -bottom-12 -left-14 h-40 w-40 rounded-full border border-gold-500/50" />
+        <svg
+          className="absolute inset-0 h-full w-full opacity-25"
+          viewBox="0 0 400 520"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M-20 90C80 50 160 130 240 90S380 110 420 80"
+            fill="none"
+            stroke="white"
+            strokeWidth="26"
+            strokeLinecap="round"
+          />
+          <path
+            d="M-10 180C90 140 170 220 250 170S370 190 430 160"
+            fill="none"
+            stroke="#C9A227"
+            strokeWidth="14"
+            strokeLinecap="round"
+          />
+          <path
+            d="M-20 430C80 390 160 470 240 430S380 450 420 420"
+            fill="none"
+            stroke="white"
+            strokeWidth="22"
+            strokeLinecap="round"
+          />
+        </svg>
+      </div>
+
+      <p className="relative z-10 mb-6 text-center font-display text-sm font-bold tracking-wide text-white/80">
         SMK Citra Negara
       </p>
 
-      <div className="cylinder-scene w-full max-w-sm">
+      <div className="cylinder-scene relative z-10 w-full max-w-sm">
         <form
           onSubmit={handleSubmit}
           aria-busy={loading}
@@ -141,7 +176,7 @@ export default function LoginPage() {
         </button>
       </div>
 
-      <p className="mt-6 text-xs text-white/60">
+      <p className="relative z-10 mt-6 text-xs text-white/60">
         &copy; {new Date().getFullYear()} SMK Citra Negara
       </p>
     </main>
