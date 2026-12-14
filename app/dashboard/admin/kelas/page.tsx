@@ -241,8 +241,8 @@ export default function KelasPage() {
       {/* Loading */}
       {loading && (
         <div className="rounded-[24px] border border-mulberry-700/10 bg-white px-6 py-14 text-center shadow-sm">
-          <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-mulberry-700/20 border-t-mulberry-700" />
-          <p className="text-sm font-medium text-ink/50">Memuat data kelas...</p>
+          <div aria-hidden="true" className="mx-auto mb-3 h-8 w-8 animate-spin motion-reduce:animate-none rounded-full border-4 border-mulberry-700/20 border-t-mulberry-700" />
+          <p role="status" className="text-sm font-medium text-ink/50">Memuat data kelas...</p>
         </div>
       )}
 
@@ -357,7 +357,7 @@ export default function KelasPage() {
 
       {/* Modal Edit */}
       {editTarget && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/55 backdrop-blur-sm sm:items-center sm:px-4 sm:py-6">
+        <div role="dialog" aria-modal="true" aria-label="Edit kelas" className="fixed inset-0 z-50 flex items-end justify-center bg-ink/55 backdrop-blur-sm sm:items-center sm:px-4 sm:py-6">
           <div className="w-full max-w-md overflow-hidden rounded-[28px] bg-white shadow-2xl">
             <div className="bg-mulberry-800 px-6 py-5 text-white">
               <p className="text-xs font-bold uppercase tracking-wider text-white/60">Pengaturan Kelas</p>
@@ -438,7 +438,7 @@ export default function KelasPage() {
 
       {/* Modal Siswa */}
       {viewTarget && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/55 backdrop-blur-sm sm:items-center sm:px-4 sm:py-6">
+        <div role="dialog" aria-modal="true" aria-label="Daftar siswa kelas" className="fixed inset-0 z-50 flex items-end justify-center bg-ink/55 backdrop-blur-sm sm:items-center sm:px-4 sm:py-6">
           <div className="sheet-panel flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-b-none rounded-t-[28px] bg-white pb-[env(safe-area-inset-bottom)] shadow-2xl sm:max-h-[85vh] sm:rounded-[28px] sm:pb-0">
             <div className="flex items-start justify-between bg-mulberry-800 px-6 py-5 text-white">
               <div>
@@ -456,8 +456,8 @@ export default function KelasPage() {
             <div className="overflow-y-auto p-6">
               {siswaLoading && (
                 <div className="py-10 text-center">
-                  <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-mulberry-700/20 border-t-mulberry-700" />
-                  <p className="text-sm text-ink/50">Memuat data siswa...</p>
+                  <div aria-hidden="true" className="mx-auto mb-3 h-8 w-8 animate-spin motion-reduce:animate-none rounded-full border-4 border-mulberry-700/20 border-t-mulberry-700" />
+                  <p role="status" className="text-sm text-ink/50">Memuat data siswa...</p>
                 </div>
               )}
 

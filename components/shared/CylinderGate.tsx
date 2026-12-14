@@ -121,10 +121,10 @@ export default function CylinderGate() {
           <span className="mb-3 text-xs font-semibold uppercase tracking-widest text-gold-300">
             Portal Pembelajaran
           </span>
-          <p className="font-display text-2xl font-bold leading-tight sm:text-3xl">
+          <h1 className="text-balance font-display text-[1.7rem] font-extrabold leading-tight tracking-tight sm:text-4xl">
             Satu portal untuk seluruh proses belajar di Citra Negara
-          </p>
-          <p className="mt-3 max-w-xs text-sm text-white/80">
+          </h1>
+          <p className="mt-3 max-w-sm text-pretty text-sm leading-relaxed text-white/85 sm:text-base">
             Materi, tugas, asesmen, dan rekap nilai untuk siswa, guru, serta
             pengelola sekolah dalam satu portal.
           </p>
@@ -132,7 +132,8 @@ export default function CylinderGate() {
             type="button"
             onClick={goToLogin}
             disabled={spinning}
-            className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-gold-500 px-8 py-3.5 text-base font-bold text-[#3B0A1A] shadow-md transition hover:bg-gold-400 disabled:opacity-70 sm:w-auto"
+            tabIndex={spinning ? -1 : 0}
+            className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-gold-500 px-8 py-3.5 text-base font-bold text-[#3B0A1A] shadow-md transition hover:bg-gold-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/70 disabled:cursor-wait disabled:opacity-70 sm:w-auto"
           >
             Masuk ke Portal Pembelajaran
           </button>

@@ -137,8 +137,8 @@ export default function KerjakanAsesmenPage() {
       <LayarPenuh>
         <main className="flex min-h-full items-center justify-center p-4">
           <div className="rounded-[24px] border border-mulberry-700/10 bg-white px-10 py-14 text-center shadow-sm">
-            <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-mulberry-700/20 border-t-mulberry-700" />
-            <p className="text-sm font-medium text-ink/50">Memuat soal...</p>
+            <div aria-hidden="true" className="mx-auto mb-3 h-8 w-8 animate-spin motion-reduce:animate-none rounded-full border-4 border-mulberry-700/20 border-t-mulberry-700" />
+            <p role="status" className="text-sm font-medium text-ink/50">Memuat soal...</p>
           </div>
         </main>
       </LayarPenuh>

@@ -36,13 +36,15 @@
   [aria-disabled="true"] {
     cursor: not-allowed;
   }
+  /* Angkat halus hanya untuk CTA utama; tombol tabel/form tidak bergeser
+     saat di-hover supaya target klik terasa stabil. */
   @media (hover: hover) {
-    :where(button:not(:disabled), [role="button"]:not([aria-disabled="true"])):hover {
+    .btn-gold:not(:disabled):hover {
       transform: translateY(-1px);
     }
   }
   :where(button:not(:disabled), [role="button"]:not([aria-disabled="true"])):active {
-    transform: scale(0.98);
+    transform: scale(0.99);
   }
   .dash aside :focus-visible {
     outline-color: #fff;
@@ -670,4 +672,150 @@ textarea:not(:disabled),
 .dark .dash .bg-mulberry-100,
 .dark .dash .bg-mulberry-200 {
   background-color: #3B1E28 !important;
+}
+
+/* ==========================================================================
+   POLISH UI/UX (2026-12-14) — burgundy + gold dipertahankan.
+   Lapisan terakhir: konsistensi tipografi, target sentuh, kontras teks
+   redup, tabel, dan bayangan halus untuk semua peran dashboard.
+   ========================================================================== */
+
+body {
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: #C9A227;
+  color: #3B0A1A;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+.dash main {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.dash main p {
+  text-wrap: pretty;
+}
+
+/* shadow-xs / shadow-2xs dipakai di banyak halaman, tetapi tidak ada di
+   Tailwind 3 bawaan proyek ini — definisikan supaya kartu benar-benar
+   punya bayangan halus yang konsisten. */
+.shadow-xs {
+  box-shadow: 0 1px 2px rgba(74, 7, 22, 0.06), 0 1px 3px rgba(74, 7, 22, 0.04);
+}
+.shadow-2xs {
+  box-shadow: 0 1px 2px rgba(74, 7, 22, 0.05);
+}
+.dark .dash .shadow-xs,
+.dark .dash .shadow-2xs {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* Target sentuh minimum di dashboard (tombol aksi tabel, filter, modal). */
+.dash button {
+  min-height: 2.5rem;
+}
+.dash main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+.dash main select {
+  min-height: 2.75rem;
+}
+.dash main textarea {
+  min-height: 2.75rem;
+  line-height: 1.55;
+}
+.dash main input[type="checkbox"],
+.dash main input[type="radio"] {
+  height: 1.125rem;
+  width: 1.125rem;
+  accent-color: #7A0C28;
+}
+
+/* Fokus keyboard lebih jelas di area dashboard, terang maupun gelap. */
+.dash :focus-visible {
+  outline-width: 3px;
+  outline-offset: 2px;
+}
+
+/* Kontras teks redup dinaikkan ke kisaran yang terbaca untuk teks kecil.
+   Selector class persis (bukan wildcard) supaya varian hover: tidak ikut. */
+.dash .text-ink\/40,
+.dash .text-ink\/45,
+.dash .text-ink\/50,
+.dash .text-ink\/55,
+.dash .text-ink\/60 {
+  color: rgba(74, 7, 22, 0.68) !important;
+}
+.dash .text-burgundy-900\/50,
+.dash .text-burgundy-900\/60 {
+  color: rgba(74, 7, 22, 0.72) !important;
+}
+.dark .dash .text-ink\/40,
+.dark .dash .text-ink\/45,
+.dark .dash .text-ink\/50,
+.dark .dash .text-ink\/55,
+.dark .dash .text-ink\/60,
+.dark .dash .text-burgundy-900\/50,
+.dark .dash .text-burgundy-900\/60 {
+  color: rgba(245, 234, 235, 0.72) !important;
+}
+
+/* Tabel: header terbaca, baris mudah diikuti mata, scroll samping aman. */
+.dash .overflow-x-auto {
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(122, 12, 40, 0.35) transparent;
+}
+.dash table th {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.dash table td {
+  vertical-align: middle;
+  line-height: 1.45;
+}
+.dash table tbody tr {
+  transition: background-color 120ms ease;
+}
+.dash table tbody tr:hover {
+  background-color: rgba(122, 12, 40, 0.035);
+}
+.dark .dash table tbody tr:hover {
+  background-color: rgba(240, 201, 196, 0.06);
+}
+
+/* Scrollbar tipis burgundy untuk nav dan area scroll dashboard. */
+.dash ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.dash ::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background-color: rgba(122, 12, 40, 0.3);
+}
+.dark .dash ::-webkit-scrollbar-thumb {
+  background-color: rgba(240, 201, 196, 0.3);
+}
+.dash ::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+/* CTA emas: keadaan disabled dan fokus yang konsisten di semua halaman. */
+.btn-gold:focus-visible {
+  outline: 3px solid rgba(201, 162, 39, 0.55);
+  outline-offset: 2px;
+}
+.btn-gold:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
 }

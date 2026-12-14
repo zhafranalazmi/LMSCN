@@ -127,12 +127,12 @@ export default function DataExportPanel({ roleLabel }: { roleLabel: string }) {
             type="button"
             onClick={download}
             disabled={loading || downloading || (filter !== "semua" && !nilai)}
-            className="inline-flex items-center gap-2 rounded-xl bg-gold-500 px-5 py-3 text-sm font-bold text-[#3B0A1A] transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gold-500 px-5 py-3 text-sm font-bold text-[#3B0A1A] transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Download size={17} aria-hidden="true" />
             {downloading ? "Menyiapkan file..." : "Unduh Excel"}
           </button>
-          {loading && <span className="text-sm text-ink/60">Memuat pilihan data...</span>}
+          {loading && <span role="status" className="text-sm text-ink/60">Memuat pilihan data...</span>}
           {error && <p role="alert" className="text-sm font-medium text-red-700">{error}</p>}
         </div>
       </section>

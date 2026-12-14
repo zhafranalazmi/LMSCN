@@ -224,10 +224,10 @@ export default function AkunPage() {
               </label>
               <input
                 required
-                type="text"
+                type="password" autoComplete="new-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="password123"
+                placeholder="Buat password awal"
                 className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
               />
             </div>
@@ -324,7 +324,7 @@ export default function AkunPage() {
 
       {/* Modal Edit */}
       {editTarget && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/55 backdrop-blur-sm sm:items-center sm:px-4 sm:py-6">
+        <div role="dialog" aria-modal="true" aria-label="Edit akun" className="fixed inset-0 z-50 flex items-end justify-center bg-ink/55 backdrop-blur-sm sm:items-center sm:px-4 sm:py-6">
           <div className="sheet-panel max-h-[92dvh] w-full max-w-sm overflow-y-auto rounded-b-none rounded-t-[28px] bg-white pb-[env(safe-area-inset-bottom)] shadow-2xl sm:max-h-[85vh] sm:rounded-[28px] sm:pb-0">
             <div className="bg-mulberry-800 px-6 py-5 text-white">
               <p className="text-xs font-bold uppercase tracking-wider text-white/60">Data Akun</p>
@@ -362,7 +362,7 @@ export default function AkunPage() {
                   Password Baru (opsional)
                 </label>
                 <input
-                  type="text"
+                  type="password" autoComplete="new-password"
                   value={editPassword}
                   onChange={(e) => setEditPassword(e.target.value)}
                   placeholder="Kosongkan kalau gak diubah"

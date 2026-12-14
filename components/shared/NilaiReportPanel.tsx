@@ -146,7 +146,7 @@ export default function NilaiReportPanel({ roleLabel }: { roleLabel: string }) {
             type="button"
             onClick={loadRows}
             disabled={!filterValid || loadingRows || loadingOptions}
-            className="rounded-xl bg-gold-500 px-5 py-3 text-sm font-bold text-[#3B0A1A] transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-gold-500 px-5 py-3 text-sm font-bold text-[#3B0A1A] transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loadingRows ? "Memuat..." : "Muat Rekap"}
           </button>
@@ -154,13 +154,13 @@ export default function NilaiReportPanel({ roleLabel }: { roleLabel: string }) {
             <button
               type="button"
               onClick={downloadRows}
-              className="inline-flex items-center gap-2 rounded-xl border border-mulberry-700/20 px-5 py-3 text-sm font-bold text-mulberry-700 transition hover:bg-mulberry-700/5"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-mulberry-700/20 px-5 py-3 text-sm font-bold text-mulberry-700 transition hover:bg-mulberry-700/5"
             >
               <Download size={17} aria-hidden="true" />
               Unduh Excel
             </button>
           )}
-          {loadingOptions && <span className="text-sm text-ink/60">Memuat pilihan data...</span>}
+          {loadingOptions && <span role="status" className="text-sm text-ink/60">Memuat pilihan data...</span>}
           {error && <p role="alert" className="text-sm font-medium text-red-700">{error}</p>}
         </div>
       </section>
@@ -172,7 +172,7 @@ export default function NilaiReportPanel({ roleLabel }: { roleLabel: string }) {
             <span className="rounded-full bg-mulberry-700 px-3 py-1.5 text-xs font-bold text-white">{rows.length} Data</span>
           </div>
           {loadingRows ? (
-            <p className="px-6 py-10 text-center text-sm text-ink/60">Memuat nilai...</p>
+            <p role="status" className="px-6 py-10 text-center text-sm text-ink/60">Memuat nilai...</p>
           ) : rows.length === 0 ? (
             <p className="px-6 py-10 text-center text-sm text-ink/60">Belum ada nilai untuk pilihan ini.</p>
           ) : (

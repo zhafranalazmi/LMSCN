@@ -33,7 +33,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
       type="button"
       role="switch"
       aria-checked={dark}
-      aria-label="Tema tampilan"
+      aria-label="Tema gelap"
       onClick={toggle}
       className={`relative inline-flex h-11 w-14 shrink-0 items-center rounded-full border border-mulberry-300/60 bg-mulberry-100/70 p-1 transition-colors hover:bg-mulberry-100 active:bg-mulberry-100 motion-reduce:transition-none dark:border-white/15 dark:bg-white/10 dark:hover:bg-white/15 dark:active:bg-white/20 ${className}`}
     >

@@ -47,8 +47,8 @@ export default function AsesmenSiswaPage() {
         <div className="p-5 sm:p-6">
           {loading && (
             <div className="py-10 text-center">
-              <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-mulberry-700/20 border-t-mulberry-700" />
-              <p className="text-sm text-ink/50">Memuat asesmen...</p>
+              <div aria-hidden="true" className="mx-auto mb-3 h-8 w-8 animate-spin motion-reduce:animate-none rounded-full border-4 border-mulberry-700/20 border-t-mulberry-700" />
+              <p role="status" className="text-sm text-ink/50">Memuat asesmen...</p>
             </div>
           )}
 

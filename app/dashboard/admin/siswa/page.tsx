@@ -386,10 +386,10 @@ function SiswaAdminContent() {
             </label>
             <input
               required
-              type="text"
+              type="password" autoComplete="new-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="password123"
+              placeholder="Buat password awal"
               className="rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
             />
           </div>
@@ -463,8 +463,8 @@ function SiswaAdminContent() {
       {/* Loading / Empty */}
       {loading && (
         <div className="rounded-[24px] border border-mulberry-700/10 bg-white px-6 py-14 text-center shadow-sm">
-          <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-4 border-mulberry-700/20 border-t-mulberry-700" />
-          <p className="text-sm font-medium text-ink/50">Memuat data...</p>
+          <div aria-hidden="true" className="mx-auto mb-3 h-8 w-8 animate-spin motion-reduce:animate-none rounded-full border-4 border-mulberry-700/20 border-t-mulberry-700" />
+          <p role="status" className="text-sm font-medium text-ink/50">Memuat data...</p>
         </div>
       )}
 
@@ -583,7 +583,7 @@ function SiswaAdminContent() {
 
       {/* Modal Edit */}
       {editTarget && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/55 backdrop-blur-sm sm:items-center sm:px-4 sm:py-6">
+        <div role="dialog" aria-modal="true" aria-label="Edit siswa" className="fixed inset-0 z-50 flex items-end justify-center bg-ink/55 backdrop-blur-sm sm:items-center sm:px-4 sm:py-6">
           <div className="sheet-panel flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-b-none rounded-t-[28px] bg-white pb-[env(safe-area-inset-bottom)] shadow-2xl sm:max-h-[85vh] sm:rounded-[28px] sm:pb-0">
             <div className="bg-mulberry-800 px-6 py-5 text-white">
               <p className="text-xs font-bold uppercase tracking-wider text-white/60">Data Siswa</p>
@@ -621,7 +621,7 @@ function SiswaAdminContent() {
                   Password Baru (opsional)
                 </label>
                 <input
-                  type="text"
+                  type="password" autoComplete="new-password"
                   value={editPassword}
                   onChange={(e) => setEditPassword(e.target.value)}
                   placeholder="Kosongkan kalau gak diubah"

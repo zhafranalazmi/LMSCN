@@ -117,7 +117,7 @@ export default function MobileNav({
               <p className="truncate text-xs font-bold text-[#1C1917] dark:text-[#FDF5F6]">
                 SMK Citra Negara
               </p>
-              <p className="truncate text-[10px] text-[#796E72] dark:text-[#C5B6B9]">
+              <p className="truncate text-[11px] font-medium text-[#796E72] dark:text-[#C5B6B9]">
                 Portal {roleLabel}
               </p>
             </div>
@@ -132,7 +132,7 @@ export default function MobileNav({
               aria-label="Buka menu lengkap"
               aria-haspopup="dialog"
               aria-expanded={open}
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-mulberry-100 dark:bg-[#3B1E28] text-mulberry-800 dark:text-[#FFAEC0] transition hover:bg-mulberry-200"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-mulberry-100 dark:bg-[#3B1E28] text-mulberry-800 dark:text-[#FFAEC0] transition hover:bg-mulberry-200"
             >
               <Menu size={16} aria-hidden="true" />
             </button>
@@ -178,7 +178,7 @@ export default function MobileNav({
                     </div>
 
                     {/* Label Aktif (Tebal & Mulberry, baseline sejajar rata) */}
-                    <span className="text-[10px] font-bold text-mulberry-800 dark:text-[#FFAEC0] tracking-tight truncate max-w-[60px] leading-tight">
+                    <span className="text-[11px] font-bold text-mulberry-800 dark:text-[#FFAEC0] tracking-tight truncate max-w-[68px] leading-tight">
                       {displayLabel}
                     </span>
                   </>
@@ -190,7 +190,7 @@ export default function MobileNav({
                     </div>
 
                     {/* Label Tab Tidak Aktif (Baseline sejajar rata dengan tab aktif) */}
-                    <span className="text-[10px] font-medium text-[#57534E] dark:text-[#D4C4C8] tracking-tight truncate max-w-[60px] leading-tight">
+                    <span className="text-[11px] font-semibold text-[#57534E] dark:text-[#D4C4C8] tracking-tight truncate max-w-[68px] leading-tight">
                       {displayLabel}
                     </span>
                   </>
@@ -258,7 +258,7 @@ export default function MobileNav({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Tutup menu"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 dark:bg-[#2C1E24] text-white dark:text-[#F5EAEB] transition hover:bg-white/20"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 dark:bg-[#2C1E24] text-white dark:text-[#F5EAEB] transition hover:bg-white/20"
               >
                 <X size={18} aria-hidden="true" />
               </button>
@@ -278,7 +278,7 @@ export default function MobileNav({
 
             <PortalSwitcher compact />
 
-            <nav className="mt-2 flex-1 space-y-1 overflow-y-auto px-3">
+            <nav aria-label="Navigasi lengkap" className="mt-2 flex-1 space-y-1 overflow-y-auto px-3">
               {menu.map((item) => {
                 const Icon = item.icon;
                 const active = isActive(item.href);
@@ -287,7 +287,7 @@ export default function MobileNav({
                     key={item.href}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold transition ${
+                    className={`flex min-h-12 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
                       active
                         ? "border border-gold-400/40 dark:border-[#5C2B3C] bg-white/10 dark:bg-[#2C1E24] text-white dark:text-[#FFAEC0] shadow-xs"
                         : "text-white/70 dark:text-[#C5B6B9] active:bg-white/10 dark:active:bg-[#3B1E28]"
@@ -314,14 +314,14 @@ export default function MobileNav({
               <button
                 type="button"
                 onClick={() => signOut({ callbackUrl: LOGOUT_HREF })}
-                className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold text-white/70 dark:text-[#C5B6B9] transition hover:bg-white/10 dark:hover:bg-[#3B1E28] hover:text-white dark:hover:text-[#FFAEC0]"
+                className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-white/80 dark:text-[#C5B6B9] transition hover:bg-white/10 dark:hover:bg-[#3B1E28] hover:text-white dark:hover:text-[#FFAEC0]"
               >
                 <LogOut size={18} aria-hidden="true" />
                 Keluar
               </button>
             </div>
 
-            <div className="border-t border-white/10 dark:border-[#38272E] px-5 py-3 text-[11px] text-white/40 dark:text-[#8C7C81]">
+            <div className="border-t border-white/10 dark:border-[#38272E] px-5 py-3 text-[11px] font-medium text-white/60 dark:text-[#C5B6B9]">
               SMK Citra Negara · 2026
             </div>
           </aside>

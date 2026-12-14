@@ -87,7 +87,7 @@ function AssignmentSelector({
         type="text"
         value={search}
         onChange={(event) => onSearchChange(event.target.value)}
-        placeholder="Cari mata pelajaran..."
+        aria-label="Cari mata pelajaran" inputMode="search" placeholder="Cari mata pelajaran..."
         className="mb-2 w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-2.5 text-sm outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
       />
       <div className="max-h-36 space-y-2 overflow-y-auto rounded-xl border border-mulberry-700/10 bg-cream-100 p-3">
@@ -132,7 +132,7 @@ function AssignmentSelector({
               type="text"
               value={kelasSearch}
               onChange={(event) => setKelasSearch(event.target.value)}
-              placeholder="Cari kelas..."
+              aria-label="Cari kelas" inputMode="search" placeholder="Cari kelas..."
               className="mb-2 w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-2.5 text-sm outline-none focus:border-mulberry-700"
             />
             <div className="max-h-44 overflow-y-auto rounded-xl border border-mulberry-700/10 bg-cream-100 p-3">
@@ -438,10 +438,10 @@ export default function GuruPage() {
               </label>
               <input
                 required
-                type="text"
+                type="password" autoComplete="new-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="password123"
+                placeholder="Buat password awal"
                 className="rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
               />
             </div>
@@ -569,7 +569,7 @@ export default function GuruPage() {
 
       {/* Modal Edit Guru */}
       {editTarget && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/55 backdrop-blur-sm sm:items-center sm:px-4 sm:py-6">
+        <div role="dialog" aria-modal="true" aria-label="Edit guru" className="fixed inset-0 z-50 flex items-end justify-center bg-ink/55 backdrop-blur-sm sm:items-center sm:px-4 sm:py-6">
           <div className="sheet-panel flex max-h-[92dvh] w-full max-w-lg flex-col overflow-hidden rounded-b-none rounded-t-[28px] bg-white pb-[env(safe-area-inset-bottom)] shadow-2xl sm:max-h-[85vh] sm:rounded-[28px] sm:pb-0">
             <div className="bg-mulberry-800 px-6 py-5 text-white">
               <p className="text-xs font-bold uppercase tracking-wider text-white/60">Data Guru</p>
@@ -607,7 +607,7 @@ export default function GuruPage() {
                   Password Baru (opsional)
                 </label>
                 <input
-                  type="text"
+                  type="password" autoComplete="new-password"
                   value={editPassword}
                   onChange={(e) => setEditPassword(e.target.value)}
                   placeholder="Kosongkan kalau gak diubah"

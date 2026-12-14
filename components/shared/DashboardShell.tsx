@@ -33,6 +33,12 @@ export default function DashboardShell({
 
   return (
     <div className="dash min-h-screen bg-white dark:bg-[#1A1417] text-burgundy-900 dark:text-[#F5EAEB] transition-colors duration-150">
+      <a
+        href="#konten-utama"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-gold-500 focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-[#3B0A1A] focus:shadow-lg"
+      >
+        Lewati ke konten utama
+      </a>
       {/* Desktop Sidebar: burgundy pekat (#7A0C28 family). Mobile: bottom nav + hamburger (MobileNav). */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-burgundy-900 bg-burgundy-800 dark:bg-[#21191D] md:flex transition-colors duration-150">
         <div className="flex items-center gap-3 border-b border-white/10 dark:border-[#38272E] px-5 py-5">
@@ -46,7 +52,7 @@ export default function DashboardShell({
         </div>
 
         <div className="px-5 pb-1 pt-4">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 dark:border-[#5C2B3C] bg-white/10 dark:bg-[#3B1E28] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cream-100 dark:text-[#FFAEC0]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 dark:border-[#5C2B3C] bg-white/10 dark:bg-[#3B1E28] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-cream-100 dark:text-[#FFAEC0]">
             <span className="h-1.5 w-1.5 rounded-full bg-gold-400 dark:bg-rose-400" />
             {displayRole}
           </span>
@@ -64,7 +70,7 @@ export default function DashboardShell({
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`group relative flex items-center gap-3 rounded-xl px-2.5 py-2 text-xs font-semibold transition-all duration-200 ${
+                className={`group relative flex min-h-11 items-center gap-3 rounded-xl px-2.5 py-2 text-sm font-semibold transition-colors duration-200 ${
                   active
                     ? "border border-white/10 dark:border-[#5C2B3C] bg-white/10 dark:bg-[#2C1E24] text-white dark:text-[#FDF5F6] shadow-xs translate-x-1"
                     : "text-white/70 dark:text-[#C5B6B9] hover:bg-white/10 dark:hover:bg-[#2C1E24]/60 hover:text-white dark:hover:text-[#FFF0F3]"
@@ -106,28 +112,29 @@ export default function DashboardShell({
           <button
             type="button"
             onClick={() => signOut({ callbackUrl: "/login" })}
-            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-xs font-semibold text-white/70 dark:text-[#C5B6B9] transition hover:bg-white/10 dark:hover:bg-[#3B1E28] hover:text-white dark:hover:text-[#FFAEC0]"
+            className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-white/80 dark:text-[#C5B6B9] transition hover:bg-white/10 dark:hover:bg-[#3B1E28] hover:text-white dark:hover:text-[#FFAEC0]"
           >
             <LogOut size={17} aria-hidden="true" />
             Keluar
           </button>
         </div>
-        <div className="border-t border-white/10 dark:border-[#38272E] px-5 py-3 text-[11px] text-white/40 dark:text-[#8C7C81]">
+        <div className="border-t border-white/10 dark:border-[#38272E] px-5 py-3 text-[11px] font-medium text-white/60 dark:text-[#C5B6B9]">
           SMK Citra Negara · 2026
         </div>
       </aside>
 
       {/* Top Header */}
       <header className="fixed left-64 right-0 top-0 z-30 hidden h-16 items-center justify-between border-b border-burgundy-700/10 dark:border-[#38272E] bg-white dark:bg-[#21191D] px-6 md:flex transition-colors duration-150">
-        <div className="text-xs font-medium text-[#796E72] dark:text-[#C5B6B9]">
+        <div className="text-sm font-medium text-[#796E72] dark:text-[#C5B6B9]">
           Tahun Ajaran 2026/2027 • <span className="font-semibold text-[#1C1917] dark:text-[#FDF5F6]">Semester Ganjil</span>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-xs font-bold text-mulberry-900 dark:text-[#FDF5F6]">Portal {displayRole}</span>
+          <span className="text-sm font-bold text-mulberry-900 dark:text-[#FDF5F6]">Portal {displayRole}</span>
           <ThemeToggle />
           <div
-            aria-label={`Akun ${displayRole}`}
-            className="flex h-9 w-9 items-center justify-center rounded-lg bg-mulberry-700 text-xs font-bold font-mono text-white shadow-xs"
+            aria-hidden="true"
+            title={`Akun ${displayRole}`}
+            className="flex h-10 w-10 items-center justify-center rounded-lg bg-mulberry-700 text-xs font-bold font-mono text-white shadow-xs"
           >
             {displayInitials}
           </div>
@@ -139,7 +146,7 @@ export default function DashboardShell({
 
       {/* Content wrapper with safe bottom padding for Mobile Navigation Bar.
           PageTransition: clip-path reveal (0.4 detik) di setiap ganti halaman. */}
-      <div className="px-3 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-3 md:ml-64 md:px-6 md:pb-8 md:pt-20">
+      <div id="konten-utama" tabIndex={-1} className="mx-auto w-full max-w-[1440px] px-3 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-3 outline-none sm:px-4 md:ml-64 md:w-auto md:px-6 md:pb-8 md:pt-20 lg:px-8">
         <PageTransition>{children}</PageTransition>
       </div>
     </div>

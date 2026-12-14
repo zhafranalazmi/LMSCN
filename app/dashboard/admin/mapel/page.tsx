@@ -129,7 +129,7 @@ export default function MapelPage() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Cari mapel..."
+              aria-label="Cari mapel" inputMode="search" placeholder="Cari mapel..."
               className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-2 text-sm outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10 sm:w-56"
             />
             <span className="w-fit shrink-0 rounded-full bg-mulberry-700 px-3 py-1.5 text-xs font-bold text-white">
