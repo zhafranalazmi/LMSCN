@@ -491,6 +491,15 @@ textarea:not(:disabled),
   0% { transform: rotateY(0deg); }
   100% { transform: rotateY(120deg); }
 }
+/* Label tombol Masuk memudar saat tombolnya membesar memenuhi layar
+   (transisi landing -> login, lihat CylinderGate.tsx). */
+@keyframes gate-label-fade {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.gate-label-fade {
+  animation: gate-label-fade 0.25s ease-out both;
+}
 @layer components {
   .page-reveal {
     animation: clip-reveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;

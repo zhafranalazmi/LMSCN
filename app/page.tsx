@@ -42,9 +42,8 @@ export default function LandingPage() {
         </span>
       </header>
 
-      {/* Hero — Cylinder Carousel (efek No. 9) sebagai transisi ke login.
-          Mobile: 1 kolom, silinder di tengah, bisa di-swipe ke kiri.
-          Desktop: silinder di tengah dengan panel lebih lebar. */}
+      {/* Hero — tombol Masuk membesar memenuhi layar dan berubah warna
+          ke burgundy gelap halaman login saat diklik (CylinderGate). */}
       <section className="flex flex-1 flex-col items-center justify-center px-4 py-10 sm:px-6">
         <CylinderGate />
       </section>

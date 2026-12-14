@@ -4,169 +4,158 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 /*
- * CylinderGate — Cylinder Carousel (efek No. 9 dari reel @charles.unemployed)
- * untuk transisi Landing -> Login.
+ * Gerbang landing -> login.
  *
- * 3 panel (Landing / Login / Dashboard) diputar seperti silinder dengan
- * CSS 3D rotateY, 0.6 detik, sekali per pindah halaman — tanpa library
- * baru, tanpa Three.js, tanpa gambar berat.
+ * Animasi lama (silinder berputar) diganti atas permintaan user:
+ * saat tombol "Masuk" diklik, tombol emas itu sendiri yang membesar
+ * sampai memenuhi layar sambil berubah warna dari emas (#C9A227)
+ * menjadi burgundy gelap (#5E091F) — warna latar halaman login —
+ * sehingga perpindahan halaman terasa menyatu. Teks tombol memudar
+ * di awal animasi, konten hero ikut memudar dan sedikit mengecil.
  *
- * Perbaikan tumpuk (2026-12-09): panel depan membesar ~1.2x karena
- * perspektif 3D (translateZ 150px) sehingga bocor ke bawah kartu dan
- * menutupi subteks di bawahnya. Yang diperbaiki:
- * - Hanya panel aktif yang terlihat: panel tidak aktif
- *   visibility:hidden + opacity:0 + pointer-events:none. Panel Dashboard
- *   tidak pernah ditampilkan di landing (itu yang bocor).
- * - Scene overflow:hidden dengan tinggi tetap (lihat globals.css).
- * - Drag mouse + swipe touch dalam satu handler pointer events
- *   (ambang -50px ke kiri); teks tidak terseleksi saat drag.
- *
- * Revisi landing transparan (2026-12-09): hero TIDAK boleh jadi kotak
- * di tengah. Semua panel transparan / sewarna latar hero (#7A0C28),
- * tanpa border, tanpa shadow, tanpa border-radius — teks duduk
- * langsung di atas latar burgundy hero. Panel Login saat berputar
- * memakai latar burgundy yang sama dengan hero supaya menyatu,
- * bukan kotak putih.
- *
- * Mobile: swipe ke kiri (touch / pointer). Desktop: drag mouse ke kiri
- * atau klik tombol emas. prefers-reduced-motion: langsung pindah
- * tanpa putaran.
+ * prefers-reduced-motion: langsung pindah tanpa animasi.
  */
+
+type OverlayRect = {
+  top: number;
+  left: number;
+  width: number;
+  height: number;
+};
+
+const DURATION_MS = 720;
+
 export default function CylinderGate() {
   const router = useRouter();
-  const [spinning, setSpinning] = useState(false);
-  const [dragging, setDragging] = useState(false);
-  const spinningRef = useRef(false);
-  const pointerStartX = useRef<number | null>(null);
-  const pointerId = useRef<number | null>(null);
+  const [expanding, setExpanding] = useState(false);
+  const [overlay, setOverlay] = useState<OverlayRect | null>(null);
+  const expandingRef = useRef(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const timeoutRef = useRef<number | null>(null);
+
+  // Siapkan halaman login sejak awal supaya perpindahannya mulus.
+  useEffect(() => {
+    router.prefetch("/login");
+    return () => {
+      if (timeoutRef.current !== null) {
+        window.clearTimeout(timeoutRef.current);
+      }
+    };
+  }, [router]);
+
+  // Jalankan animasi membesar begitu overlay terpasang di posisi tombol.
+  useEffect(() => {
+    if (!overlay || !overlayRef.current) return;
+    const el = overlayRef.current;
+    const animation = el.animate(
+      [
+        {
+          top: `${overlay.top}px`,
+          left: `${overlay.left}px`,
+          width: `${overlay.width}px`,
+          height: `${overlay.height}px`,
+          borderRadius: "999px",
+          backgroundColor: "#C9A227",
+        },
+        {
+          offset: 0.55,
+          borderRadius: "48px",
+          backgroundColor: "#8F1030",
+        },
+        {
+          top: "0px",
+          left: "0px",
+          width: "100vw",
+          height: "100dvh",
+          borderRadius: "0px",
+          backgroundColor: "#5E091F",
+        },
+      ],
+      {
+        duration: DURATION_MS,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        fill: "forwards",
+      },
+    );
+    return () => animation.cancel();
+  }, [overlay]);
 
   function goToLogin() {
-    if (spinningRef.current) return;
+    if (expandingRef.current) return;
     const reduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
+    if (reduced || !buttonRef.current) {
       router.push("/login");
       return;
     }
-    spinningRef.current = true;
-    setSpinning(true);
-    window.setTimeout(() => router.push("/login"), 600);
+    expandingRef.current = true;
+    const rect = buttonRef.current.getBoundingClientRect();
+    setOverlay({
+      top: rect.top,
+      left: rect.left,
+      width: rect.width,
+      height: rect.height,
+    });
+    setExpanding(true);
+    timeoutRef.current = window.setTimeout(
+      () => router.push("/login"),
+      DURATION_MS,
+    );
   }
-  const goToLoginRef = useRef(goToLogin);
-  goToLoginRef.current = goToLogin;
-
-  function resetPointer() {
-    pointerStartX.current = null;
-    pointerId.current = null;
-    setDragging(false);
-  }
-
-  // Pointer events: mouse drag + touch swipe dalam satu handler.
-  // pointerdown dicatat di scene; pointerup didengar di window supaya
-  // drag yang dilepas di luar kartu tetap selesai (tidak nyangkut).
-  function onPointerDown(e: React.PointerEvent) {
-    if (spinningRef.current || pointerId.current !== null) return;
-    pointerId.current = e.pointerId;
-    pointerStartX.current = e.clientX;
-    setDragging(true);
-  }
-
-  useEffect(() => {
-    function onWindowPointerUp(e: PointerEvent) {
-      if (pointerId.current !== e.pointerId || pointerStartX.current === null)
-        return;
-      const delta = e.clientX - pointerStartX.current;
-      resetPointer();
-      // Drag / swipe ke kiri = masuk ke login.
-      if (delta < -50) goToLoginRef.current();
-    }
-    function onWindowPointerCancel(e: PointerEvent) {
-      if (pointerId.current !== e.pointerId) return;
-      resetPointer();
-    }
-    window.addEventListener("pointerup", onWindowPointerUp);
-    window.addEventListener("pointercancel", onWindowPointerCancel);
-    return () => {
-      window.removeEventListener("pointerup", onWindowPointerUp);
-      window.removeEventListener("pointercancel", onWindowPointerCancel);
-    };
-  }, []);
-
-  // Panel yang terlihat: saat diam hanya Landing. Saat berputar, panel
-  // Login ikut terlihat karena sedang berputar masuk. Panel Dashboard
-  // selalu tersembunyi — tidak pernah dipakai di landing.
-  const hiddenFace = "invisible opacity-0 pointer-events-none";
-  const visibleFace = "visible opacity-100";
 
   return (
-    <div
-      className={`cylinder-scene w-full max-w-md select-none ${
-        dragging ? "cursor-grabbing" : "cursor-grab"
-      }`}
-      onPointerDown={onPointerDown}
-    >
+    <>
       <div
-        className={`cylinder mx-auto h-[440px] w-full max-w-sm sm:h-[400px] sm:max-w-md ${
-          spinning ? "cylinder-spin" : ""
+        className={`flex min-h-[440px] w-full max-w-md flex-col items-center justify-center p-6 text-center text-white transition duration-500 ease-out motion-reduce:transition-none sm:min-h-[400px] ${
+          expanding ? "scale-[0.98] opacity-0" : "scale-100 opacity-100"
         }`}
-        aria-live="polite"
+        aria-hidden={expanding}
       >
-        {/* Panel 1 — Landing (aktif): transparan, tanpa kotak — teks
-            langsung di atas latar burgundy hero. */}
-        <div
-          className={`cylinder-face flex flex-col items-center justify-center bg-transparent p-6 text-center text-white [transform:rotateY(0deg)_translateZ(150px)] ${visibleFace}`}
-          aria-hidden={spinning}
+        <span className="mb-3 text-xs font-semibold uppercase tracking-widest text-gold-300">
+          Portal Pembelajaran
+        </span>
+        <h1 className="text-balance font-display text-[1.7rem] font-extrabold leading-tight tracking-tight sm:text-4xl">
+          Satu portal untuk seluruh proses belajar di Citra Negara
+        </h1>
+        <p className="mt-3 max-w-sm text-pretty text-sm leading-relaxed text-white/85 sm:text-base">
+          Materi, tugas, asesmen, dan rekap nilai untuk siswa, guru, serta
+          pengelola sekolah dalam satu portal.
+        </p>
+        <button
+          ref={buttonRef}
+          type="button"
+          onClick={goToLogin}
+          onMouseEnter={() => router.prefetch("/login")}
+          onFocus={() => router.prefetch("/login")}
+          disabled={expanding}
+          tabIndex={expanding ? -1 : 0}
+          aria-busy={expanding}
+          className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-gold-500 px-8 py-3.5 text-base font-bold text-[#3B0A1A] shadow-md transition hover:bg-gold-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/70 disabled:cursor-wait sm:w-auto"
         >
-          <span className="mb-3 text-xs font-semibold uppercase tracking-widest text-gold-300">
-            Portal Pembelajaran
-          </span>
-          <h1 className="text-balance font-display text-[1.7rem] font-extrabold leading-tight tracking-tight sm:text-4xl">
-            Satu portal untuk seluruh proses belajar di Citra Negara
-          </h1>
-          <p className="mt-3 max-w-sm text-pretty text-sm leading-relaxed text-white/85 sm:text-base">
-            Materi, tugas, asesmen, dan rekap nilai untuk siswa, guru, serta
-            pengelola sekolah dalam satu portal.
-          </p>
-          <button
-            type="button"
-            onClick={goToLogin}
-            disabled={spinning}
-            tabIndex={spinning ? -1 : 0}
-            className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-gold-500 px-8 py-3.5 text-base font-bold text-[#3B0A1A] shadow-md transition hover:bg-gold-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/70 disabled:cursor-wait disabled:opacity-70 sm:w-auto"
-          >
-            Masuk ke Portal Pembelajaran
-          </button>
-        </div>
-
-        {/* Panel 2 — Login (pratinjau, putar 120°; hanya terlihat saat berputar masuk).
-            Latarnya burgundy yang sama dengan hero supaya menyatu, bukan kotak putih. */}
-        <div
-          className={`cylinder-face flex flex-col items-center justify-center bg-burgundy-700 p-6 text-center text-white [transform:rotateY(120deg)_translateZ(150px)] ${
-            spinning ? visibleFace : hiddenFace
-          }`}
-          aria-hidden={!spinning}
-        >
-          <p className="font-display text-2xl font-bold">Masuk</p>
-          <p className="mt-2 text-sm text-white/80">
-            Portal Pembelajaran · SMK Citra Negara
-          </p>
-          <span className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-gold-500 px-8 py-3.5 text-base font-bold text-[#3B0A1A]">
-            Masuk
-          </span>
-        </div>
-
-        {/* Panel 3 — Dashboard (selalu tersembunyi; sebelumnya bocor ke bawah kartu) */}
-        <div
-          className={`cylinder-face flex flex-col items-center justify-center bg-burgundy-700 p-6 text-center text-white [transform:rotateY(240deg)_translateZ(150px)] ${hiddenFace}`}
-          aria-hidden="true"
-        >
-          <p className="font-display text-2xl font-bold">Dashboard</p>
-          <p className="mt-2 text-sm font-semibold">
-            Materi • Tugas • Asesmen • Nilai
-          </p>
-        </div>
+          Masuk ke Portal Pembelajaran
+        </button>
       </div>
-    </div>
+
+      {overlay && (
+        <div
+          ref={overlayRef}
+          aria-hidden="true"
+          className="pointer-events-none fixed z-50 flex items-center justify-center overflow-hidden bg-gold-500"
+          style={{
+            top: overlay.top,
+            left: overlay.left,
+            width: overlay.width,
+            height: overlay.height,
+            borderRadius: 999,
+          }}
+        >
+          <span className="gate-label-fade whitespace-nowrap text-base font-bold text-[#3B0A1A]">
+            Masuk ke Portal Pembelajaran
+          </span>
+        </div>
+      )}
+    </>
   );
 }
