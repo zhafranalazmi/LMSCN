@@ -76,8 +76,8 @@ export default function LandingPage() {
       <section className="relative flex flex-1 flex-col items-center justify-center overflow-hidden px-4 py-10 sm:px-6">
         {/* Dekorasi latar hero: gradasi, titik-titik, dan cincin emas */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -left-32 -top-32 h-80 w-80 rounded-full bg-gold-500/25 blur-3xl" />
-          <div className="absolute -bottom-40 -right-24 h-96 w-96 rounded-full bg-rose-400/20 blur-3xl" />
+          <div className="orb-drift absolute -left-32 -top-32 h-80 w-80 rounded-full bg-gold-500/25 blur-3xl" />
+          <div className="orb-drift-lambat absolute -bottom-40 -right-24 h-96 w-96 rounded-full bg-rose-400/20 blur-3xl" />
           <div className="absolute left-1/2 top-10 h-64 w-64 -translate-x-1/2 rounded-full border border-white/10" />
           <div className="absolute left-1/2 top-10 h-96 w-96 -translate-x-1/2 rounded-full border border-gold-500/15" />
           <div
@@ -92,16 +92,16 @@ export default function LandingPage() {
 
         {/* Chip jurusan melayang di sisi hero (layar lebar) */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
-          <span className="absolute left-[8%] top-[22%] -rotate-6 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold tracking-wide text-white/90 backdrop-blur">
+          <span style={{ "--chip-rotate": "-6deg", "--chip-i": 0 } as React.CSSProperties} className="chip-float absolute left-[8%] top-[22%] rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold tracking-wide text-white/90 backdrop-blur">
             PPLG
           </span>
-          <span className="absolute left-[12%] bottom-[26%] rotate-3 rounded-full border border-gold-500/40 bg-gold-500/15 px-4 py-1.5 text-xs font-bold tracking-wide text-gold-300 backdrop-blur">
+          <span style={{ "--chip-rotate": "3deg", "--chip-i": 1 } as React.CSSProperties} className="chip-float absolute bottom-[26%] left-[12%] rounded-full border border-gold-500/40 bg-gold-500/15 px-4 py-1.5 text-xs font-bold tracking-wide text-gold-300 backdrop-blur">
             DKV
           </span>
-          <span className="absolute right-[8%] top-[26%] rotate-6 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold tracking-wide text-white/90 backdrop-blur">
+          <span style={{ "--chip-rotate": "6deg", "--chip-i": 2 } as React.CSSProperties} className="chip-float absolute right-[8%] top-[26%] rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold tracking-wide text-white/90 backdrop-blur">
             TJKT
           </span>
-          <span className="absolute right-[12%] bottom-[22%] -rotate-3 rounded-full border border-gold-500/40 bg-gold-500/15 px-4 py-1.5 text-xs font-bold tracking-wide text-gold-300 backdrop-blur">
+          <span style={{ "--chip-rotate": "-3deg", "--chip-i": 3 } as React.CSSProperties} className="chip-float absolute bottom-[22%] right-[12%] rounded-full border border-gold-500/40 bg-gold-500/15 px-4 py-1.5 text-xs font-bold tracking-wide text-gold-300 backdrop-blur">
             Perhotelan
           </span>
         </div>

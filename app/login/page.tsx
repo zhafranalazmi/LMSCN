@@ -71,39 +71,49 @@ export default function LoginPage() {
 
   return (
     <main className="page-reveal relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden bg-burgundy-800 px-4 py-8">
-      {/* Latar belakang form login — motif ombak seperti banner profil
-          (garis putih + satu garis emas) dan lingkaran burgundy lembut
-          di pojok, supaya tidak polos. Hanya dekorasi, form tetap sama. */}
+      {/* Latar belakang sama seperti hero landing: pendaran emas/rose
+          yang bergeser pelan, pola titik, cincin, dan chip jurusan
+          melayang di layar lebar. Hanya dekorasi, form tetap sama. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-burgundy-700" />
-        <div className="absolute -bottom-12 -left-14 h-40 w-40 rounded-full border border-gold-500/50" />
-        <svg
-          className="absolute inset-0 h-full w-full opacity-25"
-          viewBox="0 0 400 520"
-          preserveAspectRatio="none"
+        <div className="orb-drift absolute -left-32 -top-32 h-80 w-80 rounded-full bg-gold-500/25 blur-3xl" />
+        <div className="orb-drift-lambat absolute -bottom-40 -right-24 h-96 w-96 rounded-full bg-rose-400/20 blur-3xl" />
+        <div className="absolute left-1/2 top-10 h-64 w-64 -translate-x-1/2 rounded-full border border-white/10" />
+        <div className="absolute left-1/2 top-10 h-96 w-96 -translate-x-1/2 rounded-full border border-gold-500/15" />
+        <div
+          className="absolute inset-0 opacity-[0.13]"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle, #ffffff 1px, transparent 1px)",
+            backgroundSize: "26px 26px",
+          }}
+        />
+      </div>
+
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
+        <span
+          style={{ "--chip-rotate": "-6deg", "--chip-i": 0 } as React.CSSProperties}
+          className="chip-float absolute left-[8%] top-[22%] rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold tracking-wide text-white/90 backdrop-blur"
         >
-          <path
-            d="M-20 90C80 50 160 130 240 90S380 110 420 80"
-            fill="none"
-            stroke="white"
-            strokeWidth="26"
-            strokeLinecap="round"
-          />
-          <path
-            d="M-10 180C90 140 170 220 250 170S370 190 430 160"
-            fill="none"
-            stroke="#C9A227"
-            strokeWidth="14"
-            strokeLinecap="round"
-          />
-          <path
-            d="M-20 430C80 390 160 470 240 430S380 450 420 420"
-            fill="none"
-            stroke="white"
-            strokeWidth="22"
-            strokeLinecap="round"
-          />
-        </svg>
+          PPLG
+        </span>
+        <span
+          style={{ "--chip-rotate": "3deg", "--chip-i": 1 } as React.CSSProperties}
+          className="chip-float absolute bottom-[26%] left-[12%] rounded-full border border-gold-500/40 bg-gold-500/15 px-4 py-1.5 text-xs font-bold tracking-wide text-gold-300 backdrop-blur"
+        >
+          DKV
+        </span>
+        <span
+          style={{ "--chip-rotate": "6deg", "--chip-i": 2 } as React.CSSProperties}
+          className="chip-float absolute right-[8%] top-[26%] rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold tracking-wide text-white/90 backdrop-blur"
+        >
+          TJKT
+        </span>
+        <span
+          style={{ "--chip-rotate": "-3deg", "--chip-i": 3 } as React.CSSProperties}
+          className="chip-float absolute bottom-[22%] right-[12%] rounded-full border border-gold-500/40 bg-gold-500/15 px-4 py-1.5 text-xs font-bold tracking-wide text-gold-300 backdrop-blur"
+        >
+          Perhotelan
+        </span>
       </div>
 
       <p className="relative z-10 mb-6 text-center font-display text-sm font-extrabold tracking-wide text-white/90">
@@ -114,7 +124,7 @@ export default function LoginPage() {
         <form
           onSubmit={handleSubmit}
           aria-busy={loading}
-          className={`w-full rounded-3xl border border-white/40 bg-white p-6 shadow-2xl shadow-burgundy-900/30 sm:p-8 ${leaving ? "cylinder-spin" : ""} ${goingBack ? "cylinder-spin-back" : ""}`}
+          className={`stack-item w-full rounded-3xl border border-white/40 bg-white p-6 shadow-2xl shadow-burgundy-900/30 sm:p-8 ${leaving ? "cylinder-spin" : ""} ${goingBack ? "cylinder-spin-back" : ""}`}
         >
           <h1 className="mb-1 font-display text-2xl font-bold text-burgundy-700">
             Masuk

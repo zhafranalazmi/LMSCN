@@ -500,6 +500,28 @@ textarea:not(:disabled),
 .gate-label-fade {
   animation: gate-label-fade 0.25s ease-out both;
 }
+/* Chip jurusan melayang pelan (landing & login). */
+@keyframes chip-float {
+  0%, 100% { transform: translateY(0) rotate(var(--chip-rotate, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--chip-rotate, 0deg)); }
+}
+/* Pendaran latar bergeser pelan (landing & login). */
+@keyframes orb-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(24px, 18px) scale(1.08); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chip-float {
+    animation: chip-float 5s ease-in-out infinite;
+    animation-delay: calc(var(--chip-i, 0) * 0.7s);
+  }
+  .orb-drift {
+    animation: orb-drift 11s ease-in-out infinite;
+  }
+  .orb-drift-lambat {
+    animation: orb-drift 15s ease-in-out infinite reverse;
+  }
+}
 @layer components {
   /* fill-mode backwards, BUKAN both: clip-path yang menetap setelah
      animasi selesai membuat leluhur ini jadi containing block bagi
