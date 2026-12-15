@@ -24,6 +24,7 @@ export async function POST(req: Request) {
 
   const body = await req.json();
   const { name, email, password, jurusan, kelas } = body;
+  const nis = typeof body.nis === "string" ? body.nis.trim() : "";
 
   if (!name || !email || !password || !jurusan || !kelas) {
     return NextResponse.json(
@@ -41,12 +42,19 @@ export async function POST(req: Request) {
       { status: 400 }
     );
   }
+  if (nis && (await Siswa.findOne({ nis }))) {
+    return NextResponse.json(
+      { message: "NIS sudah dipakai siswa lain" },
+      { status: 400 }
+    );
+  }
 
   const hashedPassword = await bcrypt.hash(password, 10);
 
   const siswa = await Siswa.create({
     name,
     email: email.toLowerCase(),
+    ...(nis ? { nis } : {}),
     password: hashedPassword,
     jurusan,
     kelas,

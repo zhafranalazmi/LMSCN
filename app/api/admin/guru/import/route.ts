@@ -36,12 +36,13 @@ export async function GET() {
   worksheet.columns = [
     { header: "Nama", key: "name", width: 28 },
     { header: "Email", key: "email", width: 34 },
+    { header: "NIP", key: "nip", width: 22 },
     { header: "Password", key: "password", width: 20 },
     { header: "Mapel", key: "mapel", width: 36 },
     { header: "Kelas Diampu", key: "kelasDiampu", width: 28 },
     { header: "Pengajaran", key: "pengajaran", width: 70 },
   ];
-  worksheet.getCell("F1").note =
+  worksheet.getCell("G1").note =
     "Format: Mapel: Kelas 1, Kelas 2; Mapel lain: Kelas 3. Kolom ini mengatur kelas untuk setiap mapel dan mengungguli kolom Mapel/Kelas Diampu.";
   worksheet.getRow(1).font = { bold: true, color: { argb: "FFFFFFFF" } };
   worksheet.getRow(1).fill = {
@@ -52,7 +53,7 @@ export async function GET() {
   worksheet.getRow(1).alignment = { vertical: "middle", wrapText: true };
   worksheet.getRow(1).height = 30;
   worksheet.views = [{ state: "frozen", ySplit: 1 }];
-  worksheet.autoFilter = "A1:F1";
+  worksheet.autoFilter = "A1:G1";
 
   const panduan = workbook.addWorksheet("Panduan");
   panduan.columns = [
@@ -135,6 +136,7 @@ export async function POST(req: Request) {
   });
   const nameColumn = headers.get("nama");
   const emailColumn = headers.get("email");
+  const nipColumn = headers.get("nip");
   const passwordColumn = headers.get("password");
   if (!nameColumn || !emailColumn || !passwordColumn) {
     return NextResponse.json(
@@ -150,6 +152,7 @@ export async function POST(req: Request) {
     row: number;
     name: string;
     email: string;
+    nip: string;
     password: string;
     mapel: string[];
     kelasDiampu: string[];
@@ -157,11 +160,13 @@ export async function POST(req: Request) {
   }[] = [];
   const errors: { row: number; message: string }[] = [];
   const seenEmails = new Set<string>();
+  const seenNip = new Set<string>();
 
   for (let rowNumber = 2; rowNumber <= worksheet.rowCount; rowNumber += 1) {
     const row = worksheet.getRow(rowNumber);
     const name = row.getCell(nameColumn).text.trim();
     const email = row.getCell(emailColumn).text.trim().toLowerCase();
+    const nip = nipColumn ? row.getCell(nipColumn).text.trim() : "";
     const password = row.getCell(passwordColumn).text.trim();
     const mapel = mapelColumn ? row.getCell(mapelColumn).text : "";
     const kelasDiampu = kelasColumn ? row.getCell(kelasColumn).text : "";
@@ -181,6 +186,11 @@ export async function POST(req: Request) {
       continue;
     }
     seenEmails.add(email);
+    if (nip && seenNip.has(nip)) {
+      errors.push({ row: rowNumber, message: "NIP duplikat di dalam file" });
+      continue;
+    }
+    if (nip) seenNip.add(nip);
     const splitList = (value: string) =>
       value.split(/[;,\n]+/).map((item) => item.trim()).filter(Boolean);
     const pengajaran: { mapel: string; kelas: string[] }[] = [];
@@ -204,6 +214,7 @@ export async function POST(req: Request) {
       row: rowNumber,
       name,
       email,
+      nip,
       password,
       mapel: splitList(mapel),
       kelasDiampu: splitList(kelasDiampu),
@@ -269,10 +280,16 @@ export async function POST(req: Request) {
     );
   }
 
-  const existing = await Guru.find({ email: { $in: rowsValid.map((row) => row.email) } })
-    .select("email")
+  const existing = await Guru.find({
+    $or: [
+      { email: { $in: rowsValid.map((row) => row.email) } },
+      { nip: { $in: rowsValid.map((row) => row.nip).filter(Boolean) } },
+    ],
+  })
+    .select("email nip")
     .lean();
   const existingEmails = new Set(existing.map((guru) => guru.email));
+  const existingNip = new Set(existing.map((guru) => guru.nip).filter(Boolean));
   let imported = 0;
 
   for (const row of rowsValid) {
@@ -280,11 +297,16 @@ export async function POST(req: Request) {
       errors.push({ row: row.row, message: "Email sudah dipakai" });
       continue;
     }
+    if (row.nip && existingNip.has(row.nip)) {
+      errors.push({ row: row.row, message: "NIP sudah dipakai" });
+      continue;
+    }
 
     try {
       await Guru.create({
         name: row.name,
         email: row.email,
+        ...(row.nip ? { nip: row.nip } : {}),
         password: await bcrypt.hash(row.password, 10),
         mapel: row.mapel,
         kelasDiampu: row.kelasDiampu,
@@ -293,7 +315,7 @@ export async function POST(req: Request) {
       imported += 1;
     } catch (error) {
       if ((error as { code?: number }).code === 11000) {
-        errors.push({ row: row.row, message: "Email sudah dipakai" });
+        errors.push({ row: row.row, message: "Email atau NIP sudah dipakai" });
       } else {
         errors.push({ row: row.row, message: "Gagal menyimpan data guru" });
       }

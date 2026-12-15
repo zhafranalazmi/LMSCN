@@ -16,6 +16,7 @@ export async function PUT(
 
   const body = await req.json();
   const { name, email, password, jurusan, kelas } = body;
+  const nis = typeof body.nis === "string" ? body.nis.trim() : "";
 
   if (!name || !email || !jurusan || !kelas) {
     return NextResponse.json(
@@ -37,12 +38,22 @@ export async function PUT(
     );
   }
 
+  if (nis && (await Siswa.findOne({ nis, _id: { $ne: params.id } }))) {
+    return NextResponse.json(
+      { message: "NIS sudah dipakai siswa lain" },
+      { status: 400 }
+    );
+  }
+
   const update: any = {
     name,
     email: email.toLowerCase(),
     jurusan,
     kelas,
   };
+  // NIS kosong = hapus NIS (siswa kembali login pakai email sampai diisi lagi).
+  if (nis) update.nis = nis;
+  else update.$unset = { nis: "" };
 
   // Password cuma diupdate kalau diisi (kosong = gak diubah)
   if (password) {

@@ -6,6 +6,7 @@ interface Guru {
   _id: string;
   name: string;
   email: string;
+  nip?: string;
   mapel: string[];
   kelasDiampu: string[];
   pengajaran?: Pengajaran[];
@@ -171,6 +172,7 @@ export default function GuruPage() {
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [nip, setNip] = useState("");
   const [password, setPassword] = useState("");
   const [selectedPengajaran, setSelectedPengajaran] = useState<Pengajaran[]>([]);
   const [searchMapel, setSearchMapel] = useState("");
@@ -184,6 +186,7 @@ export default function GuruPage() {
   const [editTarget, setEditTarget] = useState<Guru | null>(null);
   const [editName, setEditName] = useState("");
   const [editEmail, setEditEmail] = useState("");
+  const [editNip, setEditNip] = useState("");
   const [editPassword, setEditPassword] = useState("");
   const [editPengajaran, setEditPengajaran] = useState<Pengajaran[]>([]);
   const [editSearchMapel, setEditSearchMapel] = useState("");
@@ -221,6 +224,7 @@ export default function GuruPage() {
       body: JSON.stringify({
         name,
         email,
+        nip,
         password,
         pengajaran: selectedPengajaran,
       }),
@@ -236,6 +240,7 @@ export default function GuruPage() {
 
     setName("");
     setEmail("");
+    setNip("");
     setPassword("");
     setSelectedPengajaran([]);
     setSearchMapel("");
@@ -298,6 +303,7 @@ export default function GuruPage() {
     setEditTarget(g);
     setEditName(g.name);
     setEditEmail(g.email);
+    setEditNip(g.nip ?? "");
     setEditPassword("");
     setEditPengajaran(
       g.pengajaran ?? (g.mapel ?? []).map((mapel) => ({ mapel, kelas: g.kelasDiampu ?? [] }))
@@ -318,6 +324,7 @@ export default function GuruPage() {
       body: JSON.stringify({
         name: editName,
         email: editEmail,
+        nip: editNip,
         password: editPassword || undefined,
         pengajaran: editPengajaran,
       }),
@@ -356,7 +363,7 @@ export default function GuruPage() {
         <div className="mb-4">
           <h2 className="text-base font-bold text-ink">Impor Guru dari Excel</h2>
           <p className="mt-1 text-sm text-ink/55">
-            Gunakan template dengan kolom Nama, Email, Password, Mata Pelajaran, dan Kelas Diampu. Pisahkan beberapa mata pelajaran atau kelas dengan koma.
+            Gunakan template dengan kolom Nama, Email, NIP, Password, Mata Pelajaran, dan Kelas Diampu. Pisahkan beberapa mata pelajaran atau kelas dengan koma.
           </p>
         </div>
         <form onSubmit={handleExcelImport} className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -428,6 +435,19 @@ export default function GuruPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="guru@citranegara.sch.id"
+                className="rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+              />
+            </div>
+
+            <div>
+              <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
+                NIP (untuk login)
+              </label>
+              <input
+                value={nip}
+                onChange={(e) => setNip(e.target.value)}
+                inputMode="numeric"
+                placeholder="NIP guru"
                 className="rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
               />
             </div>
@@ -509,6 +529,7 @@ export default function GuruPage() {
               <tr>
                 <th className="px-6 py-4 font-bold">Nama</th>
                 <th className="px-6 py-4 font-bold">Email</th>
+                <th className="px-6 py-4 font-bold">NIP</th>
                 <th className="px-6 py-4 font-bold">Mapel</th>
                 <th className="px-6 py-4 font-bold">Kelas Diampu</th>
                 <th className="px-6 py-4 text-right font-bold">Aksi</th>
@@ -517,14 +538,14 @@ export default function GuruPage() {
             <tbody>
               {loading && (
                 <tr>
-                  <td colSpan={5} className="px-6 py-10 text-center text-ink/50">
+                  <td colSpan={6} className="px-6 py-10 text-center text-ink/50">
                     Memuat...
                   </td>
                 </tr>
               )}
               {!loading && guruList.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="px-6 py-10 text-center text-ink/50">
+                  <td colSpan={6} className="px-6 py-10 text-center text-ink/50">
                     Belum ada guru.
                   </td>
                 </tr>
@@ -536,6 +557,7 @@ export default function GuruPage() {
                 >
                   <td className="px-6 py-4 font-semibold text-ink">{g.name}</td>
                   <td className="px-6 py-4 text-ink/60">{g.email}</td>
+                  <td className="px-6 py-4 text-ink/60">{g.nip || "-"}</td>
                   <td className="px-6 py-4 text-ink/60">
                     {g.pengajaran?.length
                       ? g.pengajaran.map((item) => `${item.mapel} (${item.kelas.join(", ") || "belum ada kelas"})`).join("; ")
@@ -598,6 +620,19 @@ export default function GuruPage() {
                   type="email"
                   value={editEmail}
                   onChange={(e) => setEditEmail(e.target.value)}
+                  className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                />
+              </div>
+
+              <div>
+                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
+                  NIP (untuk login)
+                </label>
+                <input
+                  value={editNip}
+                  onChange={(e) => setEditNip(e.target.value)}
+                  inputMode="numeric"
+                  placeholder="Kosongkan kalau belum ada"
                   className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                 />
               </div>

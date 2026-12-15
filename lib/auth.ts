@@ -11,8 +11,9 @@ import SuperAdmin from "@/models/SuperAdmin";
 
 type Role = "superadmin" | "admin" | "guru" | "siswa" | "kepsek" | "kurikulum";
 
-// Daftar semua model per-role. Login akan cek satu-satu sampai ketemu
-// email yang cocok, jadi gak perlu tau role-nya di awal.
+// Daftar semua model per-role. Login memakai NIS (siswa) atau NIP (guru);
+// peran lain (admin/kepsek/kurikulum/superadmin) dan akun lama yang belum
+// punya NIS/NIP tetap bisa masuk memakai email, supaya tidak terkunci.
 const ROLE_MODELS: { role: Role; model: any }[] = [
   { role: "superadmin", model: SuperAdmin },
   { role: "admin", model: Admin },
@@ -31,36 +32,54 @@ export const authOptions: NextAuthOptions = {
     CredentialsProvider({
       name: "Credentials",
       credentials: {
-        email: { label: "Email", type: "email" },
+        identifier: { label: "NIS / NIP", type: "text" },
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
-        if (!credentials?.email || !credentials?.password) {
-          throw new Error("Email dan password wajib diisi");
+        if (!credentials?.identifier || !credentials?.password) {
+          throw new Error("NIS/NIP dan password wajib diisi");
         }
 
         await connectDB();
 
-        const email = credentials.email.toLowerCase();
+        const identifier = credentials.identifier.trim();
         let foundUser: any = null;
         let foundRole: Role | null = null;
 
-        for (const { role, model } of ROLE_MODELS) {
-          const user = await model.findOne({ email });
-          if (user) {
-            foundUser = user;
-            foundRole = role;
-            break;
+        // 1) NIS siswa / NIP guru.
+        const byNis = await Siswa.findOne({ nis: identifier });
+        if (byNis) {
+          foundUser = byNis;
+          foundRole = "siswa";
+        } else {
+          const byNip = await Guru.findOne({ nip: identifier });
+          if (byNip) {
+            foundUser = byNip;
+            foundRole = "guru";
+          }
+        }
+
+        // 2) Email: untuk admin/kepsek/kurikulum/superadmin dan akun
+        //    guru/siswa lama yang belum diisi NIS/NIP-nya oleh admin.
+        if (!foundUser) {
+          const email = identifier.toLowerCase();
+          for (const { role, model } of ROLE_MODELS) {
+            const user = await model.findOne({ email });
+            if (user) {
+              foundUser = user;
+              foundRole = role;
+              break;
+            }
           }
         }
 
         if (!foundUser || !foundRole) {
-          throw new Error("Email atau password salah");
+          throw new Error("NIS/NIP atau password salah");
         }
 
         const isValid = await bcrypt.compare(credentials.password, foundUser.password);
         if (!isValid) {
-          throw new Error("Email atau password salah");
+          throw new Error("NIS/NIP atau password salah");
         }
 
         return {

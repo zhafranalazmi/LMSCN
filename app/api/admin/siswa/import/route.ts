@@ -24,6 +24,7 @@ export async function GET() {
   worksheet.columns = [
     { header: "Nama", key: "name", width: 28 },
     { header: "Email", key: "email", width: 34 },
+    { header: "NIS", key: "nis", width: 20 },
     { header: "Password", key: "password", width: 20 },
     { header: "Jurusan", key: "jurusan", width: 20 },
     { header: "Tingkat Kelas", key: "tingkat", width: 18 },
@@ -36,7 +37,7 @@ export async function GET() {
     fgColor: { argb: "FF3D6687" },
   };
   worksheet.views = [{ state: "frozen", ySplit: 1 }];
-  worksheet.autoFilter = "A1:F1";
+  worksheet.autoFilter = "A1:G1";
 
   const buffer = await workbook.xlsx.writeBuffer();
   return new NextResponse(new Uint8Array(buffer), {
@@ -84,6 +85,7 @@ export async function POST(req: Request) {
   });
   const nameColumn = headers.get("nama");
   const emailColumn = headers.get("email");
+  const nisColumn = headers.get("nis");
   const passwordColumn = headers.get("password");
   const jurusanColumn = headers.get("jurusan");
   const tingkatColumn = headers.get("tingkatkelas");
@@ -99,6 +101,7 @@ export async function POST(req: Request) {
     row: number;
     name: string;
     email: string;
+    nis: string;
     password: string;
     jurusan: string;
     tingkat: string;
@@ -106,11 +109,13 @@ export async function POST(req: Request) {
   }[] = [];
   const errors: { row: number; message: string }[] = [];
   const seenEmails = new Set<string>();
+  const seenNis = new Set<string>();
 
   for (let rowNumber = 2; rowNumber <= worksheet.rowCount; rowNumber += 1) {
     const row = worksheet.getRow(rowNumber);
     const name = row.getCell(nameColumn).text.trim();
     const email = row.getCell(emailColumn).text.trim().toLowerCase();
+    const nis = nisColumn ? row.getCell(nisColumn).text.trim() : "";
     const password = row.getCell(passwordColumn).text.trim();
     const jurusan = row.getCell(jurusanColumn).text.trim();
     const tingkat = row.getCell(tingkatColumn).text.trim();
@@ -135,7 +140,12 @@ export async function POST(req: Request) {
       continue;
     }
     seenEmails.add(email);
-    rows.push({ row: rowNumber, name, email, password, jurusan, tingkat, nomorUrutKelas: nomorKelas });
+    if (nis && seenNis.has(nis)) {
+      errors.push({ row: rowNumber, message: "NIS duplikat di dalam file" });
+      continue;
+    }
+    if (nis) seenNis.add(nis);
+    rows.push({ row: rowNumber, name, email, nis, password, jurusan, tingkat, nomorUrutKelas: nomorKelas });
   }
 
   await connectDB();
@@ -173,10 +183,16 @@ export async function POST(req: Request) {
     );
   }
 
-  const existing = await Siswa.find({ email: { $in: validRows.map((row) => row.email) } })
-    .select("email")
+  const existing = await Siswa.find({
+    $or: [
+      { email: { $in: validRows.map((row) => row.email) } },
+      { nis: { $in: validRows.map((row) => row.nis).filter(Boolean) } },
+    ],
+  })
+    .select("email nis")
     .lean();
   const existingEmails = new Set(existing.map((siswa) => siswa.email));
+  const existingNis = new Set(existing.map((siswa) => siswa.nis).filter(Boolean));
   let imported = 0;
 
   for (const row of validRows) {
@@ -184,11 +200,16 @@ export async function POST(req: Request) {
       errors.push({ row: row.row, message: "Email sudah dipakai" });
       continue;
     }
+    if (row.nis && existingNis.has(row.nis)) {
+      errors.push({ row: row.row, message: "NIS sudah dipakai" });
+      continue;
+    }
 
     try {
       await Siswa.create({
         name: row.name,
         email: row.email,
+        ...(row.nis ? { nis: row.nis } : {}),
         password: await bcrypt.hash(row.password, 10),
         jurusan: row.jurusan,
         kelas: row.kelas,
@@ -196,7 +217,7 @@ export async function POST(req: Request) {
       imported += 1;
     } catch (error) {
       if ((error as { code?: number }).code === 11000) {
-        errors.push({ row: row.row, message: "Email sudah dipakai" });
+        errors.push({ row: row.row, message: "Email atau NIS sudah dipakai" });
       } else {
         errors.push({ row: row.row, message: "Gagal menyimpan data siswa" });
       }

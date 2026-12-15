@@ -25,6 +25,7 @@ export async function POST(req: Request) {
 
   const body = await req.json();
   const { name, email, password, mapel, kelasDiampu } = body;
+  const nip = typeof body.nip === "string" ? body.nip.trim() : "";
 
   if (!name || !email || !password) {
     return NextResponse.json(
@@ -39,6 +40,9 @@ export async function POST(req: Request) {
   if (existingEmail) {
     return NextResponse.json({ message: "Email sudah dipakai" }, { status: 400 });
   }
+  if (nip && (await Guru.findOne({ nip }))) {
+    return NextResponse.json({ message: "NIP sudah dipakai guru lain" }, { status: 400 });
+  }
 
   const hashedPassword = await bcrypt.hash(password, 10);
   const pengajaran = normalisasiPengajaranGuru(body.pengajaran, mapel, kelasDiampu);
@@ -48,6 +52,7 @@ export async function POST(req: Request) {
   const guru = await Guru.create({
     name,
     email: email.toLowerCase(),
+    ...(nip ? { nip } : {}),
     password: hashedPassword,
     mapel: mapelGuru,
     kelasDiampu: kelasGuru,

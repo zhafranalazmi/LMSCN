@@ -10,6 +10,7 @@ interface Siswa {
   _id: string;
   name: string;
   email: string;
+  nis?: string;
   jurusan: string;
   kelas: string;
 }
@@ -51,6 +52,7 @@ function SiswaAdminContent() {
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [nis, setNis] = useState("");
   const [password, setPassword] = useState("");
   const [tingkat, setTingkat] = useState("X");
   const [jurusan, setJurusan] = useState(JURUSAN_LIST[0]);
@@ -64,6 +66,7 @@ function SiswaAdminContent() {
   const [editTarget, setEditTarget] = useState<Siswa | null>(null);
   const [editName, setEditName] = useState("");
   const [editEmail, setEditEmail] = useState("");
+  const [editNis, setEditNis] = useState("");
   const [editPassword, setEditPassword] = useState("");
   const [editTingkat, setEditTingkat] = useState("X");
   const [editJurusan, setEditJurusan] = useState(JURUSAN_LIST[0]);
@@ -155,7 +158,7 @@ function SiswaAdminContent() {
     const res = await fetch("/api/admin/siswa", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, password, jurusan, kelas }),
+      body: JSON.stringify({ name, email, nis, password, jurusan, kelas }),
     });
 
     setSubmitting(false);
@@ -168,6 +171,7 @@ function SiswaAdminContent() {
 
     setName("");
     setEmail("");
+    setNis("");
     setPassword("");
     setActiveKelasNama(kelas);
     loadData();
@@ -233,6 +237,7 @@ function SiswaAdminContent() {
     setEditTarget(s);
     setEditName(s.name);
     setEditEmail(s.email);
+    setEditNis(s.nis ?? "");
     setEditPassword("");
     setEditJurusan(s.jurusan);
     const kelasMilikSiswa = kelasList.find((k) => k.nama === s.kelas);
@@ -253,6 +258,7 @@ function SiswaAdminContent() {
       body: JSON.stringify({
         name: editName,
         email: editEmail,
+        nis: editNis,
         password: editPassword || undefined,
         jurusan: editJurusan,
         kelas: editKelas,
@@ -305,7 +311,7 @@ function SiswaAdminContent() {
         <div className="mb-4">
           <h2 className="text-base font-bold text-ink">Impor Siswa dari Excel</h2>
           <p className="mt-1 text-sm text-ink/55">
-            Isi Nama, Email, Password, Jurusan, Tingkat Kelas, dan Nomor Urut Kelas sesuai data kelas yang tersedia.
+            Isi Nama, Email, NIS, Password, Jurusan, Tingkat Kelas, dan Nomor Urut Kelas sesuai data kelas yang tersedia.
           </p>
         </div>
         <form onSubmit={handleExcelImport} className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -376,6 +382,19 @@ function SiswaAdminContent() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="siswa@citranegara.sch.id"
+              className="rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+            />
+          </div>
+
+          <div>
+            <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
+              NIS (untuk login)
+            </label>
+            <input
+              value={nis}
+              onChange={(e) => setNis(e.target.value)}
+              inputMode="numeric"
+              placeholder="NIS siswa"
               className="rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm font-medium text-ink outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
             />
           </div>
@@ -538,13 +557,14 @@ function SiswaAdminContent() {
                   <tr>
                     <th className="px-6 py-4 font-bold">Nama</th>
                     <th className="px-6 py-4 font-bold">Email</th>
+                    <th className="px-6 py-4 font-bold">NIS</th>
                     <th className="px-6 py-4 text-right font-bold">Aksi</th>
                   </tr>
                 </thead>
                 <tbody>
                   {siswaDiKelasAktif.length === 0 && (
                     <tr>
-                      <td colSpan={3} className="px-6 py-10 text-center text-ink/50">
+                      <td colSpan={4} className="px-6 py-10 text-center text-ink/50">
                         Belum ada siswa di kelas ini.
                       </td>
                     </tr>
@@ -556,6 +576,7 @@ function SiswaAdminContent() {
                     >
                       <td className="px-6 py-4 font-semibold text-ink">{s.name}</td>
                       <td className="px-6 py-4 text-ink/60">{s.email}</td>
+                      <td className="px-6 py-4 text-ink/60">{s.nis || "-"}</td>
                       <td className="px-6 py-4">
                         <div className="flex justify-end gap-2">
                           <button
@@ -612,6 +633,19 @@ function SiswaAdminContent() {
                   type="email"
                   value={editEmail}
                   onChange={(e) => setEditEmail(e.target.value)}
+                  className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                />
+              </div>
+
+              <div>
+                <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-ink/60">
+                  NIS (untuk login)
+                </label>
+                <input
+                  value={editNis}
+                  onChange={(e) => setEditNis(e.target.value)}
+                  inputMode="numeric"
+                  placeholder="Kosongkan kalau belum ada"
                   className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
                 />
               </div>

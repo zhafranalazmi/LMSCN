@@ -17,6 +17,7 @@ export async function PUT(
 
   const body = await req.json();
   const { name, email, password, mapel, kelasDiampu } = body;
+  const nip = typeof body.nip === "string" ? body.nip.trim() : "";
 
   if (!name || !email) {
     return NextResponse.json(
@@ -38,10 +39,20 @@ export async function PUT(
     );
   }
 
+  if (nip && (await Guru.findOne({ nip, _id: { $ne: params.id } }))) {
+    return NextResponse.json(
+      { message: "NIP sudah dipakai guru lain" },
+      { status: 400 }
+    );
+  }
+
   const update: any = {
     name,
     email: email.toLowerCase(),
   };
+  // NIP kosong = hapus NIP (guru kembali login pakai email sampai diisi lagi).
+  if (nip) update.nip = nip;
+  else update.$unset = { nip: "" };
   const pengajaran = normalisasiPengajaranGuru(body.pengajaran, mapel, kelasDiampu);
   update.mapel = [...new Set(pengajaran.map((item) => item.mapel))];
   update.kelasDiampu = [...new Set(pengajaran.flatMap((item) => item.kelas))];

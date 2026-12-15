@@ -12,6 +12,9 @@ const GuruSchema = new Schema(
   {
     name: { type: String, required: true },
     email: { type: String, required: true, unique: true },
+    // NIP untuk login guru (pengganti email). Sparse supaya akun lama
+    // yang belum punya NIP tidak bentrok di index unik.
+    nip: { type: String, unique: true, sparse: true, trim: true },
     password: { type: String, required: true },
     // Daftar nama mapel yang diajar, bisa lebih dari satu
     mapel: { type: [String], default: [] },

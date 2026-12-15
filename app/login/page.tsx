@@ -7,7 +7,7 @@ import { Eye, EyeOff, LoaderCircle } from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("");
+  const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -37,13 +37,13 @@ export default function LoginPage() {
 
     try {
       const res = await signIn("credentials", {
-        email,
+        identifier,
         password,
         redirect: false,
       });
 
       if (res?.error) {
-        setError("Email atau password salah");
+        setError("NIS/NIP atau password salah");
         return;
       }
 
@@ -131,26 +131,29 @@ export default function LoginPage() {
             </div>
           )}
 
-          <label className="mb-1 block text-sm font-medium text-burgundy-900" htmlFor="email">
-            Email
+          <label className="mb-1 block text-sm font-medium text-burgundy-900" htmlFor="identifier">
+            NIS / NIP
           </label>
           <input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            inputMode="email"
+            id="identifier"
+            name="identifier"
+            type="text"
+            autoComplete="username"
+            inputMode="numeric"
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? "login-error" : undefined}
             required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            value={identifier}
+            onChange={(e) => setIdentifier(e.target.value)}
             className="mb-4 min-h-12 w-full rounded-xl border border-burgundy-700/25 bg-white px-3.5 py-3 text-base text-burgundy-900 shadow-sm transition placeholder:text-burgundy-900/45 hover:border-burgundy-700/40 focus:border-burgundy-700 focus:outline-none focus:ring-4 focus:ring-burgundy-700/15"
-            placeholder="nama@citranegara.sch.id"
+            placeholder="Masukkan NIS (siswa) atau NIP (guru)"
           />
+          <p className="-mt-2 mb-4 text-xs font-medium text-burgundy-900/60">
+            Siswa masuk memakai NIS, guru memakai NIP. Admin, kepsek, dan kurikulum tetap memakai email.
+          </p>
 
           <label className="mb-1 block text-sm font-medium text-burgundy-900" htmlFor="password">
             Password
