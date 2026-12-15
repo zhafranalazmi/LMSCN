@@ -1,20 +1,49 @@
-import { BookOpen, GraduationCap, Users } from "lucide-react";
+import {
+  BookOpen,
+  Briefcase,
+  Code2,
+  GraduationCap,
+  Hotel,
+  Network,
+  Palette,
+  ShoppingBag,
+  Users,
+} from "lucide-react";
 import CylinderGate from "@/components/shared/CylinderGate";
+
+const JURUSAN = [
+  { icon: Code2, nama: "PPLG", ket: "Pengembangan Perangkat Lunak dan Gim" },
+  { icon: Briefcase, nama: "MPLB", ket: "Manajemen Perkantoran dan Layanan Bisnis" },
+  { icon: ShoppingBag, nama: "PM", ket: "Pemasaran" },
+  { icon: Network, nama: "TJKT", ket: "Teknik Jaringan Komputer dan Telekomunikasi" },
+  { icon: Palette, nama: "DKV", ket: "Desain Komunikasi Visual" },
+  { icon: Hotel, nama: "Perhotelan", ket: "Perhotelan" },
+];
+
+const STATS = [
+  { nilai: "6", label: "Jurusan" },
+  { nilai: "3", label: "Tingkat kelas" },
+  { nilai: "6", label: "Peran pengguna" },
+  { nilai: "1", label: "Portal belajar" },
+];
 
 const FEATURES = [
   {
     icon: GraduationCap,
     title: "Untuk Siswa",
+    chip: "bg-gold-500/15 text-gold-600",
     text: "Akses materi, kerjakan tugas dan asesmen, lalu pantau nilai dan progres belajar dalam satu tempat.",
   },
   {
     icon: BookOpen,
     title: "Untuk Guru",
+    chip: "bg-burgundy-700/10 text-burgundy-700",
     text: "Kelola materi, tugas, dan asesmen kelas, serta rekap nilai siswa tanpa berkas yang berserakan.",
   },
   {
     icon: Users,
     title: "Untuk Pengelola",
+    chip: "bg-burgundy-900/10 text-burgundy-900",
     text: "Kelola akun, kelas, dan mata pelajaran, serta unduh rekap data sekolah untuk keperluan administrasi.",
   },
 ];
@@ -44,8 +73,95 @@ export default function LandingPage() {
 
       {/* Hero — tombol Masuk membesar memenuhi layar dan berubah warna
           ke burgundy gelap halaman login saat diklik (CylinderGate). */}
-      <section className="flex flex-1 flex-col items-center justify-center px-4 py-10 sm:px-6">
-        <CylinderGate />
+      <section className="relative flex flex-1 flex-col items-center justify-center overflow-hidden px-4 py-10 sm:px-6">
+        {/* Dekorasi latar hero: gradasi, titik-titik, dan cincin emas */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="absolute -left-32 -top-32 h-80 w-80 rounded-full bg-gold-500/25 blur-3xl" />
+          <div className="absolute -bottom-40 -right-24 h-96 w-96 rounded-full bg-rose-400/20 blur-3xl" />
+          <div className="absolute left-1/2 top-10 h-64 w-64 -translate-x-1/2 rounded-full border border-white/10" />
+          <div className="absolute left-1/2 top-10 h-96 w-96 -translate-x-1/2 rounded-full border border-gold-500/15" />
+          <div
+            className="absolute inset-0 opacity-[0.13]"
+            style={{
+              backgroundImage:
+                "radial-gradient(circle, #ffffff 1px, transparent 1px)",
+              backgroundSize: "26px 26px",
+            }}
+          />
+        </div>
+
+        {/* Chip jurusan melayang di sisi hero (layar lebar) */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
+          <span className="absolute left-[8%] top-[22%] -rotate-6 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold tracking-wide text-white/90 backdrop-blur">
+            PPLG
+          </span>
+          <span className="absolute left-[12%] bottom-[26%] rotate-3 rounded-full border border-gold-500/40 bg-gold-500/15 px-4 py-1.5 text-xs font-bold tracking-wide text-gold-300 backdrop-blur">
+            DKV
+          </span>
+          <span className="absolute right-[8%] top-[26%] rotate-6 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold tracking-wide text-white/90 backdrop-blur">
+            TJKT
+          </span>
+          <span className="absolute right-[12%] bottom-[22%] -rotate-3 rounded-full border border-gold-500/40 bg-gold-500/15 px-4 py-1.5 text-xs font-bold tracking-wide text-gold-300 backdrop-blur">
+            Perhotelan
+          </span>
+        </div>
+
+        <div className="relative">
+          <CylinderGate />
+        </div>
+
+        {/* Statistik singkat */}
+        <dl className="relative mt-2 grid w-full max-w-2xl grid-cols-4 divide-x divide-white/15 rounded-2xl border border-white/15 bg-white/10 px-2 py-4 backdrop-blur">
+          {STATS.map((stat) => (
+            <div key={stat.label} className="px-2 text-center">
+              <dd className="font-display text-2xl font-extrabold text-gold-300 sm:text-3xl">
+                {stat.nilai}
+              </dd>
+              <dt className="mt-0.5 text-[11px] font-medium leading-tight text-white/75 sm:text-xs">
+                {stat.label}
+              </dt>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* Jurusan */}
+      <section aria-labelledby="jurusan" className="bg-burgundy-50 px-5 pb-4 pt-12 text-burgundy-900 sm:px-8">
+        <div className="mx-auto max-w-5xl">
+          <h2
+            id="jurusan"
+            className="text-balance text-center font-display text-2xl font-extrabold tracking-tight text-burgundy-700 sm:text-3xl"
+          >
+            Enam jurusan, satu portal
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-pretty text-center text-sm leading-relaxed text-burgundy-900/75 sm:text-base">
+            Materi dan asesmen produktif tiap jurusan terkelola rapi sesuai
+            kelas dan mata pelajarannya.
+          </p>
+          <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {JURUSAN.map((j) => {
+              const Icon = j.icon;
+              return (
+                <li
+                  key={j.nama}
+                  className="group flex items-center gap-3 rounded-2xl border border-burgundy-700/10 bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-gold-500/60 hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-burgundy-700 to-burgundy-900 text-gold-300">
+                    <Icon size={20} aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-display text-sm font-extrabold text-burgundy-700">
+                      {j.nama}
+                    </span>
+                    <span className="block truncate text-xs text-burgundy-900/65">
+                      {j.ket}
+                    </span>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </section>
 
       {/* Fitur per peran — kartu menumpuk vertikal di hape (stack momentum). */}
@@ -70,7 +186,7 @@ export default function LandingPage() {
                   style={{ "--stack-i": i } as React.CSSProperties}
                   className="stack-item group rounded-2xl border border-burgundy-700/15 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-gold-500/60 hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none"
                 >
-                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-burgundy-700/10 text-burgundy-700">
+                  <div className={`mb-4 flex h-11 w-11 items-center justify-center rounded-xl ${f.chip}`}>
                     <Icon size={22} aria-hidden="true" />
                   </div>
                   <h3 className="font-display text-base font-bold text-burgundy-700">
@@ -85,6 +201,21 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+
+      <div aria-hidden="true" className="bg-white">
+        <svg viewBox="0 0 1440 70" preserveAspectRatio="none" className="block h-10 w-full sm:h-14">
+          <path
+            d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,45 L1440,70 L0,70 Z"
+            className="fill-burgundy-800"
+          />
+          <path
+            d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,45"
+            fill="none"
+            strokeWidth="3"
+            className="stroke-gold-500/70"
+          />
+        </svg>
+      </div>
 
       <footer className="bg-burgundy-800 px-5 py-6 text-center text-xs font-medium text-white/80">
         &copy; {new Date().getFullYear()} SMK Citra Negara
