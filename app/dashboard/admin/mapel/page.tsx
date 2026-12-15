@@ -18,6 +18,10 @@ export default function MapelPage() {
   const [pesanOtomatis, setPesanOtomatis] = useState<string | null>(null);
 
   const [search, setSearch] = useState("");
+  const [excelFile, setExcelFile] = useState<File | null>(null);
+  const [importingExcel, setImportingExcel] = useState(false);
+  const [importMessage, setImportMessage] = useState<string | null>(null);
+  const [importError, setImportError] = useState<string | null>(null);
 
   async function loadMapel() {
     setLoading(true);
@@ -73,6 +77,34 @@ export default function MapelPage() {
         ? `${data.dibuat} mapel bawaan berhasil ditambahkan (${data.dilewati} sudah ada sebelumnya).`
         : "Semua mapel bawaan sudah ada di daftar, tidak ada yang ditambahkan."
     );
+    loadMapel();
+  }
+
+  async function handleImportExcel(e: FormEvent) {
+    e.preventDefault();
+    if (!excelFile) return;
+    setImportingExcel(true);
+    setImportMessage(null);
+    setImportError(null);
+
+    const formData = new FormData();
+    formData.append("file", excelFile);
+    const res = await fetch("/api/admin/mapel/import", {
+      method: "POST",
+      body: formData,
+    });
+    const data = await res.json().catch(() => null);
+    setImportingExcel(false);
+
+    if (!res.ok) {
+      setImportError(data?.message ?? "Gagal mengimpor mapel dari Excel");
+      return;
+    }
+
+    setImportMessage(
+      `${data.dibuat} mapel berhasil ditambahkan dari Excel (${data.dilewati} dilewati karena sudah ada).`
+    );
+    setExcelFile(null);
     loadMapel();
   }
 
@@ -160,6 +192,57 @@ export default function MapelPage() {
             {error}
           </div>
         )}
+      </section>
+
+      {/* Import Excel */}
+      <section className="mb-6 rounded-[24px] border border-mulberry-700/10 bg-white p-5 shadow-sm sm:p-6">
+        <div className="mb-5 flex flex-col gap-1">
+          <h2 className="text-base font-bold text-ink">Tambah Mapel dari Excel</h2>
+          <p className="text-sm text-ink/55">
+            Unduh template, isi nama mapel di kolom pertama, lalu unggah
+            kembali. Mapel yang sudah ada akan dilewati.
+          </p>
+        </div>
+
+        <form onSubmit={handleImportExcel}>
+          <input
+            id="mapel-excel-file"
+            type="file"
+            accept=".xlsx"
+            onChange={(e) => setExcelFile(e.target.files?.[0] ?? null)}
+            className="sr-only"
+          />
+          <div className="flex flex-wrap gap-2">
+            <a
+              href="/api/admin/mapel/import"
+              className="rounded-xl border border-mulberry-700/20 px-4 py-2.5 text-sm font-bold text-mulberry-700 transition hover:bg-mulberry-700/5"
+            >
+              Unduh Template
+            </a>
+            <label
+              htmlFor="mapel-excel-file"
+              className="cursor-pointer rounded-xl border border-mulberry-700/20 px-4 py-2.5 text-sm font-bold text-mulberry-700 transition hover:bg-mulberry-700/5"
+            >
+              Pilih File Excel
+            </label>
+            <button
+              type="submit"
+              disabled={!excelFile || importingExcel}
+              className="rounded-xl bg-gold-500 px-4 py-2.5 text-sm font-bold text-[#3B0A1A] transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {importingExcel ? "Mengimpor..." : "Masukkan Excel"}
+            </button>
+          </div>
+        </form>
+        {excelFile && (
+          <p className="mt-2 text-xs text-ink/60">File dipilih: {excelFile.name}</p>
+        )}
+        {importMessage && (
+          <p role="status" className="mt-3 text-sm font-semibold text-emerald-700">
+            {importMessage}
+          </p>
+        )}
+        {importError && <p className="mt-2 text-sm text-red-600">{importError}</p>}
       </section>
 
       {/* Table */}
