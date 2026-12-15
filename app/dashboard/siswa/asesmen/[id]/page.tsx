@@ -41,7 +41,7 @@ function LayarPenuh({ children }: { children: ReactNode }) {
   if (!wadah) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[100] overflow-y-auto bg-cream-200">
+    <div id="layar-ujian" className="fixed inset-0 z-[100] overflow-y-auto bg-cream-200">
       {children}
     </div>,
     wadah,
@@ -61,6 +61,12 @@ export default function KerjakanAsesmenPage() {
   const [sisaDetik, setSisaDetik] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [keluarFullscreen, setKeluarFullscreen] = useState(false);
+  // Navigasi satu soal per layar: soal aktif, tanda ragu-ragu per soal,
+  // dan peringatan kalau jawaban masih kosong.
+  const [soalAktif, setSoalAktif] = useState(0);
+  const [ragu, setRagu] = useState<Record<string, boolean>>({});
+  const [peringatan, setPeringatan] = useState<string | null>(null);
+  const [konfirmasiKumpul, setKonfirmasiKumpul] = useState(false);
   const sudahSubmit = useRef(false);
 
   useEffect(() => {
@@ -151,6 +157,71 @@ export default function KerjakanAsesmenPage() {
     const m = Math.floor(detik / 60);
     const s = detik % 60;
     return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function sudahDijawab(s: Soal) {
+    const j = jawaban[s._id];
+    return s.tipe === "pg"
+      ? j?.jawabanPg !== undefined && j?.jawabanPg !== null
+      : !!j?.jawabanEsai?.trim();
+  }
+
+  function gulirKeAtas() {
+    document.getElementById("layar-ujian")?.scrollTo({ top: 0 });
+  }
+
+  function lompatKeSoal(index: number) {
+    setPeringatan(null);
+    setKonfirmasiKumpul(false);
+    setSoalAktif(index);
+    gulirKeAtas();
+  }
+
+  // Ke soal berikutnya hanya boleh kalau soal ini sudah dijawab.
+  function keSoalBerikutnya() {
+    if (!asesmen) return;
+    const s = asesmen.soal[soalAktif];
+    if (s && !sudahDijawab(s)) {
+      setPeringatan(
+        `Jawaban soal ${soalAktif + 1} masih kosong. Isi dulu sebelum lanjut ke soal berikutnya.`,
+      );
+      return;
+    }
+    lompatKeSoal(Math.min(soalAktif + 1, asesmen.soal.length - 1));
+  }
+
+  function toggleRagu(soalId: string) {
+    setRagu((prev) => ({ ...prev, [soalId]: !prev[soalId] }));
+    setKonfirmasiKumpul(false);
+  }
+
+  // Kumpulkan manual: jawaban kosong memblokir dan melompat ke soal
+  // kosong pertama; soal ragu-ragu minta konfirmasi sekali.
+  // (Submit otomatis karena waktu habis tetap jalan lewat handleSubmit.)
+  function cobaKumpulkan() {
+    if (!asesmen) return;
+    const kosong = asesmen.soal.findIndex((s) => !sudahDijawab(s));
+    if (kosong !== -1) {
+      setSoalAktif(kosong);
+      setKonfirmasiKumpul(false);
+      setPeringatan(
+        `Masih ada jawaban kosong di soal ${kosong + 1}. Isi dulu sebelum mengumpulkan.`,
+      );
+      gulirKeAtas();
+      return;
+    }
+    const nomorRagu = asesmen.soal
+      .map((s, i) => (ragu[s._id] ? i + 1 : null))
+      .filter((n): n is number => n !== null);
+    if (nomorRagu.length > 0 && !konfirmasiKumpul) {
+      setKonfirmasiKumpul(true);
+      setPeringatan(
+        `Masih ada soal ragu-ragu: nomor ${nomorRagu.join(", ")}. Periksa lagi lewat nomor soal di atas, atau tekan Tetap Kumpulkan kalau sudah yakin.`,
+      );
+      return;
+    }
+    setPeringatan(null);
+    handleSubmit();
   }
 
   if (loading) {
@@ -263,66 +334,178 @@ export default function KerjakanAsesmenPage() {
           </div>
         )}
 
-        {/* Soal */}
-        <div className="space-y-4">
-          {asesmen.soal.map((s, index) => (
-            <section
-              key={s._id}
-              className="rounded-[24px] border border-mulberry-700/10 bg-white p-5 shadow-sm sm:p-6"
-            >
-              <div className="mb-3 flex items-center justify-between">
-                <span className="rounded-full bg-mulberry-700/10 px-3 py-1 text-xs font-bold text-mulberry-700">
-                  Soal {index + 1}
-                </span>
-              </div>
-              <p className="mb-4 font-semibold text-ink">{s.pertanyaan}</p>
-
-              {s.tipe === "pg" ? (
-                <div className="space-y-2">
-                  {s.pilihan.map((p, pi) => (
-                    <label
-                      key={pi}
-                      className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm transition ${
-                        jawaban[s._id]?.jawabanPg === pi
-                          ? "border-mulberry-700 bg-mulberry-700/5"
-                          : "border-mulberry-700/10 bg-cream-100 hover:border-mulberry-700/30"
-                      }`}
-                    >
-                      <input
-                        type="radio"
-                        name={`soal-${s._id}`}
-                        checked={jawaban[s._id]?.jawabanPg === pi}
-                        onChange={() =>
-                          setJawaban((prev) => ({ ...prev, [s._id]: { jawabanPg: pi } }))
-                        }
-                        className="h-4 w-4 accent-mulberry-700"
-                      />
-                      <span className="text-ink">{p}</span>
-                    </label>
-                  ))}
-                </div>
-              ) : (
-                <textarea
-                  value={jawaban[s._id]?.jawabanEsai ?? ""}
-                  onChange={(e) =>
-                    setJawaban((prev) => ({ ...prev, [s._id]: { jawabanEsai: e.target.value } }))
-                  }
-                  placeholder="Tulis jawaban Anda..."
-                  rows={4}
-                  className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
-                />
-              )}
-            </section>
-          ))}
+        {/* Navigasi nomor soal + progres */}
+        <div className="mb-4 rounded-[24px] border border-mulberry-700/10 bg-white p-4 shadow-sm sm:p-5">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-ink/60">
+            <span>
+              Terjawab {asesmen.soal.filter(sudahDijawab).length} dari {asesmen.soal.length} soal
+            </span>
+            <span className="flex items-center gap-3">
+              <span className="flex items-center gap-1.5">
+                <span aria-hidden="true" className="h-2.5 w-2.5 rounded bg-mulberry-700/20" /> Sudah dijawab
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span aria-hidden="true" className="h-2.5 w-2.5 rounded bg-amber-400" /> Ragu-ragu
+              </span>
+            </span>
+          </div>
+          <div
+            aria-hidden="true"
+            className="mb-3 h-2 overflow-hidden rounded-full bg-mulberry-700/10"
+          >
+            <div
+              className="h-full rounded-full bg-gold-500 transition-all duration-300"
+              style={{
+                width: `${asesmen.soal.length ? (asesmen.soal.filter(sudahDijawab).length / asesmen.soal.length) * 100 : 0}%`,
+              }}
+            />
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {asesmen.soal.map((s, index) => {
+              const aktif = index === soalAktif;
+              const ditandaiRagu = !!ragu[s._id];
+              const terjawab = sudahDijawab(s);
+              return (
+                <button
+                  key={s._id}
+                  type="button"
+                  onClick={() => lompatKeSoal(index)}
+                  aria-current={aktif ? "true" : undefined}
+                  aria-label={`Ke soal ${index + 1}${terjawab ? ", sudah dijawab" : ", belum dijawab"}${ditandaiRagu ? ", ragu-ragu" : ""}`}
+                  className={`flex h-10 w-10 items-center justify-center rounded-lg text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mulberry-700/50 ${
+                    aktif
+                      ? "bg-mulberry-700 text-white shadow-sm"
+                      : ditandaiRagu
+                        ? "bg-amber-400 text-amber-950 hover:bg-amber-300"
+                        : terjawab
+                          ? "bg-mulberry-700/10 text-mulberry-700 hover:bg-mulberry-700/20"
+                          : "border border-mulberry-700/15 bg-white text-ink/60 hover:border-mulberry-700/40"
+                  }`}
+                >
+                  {index + 1}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <button
-          onClick={handleSubmit}
-          disabled={submitting}
-          className="mt-4 w-full rounded-xl bg-gold-500 px-6 py-4 text-sm font-bold text-[#3B0A1A] shadow-sm transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {submitting ? "Mengumpulkan..." : "Kumpulkan Jawaban"}
-        </button>
+        {/* Satu soal per layar */}
+        {(() => {
+          const s = asesmen.soal[soalAktif];
+          if (!s) return null;
+          const terakhir = soalAktif === asesmen.soal.length - 1;
+          return (
+            <>
+              <section className="rounded-[24px] border border-mulberry-700/10 bg-white p-5 shadow-sm sm:p-6">
+                <div className="mb-3 flex flex-wrap items-center gap-2">
+                  <span className="rounded-full bg-mulberry-700/10 px-3 py-1 text-xs font-bold text-mulberry-700">
+                    Soal {soalAktif + 1} dari {asesmen.soal.length}
+                  </span>
+                  {ragu[s._id] && (
+                    <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
+                      Ragu-ragu
+                    </span>
+                  )}
+                </div>
+                <p className="mb-4 font-semibold text-ink">{s.pertanyaan}</p>
+
+                {s.tipe === "pg" ? (
+                  <div className="space-y-2">
+                    {s.pilihan.map((p, pi) => (
+                      <label
+                        key={pi}
+                        className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm transition ${
+                          jawaban[s._id]?.jawabanPg === pi
+                            ? "border-mulberry-700 bg-mulberry-700/5"
+                            : "border-mulberry-700/10 bg-cream-100 hover:border-mulberry-700/30"
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name={`soal-${s._id}`}
+                          checked={jawaban[s._id]?.jawabanPg === pi}
+                          onChange={() => {
+                            setJawaban((prev) => ({ ...prev, [s._id]: { jawabanPg: pi } }));
+                            setPeringatan(null);
+                            setKonfirmasiKumpul(false);
+                          }}
+                          className="h-4 w-4 accent-mulberry-700"
+                        />
+                        <span className="text-ink">{p}</span>
+                      </label>
+                    ))}
+                  </div>
+                ) : (
+                  <textarea
+                    value={jawaban[s._id]?.jawabanEsai ?? ""}
+                    onChange={(e) => {
+                      setJawaban((prev) => ({ ...prev, [s._id]: { jawabanEsai: e.target.value } }));
+                      setPeringatan(null);
+                      setKonfirmasiKumpul(false);
+                    }}
+                    placeholder="Tulis jawaban Anda..."
+                    rows={5}
+                    className="w-full rounded-xl border border-mulberry-700/15 bg-cream-100 px-4 py-3 text-sm outline-none transition focus:border-mulberry-700 focus:ring-4 focus:ring-mulberry-700/10"
+                  />
+                )}
+              </section>
+
+              {peringatan && (
+                <div
+                  role="alert"
+                  className="mt-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900"
+                >
+                  {peringatan}
+                </div>
+              )}
+
+              <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-stretch gap-2 sm:gap-3">
+                <button
+                  type="button"
+                  onClick={() => lompatKeSoal(Math.max(soalAktif - 1, 0))}
+                  disabled={soalAktif === 0}
+                  className="rounded-xl border border-mulberry-700/20 bg-white px-3 py-3 text-sm font-bold text-mulberry-700 transition hover:bg-mulberry-700/5 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Sebelumnya
+                </button>
+                <button
+                  type="button"
+                  onClick={() => toggleRagu(s._id)}
+                  aria-pressed={!!ragu[s._id]}
+                  className={`rounded-xl border px-3 py-3 text-sm font-bold transition sm:px-5 ${
+                    ragu[s._id]
+                      ? "border-amber-400 bg-amber-400 text-amber-950 shadow-sm hover:bg-amber-300"
+                      : "border-amber-400/70 bg-white text-amber-700 hover:bg-amber-50"
+                  }`}
+                >
+                  Ragu-ragu
+                </button>
+                {terakhir ? (
+                  <button
+                    type="button"
+                    onClick={cobaKumpulkan}
+                    disabled={submitting}
+                    className="rounded-xl bg-gold-500 px-3 py-3 text-sm font-bold text-[#3B0A1A] shadow-sm transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {submitting
+                      ? "Mengumpulkan..."
+                      : konfirmasiKumpul
+                        ? "Tetap Kumpulkan"
+                        : "Kumpulkan"}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={keSoalBerikutnya}
+                    className="rounded-xl bg-gold-500 px-3 py-3 text-sm font-bold text-[#3B0A1A] shadow-sm transition hover:bg-gold-400"
+                  >
+                    Berikutnya
+                  </button>
+                )}
+              </div>
+            </>
+          );
+        })()}
       </main>
     </LayarPenuh>
   );
