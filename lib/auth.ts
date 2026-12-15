@@ -87,13 +87,27 @@ export const authOptions: NextAuthOptions = {
           throw new Error("NIS/NIP atau password salah");
         }
 
+        const kelasDiampu =
+          foundRole === "guru"
+            ? [
+                ...new Set<string>(
+                  (foundUser.pengajaran ?? []).flatMap(
+                    (item: any) => item.kelas ?? []
+                  )
+                ),
+              ]
+            : undefined;
+
         return {
           id: foundUser._id.toString(),
           name: foundUser.name,
           email: foundUser.email,
           role: foundRole,
+          nis: foundUser.nis,
+          nip: foundUser.nip,
           jurusan: foundUser.jurusan,
           kelas: foundUser.kelas,
+          kelasDiampu: kelasDiampu?.length ? kelasDiampu.join(", ") : undefined,
         };
       },
     }),
@@ -102,8 +116,11 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, user }) {
       if (user) {
         token.role = (user as any).role;
+        token.nis = (user as any).nis;
+        token.nip = (user as any).nip;
         token.jurusan = (user as any).jurusan;
         token.kelas = (user as any).kelas;
+        token.kelasDiampu = (user as any).kelasDiampu;
       }
       return token;
     },
@@ -111,8 +128,11 @@ export const authOptions: NextAuthOptions = {
       if (session.user) {
         (session.user as any).id = token.sub;
         (session.user as any).role = token.role;
+        (session.user as any).nis = token.nis;
+        (session.user as any).nip = token.nip;
         (session.user as any).jurusan = token.jurusan;
         (session.user as any).kelas = token.kelas;
+        (session.user as any).kelasDiampu = token.kelasDiampu;
       }
       return session;
     },

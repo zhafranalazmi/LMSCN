@@ -9,7 +9,10 @@ type SessionUser = {
   name: string | null;
   email: string | null;
   role: string | null;
+  nis: string | null;
+  nip: string | null;
   kelas: string | null;
+  kelasDiampu: string | null;
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -77,7 +80,10 @@ export default function ProfilePage() {
                   name: getOptionalString(sessionUser.name),
                   email: getOptionalString(sessionUser.email),
                   role: getOptionalString(sessionUser.role),
+                  nis: getOptionalString(sessionUser.nis),
+                  nip: getOptionalString(sessionUser.nip),
                   kelas: getOptionalString(sessionUser.kelas),
+                  kelasDiampu: getOptionalString(sessionUser.kelasDiampu),
                 }
               : null
           );
@@ -100,6 +106,7 @@ export default function ProfilePage() {
   }, [attempt]);
 
   const isSiswa = user?.role === "siswa";
+  const isGuru = user?.role === "guru";
   const dashboardHref = user ? DASHBOARD_PATHS[user.role ?? ""] : undefined;
 
   return (
@@ -185,19 +192,27 @@ export default function ProfilePage() {
             <dl className="mt-5 divide-y divide-[#E8E2E4] rounded-2xl border border-[#E8E2E4] bg-[#FAF7F8] dark:divide-[#38272E] dark:border-[#38272E] dark:bg-[#2C1E24]">
               <div className="grid gap-1 px-4 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:items-center sm:gap-3">
                 <dt className="text-xs font-medium text-[#57534E] dark:text-[#C5B6B9]">
+                  {isSiswa ? "NIS" : "NIP"}
+                </dt>
+                <dd className="min-w-0 break-all text-sm font-semibold text-[#1C1917] dark:text-[#FDF5F6]">
+                  {(isSiswa ? user.nis : user.nip) ?? "Belum tersedia"}
+                </dd>
+              </div>
+              <div className="grid gap-1 px-4 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:items-center sm:gap-3">
+                <dt className="text-xs font-medium text-[#57534E] dark:text-[#C5B6B9]">
                   Email
                 </dt>
                 <dd className="min-w-0 break-all text-sm font-semibold text-[#1C1917] dark:text-[#FDF5F6]">
                   {user.email ?? "Belum tersedia"}
                 </dd>
               </div>
-              {isSiswa && (
+              {(isSiswa || isGuru) && (
                 <div className="grid gap-1 px-4 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:items-center sm:gap-3">
                   <dt className="text-xs font-medium text-[#57534E] dark:text-[#C5B6B9]">
                     Kelas
                   </dt>
                   <dd className="min-w-0 break-words text-sm font-semibold text-[#1C1917] dark:text-[#FDF5F6]">
-                    {user.kelas ?? "Belum tersedia"}
+                    {(isSiswa ? user.kelas : user.kelasDiampu) ?? "Belum tersedia"}
                   </dd>
                 </div>
               )}
