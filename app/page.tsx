@@ -10,6 +10,7 @@ import {
   Users,
 } from "lucide-react";
 import CylinderGate from "@/components/shared/CylinderGate";
+import ThemeToggle from "@/components/shared/ThemeToggle";
 
 const JURUSAN = [
   { icon: Code2, nama: "PPLG", ket: "Pengembangan Perangkat Lunak dan Gim" },
@@ -50,7 +51,7 @@ const FEATURES = [
 
 export default function LandingPage() {
   return (
-    <main className="page-reveal flex min-h-[100dvh] flex-col overflow-x-clip bg-burgundy-700 text-white">
+    <main className="page-reveal flex min-h-[100dvh] flex-col overflow-x-clip bg-burgundy-700 text-white transition-colors dark:bg-[#160A0E]">
       {/* Header landing: hanya brand di kiri. Tombol "Masuk" di kanan
           dihapus (2026-12-09) — satu-satunya tombol Masuk di landing
           adalah CTA emas "Masuk ke Portal Pembelajaran" di hero. */}
@@ -69,6 +70,7 @@ export default function LandingPage() {
             Portal Pembelajaran
           </span>
         </span>
+        <ThemeToggle className="ml-auto" />
       </header>
 
       {/* Hero — tombol Masuk membesar memenuhi layar dan berubah warna
@@ -126,7 +128,7 @@ export default function LandingPage() {
       </section>
 
       {/* Jurusan */}
-      <section aria-labelledby="jurusan" className="bg-burgundy-50 px-5 pb-4 pt-12 text-burgundy-900 sm:px-8">
+      <section aria-labelledby="jurusan" className="bg-burgundy-50 px-5 pb-4 pt-12 text-burgundy-900 transition-colors dark:bg-[#1E0E14] dark:text-white sm:px-8">
         <div className="mx-auto max-w-5xl">
           <h2
             id="jurusan"
@@ -134,7 +136,7 @@ export default function LandingPage() {
           >
             Enam jurusan, satu portal
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-pretty text-center text-sm leading-relaxed text-burgundy-900/75 sm:text-base">
+          <p className="mx-auto mt-3 max-w-2xl text-pretty text-center text-sm leading-relaxed text-burgundy-900/75 dark:text-white/70 sm:text-base">
             Materi dan asesmen produktif tiap jurusan terkelola rapi sesuai
             kelas dan mata pelajarannya.
           </p>
@@ -144,16 +146,16 @@ export default function LandingPage() {
               return (
                 <li
                   key={j.nama}
-                  className="group flex items-center gap-3 rounded-2xl border border-burgundy-700/10 bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-gold-500/60 hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none"
+                  className="group flex items-center gap-3 rounded-2xl border border-burgundy-700/10 bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-gold-500/60 hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none dark:border-white/10 dark:bg-white/5"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-burgundy-700 to-burgundy-900 text-gold-300">
                     <Icon size={20} aria-hidden="true" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block font-display text-sm font-extrabold text-burgundy-700">
+                    <span className="block font-display text-sm font-extrabold text-burgundy-700 dark:text-white">
                       {j.nama}
                     </span>
-                    <span className="block truncate text-xs text-burgundy-900/65">
+                    <span className="block truncate text-xs text-burgundy-900/65 dark:text-white/60">
                       {j.ket}
                     </span>
                   </span>
@@ -165,7 +167,7 @@ export default function LandingPage() {
       </section>
 
       {/* Fitur per peran — kartu menumpuk vertikal di hape (stack momentum). */}
-      <section aria-labelledby="fitur-peran" className="bg-white px-5 pb-16 pt-12 text-burgundy-900 sm:px-8">
+      <section aria-labelledby="fitur-peran" className="bg-white px-5 pb-16 pt-12 text-burgundy-900 transition-colors dark:bg-[#160A0E] dark:text-white sm:px-8">
         <div className="mx-auto max-w-5xl">
           <h2
             id="fitur-peran"
@@ -173,7 +175,7 @@ export default function LandingPage() {
           >
             Dibuat untuk semua peran di sekolah
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-pretty text-center text-sm leading-relaxed text-burgundy-900/75 sm:text-base">
+          <p className="mx-auto mt-3 max-w-2xl text-pretty text-center text-sm leading-relaxed text-burgundy-900/75 dark:text-white/70 sm:text-base">
             Satu akun untuk mengakses layanan belajar sesuai peran, dari materi
             dan tugas sampai asesmen serta rekap nilai.
           </p>
@@ -184,15 +186,15 @@ export default function LandingPage() {
                 <article
                   key={f.title}
                   style={{ "--stack-i": i } as React.CSSProperties}
-                  className="stack-item group rounded-2xl border border-burgundy-700/15 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-gold-500/60 hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none"
+                  className="stack-item group rounded-2xl border border-burgundy-700/15 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-gold-500/60 hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none dark:border-white/10 dark:bg-white/5"
                 >
                   <div className={`mb-4 flex h-11 w-11 items-center justify-center rounded-xl ${f.chip}`}>
                     <Icon size={22} aria-hidden="true" />
                   </div>
-                  <h3 className="font-display text-base font-bold text-burgundy-700">
+                  <h3 className="font-display text-base font-bold text-burgundy-700 dark:text-white">
                     {f.title}
                   </h3>
-                  <p className="mt-2 text-pretty text-sm leading-relaxed text-burgundy-900/75">
+                  <p className="mt-2 text-pretty text-sm leading-relaxed text-burgundy-900/75 dark:text-white/70">
                     {f.text}
                   </p>
                 </article>
@@ -202,11 +204,11 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <div aria-hidden="true" className="bg-white">
+      <div aria-hidden="true" className="bg-white transition-colors dark:bg-[#160A0E]">
         <svg viewBox="0 0 1440 70" preserveAspectRatio="none" className="block h-10 w-full sm:h-14">
           <path
             d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,45 L1440,70 L0,70 Z"
-            className="fill-burgundy-800"
+            className="fill-burgundy-800 dark:fill-[#0D0508]"
           />
           <path
             d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,45"
@@ -217,7 +219,7 @@ export default function LandingPage() {
         </svg>
       </div>
 
-      <footer className="bg-burgundy-800 px-5 py-6 text-center text-xs font-medium text-white/80">
+      <footer className="bg-burgundy-800 px-5 py-6 text-center text-xs font-medium text-white/80 transition-colors dark:bg-[#0D0508]">
         &copy; {new Date().getFullYear()} SMK Citra Negara
       </footer>
     </main>
