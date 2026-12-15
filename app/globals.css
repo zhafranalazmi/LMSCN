@@ -501,8 +501,13 @@ textarea:not(:disabled),
   animation: gate-label-fade 0.25s ease-out both;
 }
 @layer components {
+  /* fill-mode backwards, BUKAN both: clip-path yang menetap setelah
+     animasi selesai membuat leluhur ini jadi containing block bagi
+     elemen fixed di dalamnya (modal, layar penuh ujian), sehingga
+     elemen itu terpotong/bergeser. Setelah animasi, clip-path harus
+     kembali none. */
   .page-reveal {
-    animation: clip-reveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: clip-reveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
   /* Object stack momentum — kartu menumpuk masuk, delay per kartu. */
   .stack-item {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback, useRef, ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { useParams, useRouter } from "next/navigation";
 
 interface Soal {
@@ -18,12 +19,32 @@ interface Asesmen {
   soal: Soal[];
 }
 
-// Menutupi seluruh layout dashboard (sidebar + navbar)
+// Menutupi seluruh layout dashboard (sidebar + navbar).
+// Dirender lewat portal ke <body> (di dalam div .dash supaya aturan
+// mode gelap dashboard tetap berlaku): halaman ini dibungkus
+// PageTransition yang beranimasi clip-path, dan clip-path pada leluhur
+// membuat elemen fixed di dalamnya terpotong mengikuti kotak leluhur
+// yang tingginya kolaps — itu penyebab layar putih saat klik Kerjakan.
 function LayarPenuh({ children }: { children: ReactNode }) {
-  return (
+  const [wadah, setWadah] = useState<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const el = document.createElement("div");
+    el.className = "dash";
+    document.body.appendChild(el);
+    setWadah(el);
+    return () => {
+      document.body.removeChild(el);
+    };
+  }, []);
+
+  if (!wadah) return null;
+
+  return createPortal(
     <div className="fixed inset-0 z-[100] overflow-y-auto bg-cream-200">
       {children}
-    </div>
+    </div>,
+    wadah,
   );
 }
 
