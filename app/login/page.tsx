@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useEffect, useRef, useState, FormEvent } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, LoaderCircle } from "lucide-react";
@@ -12,10 +12,63 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  // Transisi Cylinder Carousel: putar ke dashboard saat login berhasil,
-  // putar balik saat kembali ke landing. CSS saja, 0.6 detik.
-  const [leaving, setLeaving] = useState(false);
+  // Login berhasil: tombol Masuk membesar memenuhi layar sambil berubah
+  // warna emas -> burgundy gelap, sama seperti tombol Masuk di landing.
+  // Kembali ke landing tetap memakai putaran silinder.
+  const [expanding, setExpanding] = useState(false);
+  const [overlay, setOverlay] = useState<{
+    top: number;
+    left: number;
+    width: number;
+    height: number;
+  } | null>(null);
   const [goingBack, setGoingBack] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const timeoutRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current !== null) {
+        window.clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!overlay || !overlayRef.current) return;
+    const animation = overlayRef.current.animate(
+      [
+        {
+          top: `${overlay.top}px`,
+          left: `${overlay.left}px`,
+          width: `${overlay.width}px`,
+          height: `${overlay.height}px`,
+          borderRadius: "999px",
+          backgroundColor: "#C9A227",
+        },
+        {
+          offset: 0.55,
+          borderRadius: "48px",
+          backgroundColor: "#8F1030",
+        },
+        {
+          top: "0px",
+          left: "0px",
+          width: "100vw",
+          height: "100dvh",
+          borderRadius: "0px",
+          backgroundColor: "#5E091F",
+        },
+      ],
+      {
+        duration: 720,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        fill: "forwards",
+      },
+    );
+    return () => animation.cancel();
+  }, [overlay]);
 
   function navigateWithCylinder(href: string, back = false) {
     const reduced =
@@ -25,9 +78,24 @@ export default function LoginPage() {
       router.push(href);
       return;
     }
-    if (back) setGoingBack(true);
-    else setLeaving(true);
-    window.setTimeout(() => router.push(href), 600);
+    if (back) {
+      setGoingBack(true);
+      window.setTimeout(() => router.push(href), 600);
+      return;
+    }
+    if (!buttonRef.current) {
+      router.push(href);
+      return;
+    }
+    const rect = buttonRef.current.getBoundingClientRect();
+    setOverlay({
+      top: rect.top,
+      left: rect.left,
+      width: rect.width,
+      height: rect.height,
+    });
+    setExpanding(true);
+    timeoutRef.current = window.setTimeout(() => router.push(href), 720);
   }
 
   async function handleSubmit(e: FormEvent) {
@@ -60,7 +128,7 @@ export default function LoginPage() {
         throw new Error("Peran akun tidak ditemukan");
       }
 
-      // Cylinder Carousel: putar 0.6 detik dulu, baru pindah ke dashboard.
+      // Tombol Masuk membesar memenuhi layar, baru pindah ke dashboard.
       navigateWithCylinder(`/dashboard/${role}`);
     } catch {
       setError("Tidak dapat menghubungi layanan login. Periksa koneksi lalu coba lagi.");
@@ -124,7 +192,7 @@ export default function LoginPage() {
         <form
           onSubmit={handleSubmit}
           aria-busy={loading}
-          className={`stack-item w-full rounded-3xl border border-white/40 bg-white p-6 shadow-2xl shadow-burgundy-900/30 sm:p-8 ${leaving ? "cylinder-spin" : ""} ${goingBack ? "cylinder-spin-back" : ""}`}
+          className={`stack-item w-full rounded-3xl border border-white/40 bg-white p-6 shadow-2xl shadow-burgundy-900/30 transition duration-500 ease-out motion-reduce:transition-none sm:p-8 ${expanding ? "scale-[0.98] opacity-0" : ""} ${goingBack ? "cylinder-spin-back" : ""}`}
         >
           <h1 className="mb-1 font-display text-2xl font-bold text-burgundy-700">
             Masuk
@@ -198,8 +266,9 @@ export default function LoginPage() {
           </div>
 
           <button
+            ref={buttonRef}
             type="submit"
-            disabled={loading || leaving}
+            disabled={loading || expanding}
             className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gold-500 px-5 py-3.5 text-base font-extrabold text-[#3B0A1A] shadow-sm transition hover:bg-gold-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-500/40 active:scale-[0.99] disabled:cursor-wait disabled:opacity-70 motion-reduce:transform-none"
           >
             {loading && (
@@ -225,6 +294,24 @@ export default function LoginPage() {
       <p className="relative z-10 mt-6 text-xs font-medium text-white/80">
         &copy; {new Date().getFullYear()} SMK Citra Negara
       </p>
+          {overlay && (
+        <div
+          ref={overlayRef}
+          aria-hidden="true"
+          className="pointer-events-none fixed z-50 flex items-center justify-center overflow-hidden bg-gold-500"
+          style={{
+            top: overlay.top,
+            left: overlay.left,
+            width: overlay.width,
+            height: overlay.height,
+            borderRadius: 999,
+          }}
+        >
+          <span className="gate-label-fade whitespace-nowrap text-base font-extrabold text-[#3B0A1A]">
+            Masuk
+          </span>
+        </div>
+      )}
     </main>
   );
 }
