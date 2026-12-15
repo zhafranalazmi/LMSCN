@@ -152,7 +152,7 @@ export default function LoginPage() {
             placeholder="Masukkan NIS (siswa) atau NIP (guru)"
           />
           <p className="-mt-2 mb-4 text-xs font-medium text-burgundy-900/60">
-            Siswa masuk memakai NIS, guru memakai NIP. Admin, kepsek, dan kurikulum tetap memakai email.
+            Siswa masuk memakai NIS, guru dan pegawai memakai NIP.
           </p>
 
           <label className="mb-1 block text-sm font-medium text-burgundy-900" htmlFor="password">

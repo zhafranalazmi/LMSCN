@@ -75,6 +75,27 @@ login sebagai superadmin, akun peran lain dapat dibuat dari dashboard.
 Pertimbangkan mengosongkan `SUPERADMIN_PASSWORD` di `.env.local` setelah
 seed selesai.
 
+## Seed semua akun (NIS/NIP acak)
+
+```bash
+npm run seed:semua
+```
+
+Membuat akun demo semua peran (superadmin, admin, kepsek, kurikulum,
+12 guru, dan 5 siswa per kelas contoh) dengan NIS/NIP acak, sekaligus
+mengisi NIS/NIP acak ke akun lama yang belum punya. Login siswa memakai
+NIS, guru/pegawai memakai NIP. Password akun demo dari env
+`SEED_PASSWORD` (default `123`) dan daftar NIS/NIP dicetak di terminal.
+
+Untuk menghapus SEMUA akun lama lalu membuat ulang dari nol:
+
+```bash
+npm run seed:semua -- --reset-akun
+```
+
+Hati-hati: mode reset menghapus seluruh akun di database yang ditunjuk
+`MONGODB_URI`. Data materi/tugas/asesmen tidak ikut terhapus.
+
 ## Menjalankan aplikasi
 
 Development:

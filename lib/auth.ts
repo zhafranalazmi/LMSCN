@@ -46,16 +46,21 @@ export const authOptions: NextAuthOptions = {
         let foundUser: any = null;
         let foundRole: Role | null = null;
 
-        // 1) NIS siswa / NIP guru.
+        // 1) NIS siswa / NIP pegawai (guru, admin, kepsek, kurikulum,
+        //    superadmin).
         const byNis = await Siswa.findOne({ nis: identifier });
         if (byNis) {
           foundUser = byNis;
           foundRole = "siswa";
         } else {
-          const byNip = await Guru.findOne({ nip: identifier });
-          if (byNip) {
-            foundUser = byNip;
-            foundRole = "guru";
+          for (const { role, model } of ROLE_MODELS) {
+            if (role === "siswa") continue;
+            const byNip = await model.findOne({ nip: identifier });
+            if (byNip) {
+              foundUser = byNip;
+              foundRole = role;
+              break;
+            }
           }
         }
 
