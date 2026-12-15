@@ -14,8 +14,6 @@ export default function MapelPage() {
   const [namaMapelBaru, setNamaMapelBaru] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [menambahOtomatis, setMenambahOtomatis] = useState(false);
-  const [pesanOtomatis, setPesanOtomatis] = useState<string | null>(null);
 
   const [search, setSearch] = useState("");
   const [excelFile, setExcelFile] = useState<File | null>(null);
@@ -55,28 +53,6 @@ export default function MapelPage() {
     }
 
     setNamaMapelBaru("");
-    loadMapel();
-  }
-
-  async function handleTambahOtomatis() {
-    setMenambahOtomatis(true);
-    setError(null);
-    setPesanOtomatis(null);
-
-    const res = await fetch("/api/admin/mapel/otomatis", { method: "POST" });
-    const data = await res.json().catch(() => null);
-    setMenambahOtomatis(false);
-
-    if (!res.ok) {
-      setError(data?.message ?? "Gagal menambah mapel otomatis");
-      return;
-    }
-
-    setPesanOtomatis(
-      data.dibuat > 0
-        ? `${data.dibuat} mapel bawaan berhasil ditambahkan (${data.dilewati} sudah ada sebelumnya).`
-        : "Semua mapel bawaan sudah ada di daftar, tidak ada yang ditambahkan."
-    );
     loadMapel();
   }
 
@@ -142,23 +118,11 @@ export default function MapelPage() {
 
       {/* Form Tambah */}
       <section className="mb-6 rounded-[24px] border border-mulberry-700/10 bg-white p-5 shadow-sm sm:p-6">
-        <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          <div className="flex flex-col gap-1">
-            <h2 className="text-base font-bold text-ink">Tambah Mapel Baru</h2>
-            <p className="text-sm text-ink/55">
-              Masukkan nama mata pelajaran yang belum ada di daftar, atau
-              tambahkan semua mapel bawaan (umum + produktif tiap jurusan)
-              sekaligus.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={handleTambahOtomatis}
-            disabled={menambahOtomatis}
-            className="shrink-0 rounded-xl border border-mulberry-700/25 px-5 py-3 text-sm font-bold text-mulberry-700 transition hover:bg-mulberry-700/5 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {menambahOtomatis ? "Menambahkan..." : "Tambah Mapel Otomatis"}
-          </button>
+        <div className="mb-5 flex flex-col gap-1">
+          <h2 className="text-base font-bold text-ink">Tambah Mapel Baru</h2>
+          <p className="text-sm text-ink/55">
+            Masukkan nama mata pelajaran yang belum ada di daftar.
+          </p>
         </div>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
@@ -177,15 +141,6 @@ export default function MapelPage() {
             {submitting ? "Menambah..." : "+ Tambah Mapel"}
           </button>
         </form>
-
-        {pesanOtomatis && (
-          <div
-            role="status"
-            className="mt-4 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-700"
-          >
-            {pesanOtomatis}
-          </div>
-        )}
 
         {error && (
           <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
