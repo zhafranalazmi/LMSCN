@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useParams } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
 
 interface Soal {
   _id: string;
@@ -100,6 +102,14 @@ export default function HasilAsesmenPage() {
     <main className="min-h-full rounded-[28px] bg-cream-200 p-4 sm:p-6 lg:p-8">
       <section className="mb-6 overflow-hidden rounded-[24px] bg-mulberry-800 px-6 py-7 text-white shadow-lg sm:px-8">
         <div className="max-w-3xl">
+          <Link
+            href="/dashboard/guru/asesmen"
+            className="mb-4 inline-flex min-h-10 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
+          >
+            <ArrowLeft size={16} aria-hidden="true" />
+            Kembali ke Asesmen
+          </Link>
+          <div>
           <span className="mb-3 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wider">
             HASIL ASESMEN
           </span>
@@ -109,6 +119,7 @@ export default function HasilAsesmenPage() {
           <p className="mt-2 max-w-xl text-sm leading-6 text-white/75 sm:text-base">
             Lihat hasil pengerjaan siswa dan nilai jawaban esai.
           </p>
+          </div>
         </div>
       </section>
 
