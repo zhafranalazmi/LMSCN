@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "seed": "node scripts/seed.mjs",
-    "seed:superadmin": "node scripts/seed-superadmin.mjs"
+    "seed:superadmin": "node scripts/seed-superadmin.mjs",
+    "seed:semua": "node scripts/seed-semua-akun.mjs"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
