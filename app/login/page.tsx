@@ -12,18 +12,23 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  // Login berhasil: tombol Masuk membesar memenuhi layar sambil berubah
-  // warna emas -> burgundy gelap, sama seperti tombol Masuk di landing.
-  // Kembali ke landing tetap memakai putaran silinder.
+  // Tombol Masuk (login berhasil) dan tombol Kembali ke Beranda sama-sama
+  // membesar memenuhi layar sambil berubah warna, seperti tombol Masuk
+  // di landing page.
   const [expanding, setExpanding] = useState(false);
   const [overlay, setOverlay] = useState<{
     top: number;
     left: number;
     width: number;
     height: number;
+    label: string;
+    dari: string;
+    tengah: string;
+    ke: string;
+    labelClass: string;
   } | null>(null);
-  const [goingBack, setGoingBack] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const backButtonRef = useRef<HTMLButtonElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const timeoutRef = useRef<number | null>(null);
 
@@ -45,12 +50,12 @@ export default function LoginPage() {
           width: `${overlay.width}px`,
           height: `${overlay.height}px`,
           borderRadius: "999px",
-          backgroundColor: "#C9A227",
+          backgroundColor: overlay.dari,
         },
         {
           offset: 0.55,
           borderRadius: "48px",
-          backgroundColor: "#8F1030",
+          backgroundColor: overlay.tengah,
         },
         {
           top: "0px",
@@ -58,7 +63,7 @@ export default function LoginPage() {
           width: "100vw",
           height: "100dvh",
           borderRadius: "0px",
-          backgroundColor: "#5E091F",
+          backgroundColor: overlay.ke,
         },
       ],
       {
@@ -74,25 +79,26 @@ export default function LoginPage() {
     const reduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
+    const tombol = back ? backButtonRef.current : buttonRef.current;
+    if (reduced || !tombol) {
       router.push(href);
       return;
     }
-    if (back) {
-      setGoingBack(true);
-      window.setTimeout(() => router.push(href), 600);
-      return;
-    }
-    if (!buttonRef.current) {
-      router.push(href);
-      return;
-    }
-    const rect = buttonRef.current.getBoundingClientRect();
+    const rect = tombol.getBoundingClientRect();
     setOverlay({
       top: rect.top,
       left: rect.left,
       width: rect.width,
       height: rect.height,
+      label: back ? "\u2190 Kembali ke Beranda" : "Masuk",
+      // Masuk: emas -> burgundy gelap. Kembali: kaca putih -> burgundy
+      // landing (#7A0C28), supaya menyatu dengan halaman beranda.
+      dari: back ? "rgba(255,255,255,0.14)" : "#C9A227",
+      tengah: back ? "#8F1030" : "#8F1030",
+      ke: back ? "#7A0C28" : "#5E091F",
+      labelClass: back
+        ? "text-sm font-semibold text-white"
+        : "text-base font-extrabold text-[#3B0A1A]",
     });
     setExpanding(true);
     timeoutRef.current = window.setTimeout(() => router.push(href), 720);
@@ -192,7 +198,7 @@ export default function LoginPage() {
         <form
           onSubmit={handleSubmit}
           aria-busy={loading}
-          className={`stack-item w-full rounded-3xl border border-white/40 bg-white p-6 shadow-2xl shadow-burgundy-900/30 transition duration-500 ease-out motion-reduce:transition-none sm:p-8 ${expanding ? "scale-[0.98] opacity-0" : ""} ${goingBack ? "cylinder-spin-back" : ""}`}
+          className={`stack-item w-full rounded-3xl border border-white/40 bg-white p-6 shadow-2xl shadow-burgundy-900/30 transition duration-500 ease-out motion-reduce:transition-none sm:p-8 ${expanding ? "scale-[0.98] opacity-0" : ""}}`}
         >
           <h1 className="mb-1 font-display text-2xl font-bold text-burgundy-700">
             Masuk
@@ -283,7 +289,9 @@ export default function LoginPage() {
         </form>
 
         <button
+          ref={backButtonRef}
           type="button"
+          disabled={expanding}
           onClick={() => navigateWithCylinder("/", true)}
           className="mt-3 flex min-h-11 w-full items-center justify-center rounded-full text-center text-sm font-semibold text-white/85 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
         >
@@ -307,8 +315,8 @@ export default function LoginPage() {
             borderRadius: 999,
           }}
         >
-          <span className="gate-label-fade whitespace-nowrap text-base font-extrabold text-[#3B0A1A]">
-            Masuk
+          <span className={`gate-label-fade whitespace-nowrap ${overlay.labelClass}`}>
+            {overlay.label}
           </span>
         </div>
       )}
